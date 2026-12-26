@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漫才師として15年を過ごす無料ブラウザゲーム｜芸人人生スロット</title>
+<meta name="description" content="漫才師として結成1年目から15年間、毎年スロットを回して実力を伸ばし、賞レースの頂点を目指す無料のブラウザゲームです。">
+<meta name="theme-color" content="#080404">
+<link rel="canonical" href="https://fu-koro.com/geinin-life/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="漫才師として15年を過ごす無料ブラウザゲーム｜芸人人生スロット">
+<meta property="og:description" content="漫才師として結成1年目から15年間、毎年スロットを回して実力を伸ばし、賞レースの頂点を目指す無料のブラウザゲームです。">
+<meta property="og:url" content="https://fu-koro.com/geinin-life/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fu-koro.com/ogp.png">
+<meta property="og:site_name" content="fu-koro のツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b9d581f3-f758-4d59-aff1-66523ba27ad9" data-exclude-hash="true"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080404;--panel:#170808;--ink:#fff6e8;--mute:#ad927f;--cy:#f5b915;--cy2:#b0101a;--mg:#ff3b30;--gold:#ffe9a8;--line:rgba(245,185,21,.28);--track:#2e1414}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(245,185,21,.18),transparent 70%),linear-gradient(rgba(245,185,21,.05) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgba(245,185,21,.05) 1px,transparent 1px) 0 0/32px 100%,var(--bg)}
+h1,h2{font-weight:900;line-height:1.1;margin:0}
+.en{font-family:Orbitron,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+[hidden]{display:none!important}
+.small{font-size:13px;color:var(--mute)}
+
+.panel{background:linear-gradient(180deg,rgba(245,185,21,.06),transparent 40%),var(--panel);border:1px solid var(--line);padding:16px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));position:relative}
+.tag{font-family:Orbitron,sans-serif;font-size:12px;color:var(--cy);letter-spacing:.04em}
+
+#title{display:grid;gap:22px;align-items:center;min-height:100vh;padding-block:24px}
+@media(min-width:860px){#title{grid-template-columns:1.15fr 1fr}}
+.hero{border:1px solid var(--line);aspect-ratio:4/3;background:#070303;overflow:hidden}
+.hero svg{display:block;width:100%;height:100%}
+.logo{font-size:clamp(40px,9vw,60px);text-shadow:0 0 24px rgba(245,185,21,.45)}
+.logo span{color:var(--cy)}
+.lead{font-size:17px;margin:12px 0 20px;max-width:32em;color:#e8d6c3}
+.form{display:grid;gap:14px}
+.form label{font-weight:900;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=text]{width:100%;font-size:16px;padding:12px;border:1px solid var(--line);background:#120707;min-height:48px}
+input[type=text]:focus{border-color:var(--cy)}
+.big{min-height:56px;border:1px solid var(--cy);background:linear-gradient(90deg,rgba(245,185,21,.25),rgba(245,185,21,.08));color:var(--ink);font-weight:900;font-size:18px;padding:10px 18px;width:100%;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);text-shadow:0 0 10px rgba(245,185,21,.7);transition:background .2s}
+.big:hover{background:linear-gradient(90deg,rgba(245,185,21,.4),rgba(245,185,21,.15))}
+.big:disabled{opacity:.35;cursor:default}
+.ghost{min-height:44px;border:1px solid var(--line);background:transparent;font-weight:700;padding:6px 14px}
+.ghost[aria-pressed=true]{border-color:var(--cy);background:rgba(245,185,21,.15);color:var(--cy)}
+
+#game{display:grid;gap:14px;padding-block:12px 40px}
+@media(min-width:860px){#game{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}.side{position:sticky;top:12px}}
+.hud{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.yr{font-size:clamp(30px,8vw,44px);font-weight:900}
+.yr .en{color:var(--cy);font-size:1.15em}
+.yr small{font-size:.42em;color:var(--mute)}
+.combo{font-weight:900;font-size:18px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);padding:2px 10px;font-weight:700;font-size:13px;background:rgba(245,185,21,.06)}
+.stats{display:grid;gap:8px}
+.st{display:grid;grid-template-columns:4.6em 1fr 3.4em;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.bar{height:8px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy2),var(--cy));box-shadow:0 0 10px var(--cy);transition:width .6s}
+.st.warn .bar i{background:var(--mg);box-shadow:0 0 10px var(--mg)}
+.st b{text-align:end;font-family:Orbitron,sans-serif;font-variant-numeric:tabular-nums}
+.st .up{display:block;color:var(--cy);font-size:11px;line-height:1}
+.st .dn{display:block;color:var(--mg);font-size:11px;line-height:1}
+.strip{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin-top:14px}
+.strip span{aspect-ratio:1;background:var(--track);display:grid;place-items:center;font-size:10px;font-family:Orbitron,sans-serif;color:var(--mute)}
+.strip span.l0,.strip span.l1,.strip span.l2{background:#4a3a35;color:#f5e8db}
+.strip span.l3,.strip span.l4{background:var(--cy2);color:#fff}
+.strip span.l6,.strip span.l7{background:var(--cy);color:#1a0e00}
+.strip span.l8{background:var(--gold);color:#1a1200;box-shadow:0 0 10px var(--gold)}
+.strip span.now{outline:1px solid var(--cy)}
+
+.machine{border:1px solid var(--cy);background:#0c0505;padding:14px;position:relative;box-shadow:0 0 30px rgba(245,185,21,.15),inset 0 0 40px rgba(245,185,21,.06)}
+.machine::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none}
+.mtitle{display:flex;justify-content:space-between;gap:8px;font-weight:900;font-size:17px;margin-bottom:12px}
+.mtitle #mseason{font-family:Orbitron,sans-serif;color:var(--cy);font-size:13px}
+.reels{display:grid;gap:8px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.reel{border:1px solid var(--line);background:linear-gradient(180deg,#1e0a0a,#0c0505 50%,#1e0a0a);min-height:86px;display:grid;place-items:center;text-align:center;padding:18px 6px 8px;position:relative;overflow:hidden}
+.reel b{font-weight:900;font-size:clamp(17px,4.6vw,24px);line-height:1.15;word-break:keep-all;overflow-wrap:anywhere}
+.reel b.num{font-family:Orbitron,sans-serif;font-size:clamp(22px,6vw,30px)}
+.reel.wide b{font-size:17px}
+.reel small{position:absolute;top:5px;left:0;right:0;font-size:11px;color:var(--mute);font-weight:700}
+.reel.spin b{filter:blur(1.5px);opacity:.6}
+.reel.hit{border-color:var(--cy);box-shadow:inset 0 0 18px rgba(245,185,21,.35)}
+.reel.hit b{color:var(--cy);text-shadow:0 0 12px var(--cy)}
+.reel.gold{border-color:var(--gold);box-shadow:inset 0 0 22px rgba(255,233,168,.4)}
+.reel.gold b{color:var(--gold);text-shadow:0 0 12px var(--gold)}
+.reel.miss b{color:var(--mg)}
+.reel.stop b{animation:pop .3s}
+@keyframes pop{0%{transform:scale(1.3);opacity:.4}100%{transform:scale(1);opacity:1}}
+.mnote{margin-top:10px;font-size:13px;color:#dcc29f;min-height:1.4em}
+.msg{font-size:17px;font-weight:700;min-height:3.4em;margin:14px 2px}
+.msg .big-r{font-size:26px;font-weight:900;color:var(--cy);display:block;text-shadow:0 0 14px rgba(245,185,21,.6)}
+.msg .big-r.bad{color:var(--mg);text-shadow:none}
+.msg .big-r.gold{color:var(--gold);text-shadow:0 0 16px var(--gold)}
+.ctrl{display:grid;gap:8px}
+.ctrl .row{justify-content:space-between}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice button{min-height:64px;border:1px solid var(--cy);background:rgba(245,185,21,.08);font-weight:900;padding:8px}
+.choice button small{display:block;font-weight:500;font-size:12px;color:var(--mute)}
+.log{display:grid;gap:6px;font-size:14px;max-height:340px;overflow:auto;margin:0;padding:0;list-style:none}
+.log li{border-bottom:1px solid rgba(245,185,21,.12);padding-bottom:6px;color:#e8d6c3}
+.log b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#result{padding-block:20px 48px;display:grid;gap:16px;justify-items:center}
+.card{width:min(100%,520px);border:1px solid var(--cy);background:linear-gradient(160deg,#2a0d0d,#080404 60%);box-shadow:0 0 40px rgba(245,185,21,.2)}
+.card .head{border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:900}
+.card .body{padding:18px;display:grid;gap:14px}
+.rname{font-size:clamp(28px,8vw,40px);font-weight:900}
+.reveal{display:flex;gap:8px;flex-wrap:wrap}
+.reveal span{border:1px solid var(--cy);color:var(--cy);padding:3px 10px;font-weight:900}
+.best{font-size:clamp(30px,9vw,44px);font-weight:900;color:var(--cy);text-shadow:0 0 18px rgba(245,185,21,.6)}
+.best.gold{color:var(--gold);text-shadow:0 0 18px var(--gold)}
+.dg h2{font-size:24px;margin-bottom:6px}
+.dg p{margin:0 0 6px}
+.acts{width:min(100%,520px);display:grid;gap:10px}
+.acts .row>*{flex:1}
+a.ghost{color:inherit;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* v0.3 追加 */
+
+.slot6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.r6{border:1px solid var(--line);background:#090303;padding:4px 4px 0;text-align:center;transition:border-color .2s,box-shadow .2s}
+.r6 small{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+.r6 .win{height:120px;overflow:hidden;position:relative}
+.r6 .win::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,3,3,.9),transparent 35%,transparent 65%,rgba(9,3,3,.9));pointer-events:none}
+.r6 .win::before{content:"";position:absolute;left:0;right:0;top:40px;height:40px;border-block:1px solid rgba(255,233,168,.35);pointer-events:none}
+.nv{height:40px;display:grid;place-items:center;font-family:Orbitron,sans-serif;font-weight:900;font-size:24px}
+.r6.hit{border-color:var(--cy);box-shadow:inset 0 0 16px rgba(245,185,21,.35)}.r6.hit .nv{color:var(--cy);text-shadow:0 0 10px var(--cy)}
+.r6.gold{border-color:var(--gold);box-shadow:inset 0 0 22px rgba(255,233,168,.45)}.r6.gold .nv{color:var(--gold);text-shadow:0 0 12px var(--gold)}
+.r6.chance{border-color:var(--mg);animation:rb6 .3s infinite alternate}
+@keyframes rb6{to{box-shadow:inset 0 0 30px rgba(255,59,48,.8)}}
+#game .hud{grid-column:1/-1;margin-bottom:0}
+@media(max-width:859px){#game .main{order:1}#game .side{order:2}}
+.power{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.power b{font-family:Orbitron,sans-serif;font-size:44px;line-height:1;color:var(--cy);text-shadow:0 0 18px rgba(245,185,21,.6)}
+.power .up{font-family:Orbitron,sans-serif;font-size:14px;color:var(--cy);margin-left:6px}
+.power .dn{font-family:Orbitron,sans-serif;font-size:14px;color:var(--mg);margin-left:6px}
+.st span:first-child small{display:block;font-size:10px;font-weight:500;color:var(--mute);line-height:1.2}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:12px}
+.ladder span{font-size:11px;text-align:center;padding:4px 0;background:var(--track);color:var(--mute);font-weight:700}
+.ladder span.on{background:var(--cy);color:#1a0e00}
+.ladder span.past{background:var(--cy2);color:#fff}
+
+.slot{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px;background:#090303;border:1px solid var(--line)}
+.sreel{height:192px;overflow:hidden;position:relative;background:linear-gradient(180deg,#260c0c 0%,#120707 22%,#120707 78%,#260c0c 100%);border:1px solid rgba(245,185,21,.2)}
+.sreel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,3,3,.85),transparent 30%,transparent 70%,rgba(9,3,3,.85));pointer-events:none}
+.track{will-change:transform}
+.sy{height:64px;display:grid;place-items:center;font-weight:900;font-size:40px;color:var(--ink)}
+.sy.s7{font-family:Orbitron,sans-serif;color:var(--gold);text-shadow:0 0 14px var(--gold);font-size:46px}
+.sy.s発,.sy.s掛{color:var(--cy);text-shadow:0 0 10px var(--cy)}
+.sy.s闘{color:var(--mg);text-shadow:0 0 10px var(--mg)}
+.payline{position:absolute;left:0;right:0;top:50%;height:66px;transform:translateY(-50%);border-block:1px solid rgba(255,233,168,.5);pointer-events:none}
+.slot.lit .sreel{border-color:var(--gold);box-shadow:inset 0 0 24px rgba(255,233,168,.35)}
+.slot.reach .sreel:nth-child(3){border-color:var(--mg);box-shadow:inset 0 0 26px rgba(255,59,48,.5);animation:rb .35s infinite alternate}
+@keyframes rb{to{box-shadow:inset 0 0 40px rgba(255,59,48,.9)}}
+.legend{font-size:12px;color:var(--mute);margin-top:8px}
+.gains{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:10px}
+.gains div{border:1px solid rgba(245,185,21,.18);text-align:center;padding:4px 2px;font-size:11px;color:var(--mute)}
+.gains b{display:block;font-family:Orbitron,sans-serif;font-size:17px;color:var(--ink)}
+.gains div.hi{border-color:var(--cy)}.gains div.hi b{color:var(--cy)}
+.gains div.gd{border-color:var(--gold)}.gains div.gd b{color:var(--gold)}
+.banner{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(28px,8vw,44px);white-space:nowrap;pointer-events:none;z-index:3;animation:bn 1.4s forwards}
+.banner.gold{color:var(--gold);text-shadow:0 0 20px var(--gold),0 0 40px var(--gold)}
+.banner.cy{color:var(--cy);text-shadow:0 0 20px var(--cy)}
+.banner.mg{color:var(--mg);text-shadow:0 0 16px var(--mg)}
+.banner.jp{font-family:"Zen Kaku Gothic New",sans-serif}
+@keyframes bn{0%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}18%{opacity:1;transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
+.machine.flash{animation:fl .5s 2}
+@keyframes fl{50%{background:#4a1a0a;box-shadow:0 0 60px rgba(255,233,168,.6)}}
+.pt{position:absolute;left:50%;top:45%;width:6px;height:6px;background:var(--c,#ffe9a8);box-shadow:0 0 8px var(--c,#ffe9a8);pointer-events:none;z-index:2;animation:pt 1s ease-out forwards}
+@keyframes pt{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+
+.pyr{display:grid;gap:4px;justify-items:center;padding:6px 0}
+.tier{position:relative;height:30px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 10px;background:#1e0b0b;border:1px solid rgba(245,185,21,.15);color:var(--mute);font-weight:700;font-size:13px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);transition:background .3s,color .3s}
+.tier em{font-style:normal;white-space:nowrap;font-family:Orbitron,"Zen Kaku Gothic New",sans-serif;font-size:11px}
+.tier.ok{background:var(--cy2);color:#fff}
+.tier.seed{background:#3a2416;color:#dcc29f}
+.tier.cur{background:#5a1a10;color:var(--ink);animation:cu .5s infinite alternate}
+@keyframes cu{to{background:#8a2a14}}
+.tier.ng{background:#2a2424;color:#b8a8a8}
+.tier.top{color:var(--gold)}
+.tier.top.ok{background:var(--gold);color:#1a1200;box-shadow:0 0 24px var(--gold)}
+@media (prefers-reduced-motion:reduce){.banner{animation:none;opacity:1}}
+/* v0.5 レイアウト */
+#game{gap:10px;padding-block:8px 120px}
+.hud2{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hud2 .yr{font-size:clamp(24px,7vw,40px)}
+.hud2 .combo{font-size:14px}
+.pwbox{text-align:right;line-height:1}
+.pwbox b{display:block;font-family:Orbitron,sans-serif;font-size:clamp(32px,9vw,48px);color:var(--cy);text-shadow:0 0 18px rgba(245,185,21,.6)}
+.pwbox .up,.pwbox .dn{font-family:Orbitron,sans-serif;font-size:13px}.pwbox .up{color:var(--cy)}.pwbox .dn{color:var(--mg)}
+.panel.sp{padding:12px}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}
+.st{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "b b";gap:3px 4px;font-size:12px}
+.st>span:first-child{grid-area:l;white-space:nowrap;overflow:hidden}
+.st .bar{grid-area:b;height:5px}
+.st b{grid-area:v;font-size:14px;white-space:nowrap}
+.st .up,.st .dn{display:inline;margin-left:3px;font-size:11px}
+.st span:first-child small{display:none}
+.rowlab{display:grid;grid-template-columns:2.6em 1fr;gap:6px;align-items:center;margin-top:8px;font-size:11px;color:var(--mute);font-weight:700}
+.rowlab .ladder,.rowlab .strip{margin-top:0}
+.ladder span{font-size:10px;padding:2px 0}
+.strip span{font-size:9px}
+.machine{padding:10px 12px}
+.mtitle{font-size:15px;margin-bottom:6px}
+.mnote{margin-top:6px;font-size:12px;min-height:1.3em}
+#slotP .slot6{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.r6{padding:3px 2px 0}.r6 small{font-size:10px;white-space:nowrap;overflow:hidden}
+.r6 .win{height:96px}.r6 .win::before{top:32px;height:32px}
+.nv{height:32px;font-size:18px}
+.legend{display:none}
+.pyr{gap:2px;padding:0}
+.tier{height:18px;font-size:11px}
+.tier em{font-size:10px}
+.msg{font-size:15px;min-height:2.8em;margin:4px 2px}
+.msg .big-r{font-size:20px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(8,4,4,.94);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(6px)}
+.dock>*{max-width:1068px;margin-inline:auto}
+.dockrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.dockrow .big{min-height:56px;height:56px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.choice{margin-bottom:8px}
+@media(min-width:860px){
+ #game{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .st span:first-child small{display:block}
+ .tier{height:26px;font-size:13px}
+ .r6 .win{height:120px}.r6 .win::before{top:40px;height:40px}.nv{height:40px;font-size:24px}
+}
+@media(max-width:859px){.desk{display:none}#game .side{order:0}#game .main{order:1}}
+.dock .msg{font-size:13px;min-height:0;margin:0 auto 8px;line-height:1.45;max-height:4.4em;overflow:hidden}
+.dock .msg .big-r{display:inline;font-size:16px;margin-right:6px}
+.dock .msg .small{margin-left:4px}
+.dock .msg br{display:none}
+#game{padding-bottom:160px}
+@media(max-width:859px){.r6 .win{height:84px}.r6 .win::before{top:28px;height:28px}.nv{height:28px;font-size:16px}.hud2 .yr{font-size:26px}.pwbox b{font-size:34px}.tier{height:17px}.mnote{margin-top:4px}.machine{padding:8px 10px}.panel.sp{padding:10px}}
+
+.machine{overflow:hidden}
+.machine.kaku{animation:kaku 1.2s linear infinite}
+@keyframes kaku{0%,100%{border-color:#ff3b30;box-shadow:0 0 26px rgba(255,59,48,.6)}33%{border-color:#ffe9a8;box-shadow:0 0 26px rgba(255,233,168,.6)}66%{border-color:#f5b915;box-shadow:0 0 26px rgba(245,185,21,.6)}}
+.machine.kaku .mtitle span:first-child{color:var(--gold)}
+.machine.yokoku::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,59,48,.45) 50%,transparent 70%);animation:sweep .45s 2;pointer-events:none;z-index:2}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.machine.tension{animation:ten .25s infinite alternate}
+@keyframes ten{to{border-color:var(--mg);box-shadow:0 0 30px rgba(255,59,48,.7)}}
+.shake{animation:shk .45s}
+@keyframes shk{15%{transform:translate(-6px,3px)}30%{transform:translate(6px,-3px)}45%{transform:translate(-5px,2px)}60%{transform:translate(5px,-2px)}80%{transform:translate(-2px,1px)}}
+.rays{position:absolute;left:50%;top:50%;width:700px;height:700px;margin:-350px 0 0 -350px;background:repeating-conic-gradient(rgba(var(--rc),.28) 0 8deg,transparent 8deg 20deg);border-radius:50%;pointer-events:none;z-index:1;animation:ry 2.2s ease-out forwards}
+@keyframes ry{0%{opacity:0;transform:rotate(0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:rotate(120deg) scale(1)}}
+.cf{position:absolute;top:-10px;width:6px;height:10px;background:var(--c);pointer-events:none;z-index:3;animation:cf var(--d) var(--dl) linear forwards}
+@keyframes cf{to{transform:translate(var(--x),420px) rotate(540deg);opacity:.2}}
+.banner.rb{background:linear-gradient(90deg,#ff3b30,#ffe9a8,#f5b915,#ff3b30);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bn 1.6s forwards,rbm .6s linear infinite;filter:drop-shadow(0 0 10px rgba(255,233,168,.7))}
+@keyframes rbm{to{background-position:200% 0}}
+.tier.hot{animation:hot .28s infinite alternate}
+@keyframes hot{to{background:#c0391b;box-shadow:0 0 16px var(--cy);color:#fff}}
+.r6.gold .nv{animation:gp .5s 3 alternate}
+@keyframes gp{to{transform:scale(1.18)}}
+.r6.chance .nv{color:var(--mg)}
+@media (prefers-reduced-motion:reduce){.machine.kaku,.machine.tension,.tier.hot{animation:none}}
+.strip span{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:9px;letter-spacing:-.05em;aspect-ratio:auto;height:22px}
+.crank{display:flex;align-items:center;gap:14px;border:1px solid var(--line);padding:10px 12px;background:rgba(245,185,21,.06)}
+.grade{font-family:Orbitron,sans-serif;font-weight:900;font-size:44px;line-height:1;min-width:1.6em;text-align:center;color:var(--cy);text-shadow:0 0 16px rgba(245,185,21,.6)}
+.grade.gSp,.grade.gS{color:var(--gold);text-shadow:0 0 20px var(--gold)}
+.grade.gD,.grade.gC{color:var(--mute);text-shadow:none}
+.cpos{font-size:15px;font-weight:700;white-space:nowrap}.cpos b{font-family:Orbitron,sans-serif;font-size:26px;color:var(--cy);margin:0 2px}
+
+/* v0.9 赤ベース・黒と金・白文字 */
+:root{--bg:#6d0912;--panel:rgba(12,2,3,.72);--ink:#ffffff;--mute:#f1cfcf;--cy:#f5b915;--cy2:#e3262f;--line:rgba(245,185,21,.4);--track:rgba(255,255,255,.16);--mg:#ff5a4f}
+body{color:#fff;background:radial-gradient(ellipse 90% 60% at 50% 0%,#b3141f 0%,#6d0912 55%,#3a0409 100%) fixed;background-color:#5a0710}
+.lead{color:#fff}
+.panel{background:var(--panel)}
+.machine{background:rgba(8,1,2,.82);border-color:var(--cy)}
+.mnote,.small{color:var(--mute)}
+.log li{color:#f6e3e3}
+.st b{color:#fff}
+.bar i{background:linear-gradient(90deg,#ffffff,#f5b915);box-shadow:none}
+.st.warn .bar i{background:#ff5a4f}
+.pwbox b,.yr .en{color:#fff;text-shadow:0 0 14px rgba(245,185,21,.8)}
+.big{background:linear-gradient(180deg,#f5b915,#c98a00);color:#2a0a00;border-color:#ffe08a;text-shadow:none}
+.big:hover{background:linear-gradient(180deg,#ffd14a,#d99a00)}
+.big:disabled{opacity:.55}
+.ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.dock{background:rgba(40,3,6,.95);border-top:1px solid var(--cy)}
+.ladder span{background:rgba(0,0,0,.45);color:var(--mute)}
+.ladder span.on{background:var(--cy);color:#2a0a00}
+.ladder span.past{background:#e3262f;color:#fff}
+.strip span{background:rgba(0,0,0,.45);color:#fff}
+.strip span.l0,.strip span.l1,.strip span.l2{background:#3a2b2b;color:#e6d6d6}
+.strip span.l3,.strip span.l4{background:#fff;color:#8a0f17}
+.strip span.l6,.strip span.l7{background:var(--cy);color:#2a0a00}
+.strip span.l8{background:#fff3c4;color:#8a0f17;box-shadow:0 0 10px var(--cy)}
+.tier{background:rgba(255,255,255,.07);color:#f1cfcf;border-color:rgba(255,255,255,.15)}
+.tier.ok{background:var(--cy);color:#2a0a00}
+.tier.cur{background:#fff;color:#8a0f17;animation:cu .45s infinite alternate}
+@keyframes cu{to{background:#ffe08a}}
+@keyframes hot{to{background:#ff5a4f;color:#fff;box-shadow:0 0 16px #ff5a4f}}
+.tier.ng{background:#2b2222;color:#a99}
+.tier.seed{background:#5a3a1c;color:#f1cfcf}
+.tier.top{color:var(--cy)}
+.tier.top.ok{background:#fff3c4;color:#8a0f17}
+.r6{background:#0c0203;border-color:rgba(255,255,255,.18)}
+.r6 small{color:var(--mute)}
+.nv{color:#fff}
+.crank{background:rgba(0,0,0,.35)}
+.card{background:linear-gradient(160deg,#8a0f17,#2a0407 70%);border-color:var(--cy)}
+.reveal span{border-color:#fff;color:#fff}
+.best,.cpos b{color:#fff;text-shadow:0 0 14px rgba(245,185,21,.8)}
+.msg .big-r{color:#fff;text-shadow:0 0 12px rgba(245,185,21,.8)}
+.msg .big-r.bad{color:#ffb3ad;text-shadow:none}
+.msg .big-r.gold{color:#ffe08a}
+.chip{background:rgba(0,0,0,.35)}
+input[type=text]{background:rgba(0,0,0,.4);color:#fff}
+.poprow{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.st.pop .bar i{background:linear-gradient(90deg,#ffd0e0,#ff6fa3)}
+.media{display:flex;gap:8px;font-size:11px;color:var(--mute);white-space:nowrap}
+.media b{color:#fff;font-family:Orbitron,sans-serif;font-size:13px;margin:0 1px 0 3px}
+.tier.rvx{outline:2px dashed #f5b915;outline-offset:-3px}.tier.rvx>span{color:#ffd86b!important}
+
+.poprow2{margin-top:8px}.poprow2 .media{grid-column:span 2;align-self:end;justify-content:flex-end;flex-wrap:wrap}
+@media (min-width:0){}
+.strip span.l0{background:#2e2222;color:#bfaeae}
+.strip span.l1{background:#45302c;color:#e6d6d6}
+.strip span.l2{background:#5e3a2e;color:#f3e3d6}
+.strip span.l3{background:#7d4a2c;color:#fff}
+.strip span.l4{background:#a3672a;color:#fff}
+.strip span.l6{background:#cf9a2a;color:#2a0a00}
+.strip span.l7{background:#ecc03f;color:#2a0a00}
+.strip span.l8{background:linear-gradient(135deg,#fff3c4,#f5b915);color:#6a0a10;box-shadow:0 0 10px #f5b915}
+@media(min-width:860px){.poprow2 .media{grid-column:span 1}}
+
+/* v1.1 目に優しい配色：ダークベース＋深い赤＋控えめな金 */
+:root{--bg:#18120f;--panel:#221a18;--ink:#ece6e1;--mute:#b9aca6;--cy:#d9ab45;--cy2:#9e2a2f;--line:rgba(217,171,69,.28);--track:rgba(255,255,255,.08);--mg:#e0726b}
+body{color:var(--ink);background:linear-gradient(180deg,#3a1316 0%,#1d1412 38%,#151010 100%) fixed;background-color:#151010}
+.panel{background:var(--panel);border-color:rgba(255,255,255,.07)}
+.machine{background:#1c1513;border-color:rgba(217,171,69,.35)}
+.log li{color:#d8cec9}
+.st b{color:var(--ink)}
+.bar i{background:#d9ab45;box-shadow:none}
+.st.pop .bar i{background:#c9706f}
+.st.warn .bar i{background:#e0726b}
+.pwbox b,.yr .en{color:#f3e7cf;text-shadow:none}
+.big{background:linear-gradient(180deg,#b3242b,#8a1b21);color:#fff;border-color:#d9ab45;text-shadow:none}
+.big:hover{background:linear-gradient(180deg,#c22a31,#951d23)}
+.ghost{border-color:rgba(255,255,255,.22);color:var(--ink)}
+.dock{background:rgba(24,18,16,.97);border-top:1px solid rgba(217,171,69,.3)}
+.ladder span,.ladder span.past{background:rgba(255,255,255,.05);color:#857a75}
+.ladder span.on{background:#d9ab45;color:#1d1412}
+.strip span{background:rgba(255,255,255,.05);color:var(--ink)}
+.tier{background:rgba(255,255,255,.05);color:#b9aca6;border-color:rgba(255,255,255,.08)}
+.tier.ok{background:#b88f3a;color:#1d1412}
+.tier.top.ok{background:#e8c56a;color:#3a1316}
+.tier.cur{background:#ece6e1;color:#3a1316;animation:cu .7s infinite alternate}
+@keyframes cu{to{background:#e8c56a}}
+@keyframes hot{to{background:#b3242b;color:#fff;box-shadow:0 0 8px rgba(179,36,43,.6)}}
+.tier.ng{background:#2a2220;color:#7d706b}
+.tier.top{color:#d9ab45}
+.r6{background:#141010;border-color:rgba(255,255,255,.1)}
+.card{background:linear-gradient(170deg,#3a1316,#1d1412 60%);border-color:rgba(217,171,69,.45)}
+.best,.cpos b{color:#f3e7cf;text-shadow:none}
+.msg .big-r{color:#f3e7cf;text-shadow:none}
+.msg .big-r.gold{color:#e8c56a}
+.grade.gSp,.grade.gS{color:#e8c56a;text-shadow:0 0 8px rgba(232,197,106,.4)}
+.strip span.l8{box-shadow:0 0 6px rgba(217,171,69,.6)}
+.logo{white-space:nowrap;font-size:clamp(28px,9.5vw,60px)}
+.card h2,.card .cname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mtitle,#stitle,.hud2 #yr{white-space:nowrap}
+#title{container-type:inline-size}
+.logo{white-space:nowrap;font-size:min(60px,11cqi);letter-spacing:0}
+.rname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.best.main{font-size:clamp(34px,10vw,52px)}
+
+/* v1.8 スマホで固定欄にスロットが隠れないように詰める */
+@media(max-width:859px){
+ #game{gap:6px}
+ .tier{height:15px}
+ .hud2>div:first-child{min-width:0}
+ .hud2 .combo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .choice{margin-bottom:6px}
+ .choice button{min-height:56px;padding:4px 6px;line-height:1.25}
+ .choice button small{font-size:10.5px;line-height:1.3}
+}
+.vote{position:absolute;inset:0;z-index:5;background:#0e0a0a;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px;overflow:hidden}
+.vote .vt{text-align:center;font-weight:900;color:#e8c56a;font-size:13px}
+.boards{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;perspective:600px}
+.bd{display:flex;flex-direction:column;align-items:center;gap:2px}.bd span{font-size:10px;color:#b9aca6}
+.card3{position:relative;width:100%;height:clamp(104px,30vw,150px);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+.card3.flip{transform:rotateY(180deg)}
+.fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;border:2px solid #b88f3a;border-radius:3px;font-weight:900}
+.fr{background:linear-gradient(180deg,#3a2a12,#1c1408);color:#d9ab45;font-family:Orbitron,sans-serif;font-size:11px;line-height:1.1;text-align:center}
+.bk{transform:rotateY(180deg);writing-mode:vertical-rl;text-orientation:upright;letter-spacing:-.05em;overflow:hidden;padding:4px 0;white-space:nowrap}
+.c0 .bk{background:#e8c56a;color:#3a1316}
+.c1 .bk{background:#2a4a9e;color:#fff}
+.c2 .bk{background:#2f6b4f;color:#fff}
+.card3.wincard .bk{box-shadow:0 0 12px #e8c56a;border-color:#fff3c4}
+.vsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vs{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 6px;border-left:6px solid;background:#1c1513;font-size:11px}
+.vs b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vs em{font-style:normal;font-family:Orbitron,sans-serif;font-size:18px}
+.vs.c0{border-color:#e8c56a}.vs.c1{border-color:#2a4a9e}.vs.c2{border-color:#2f6b4f}
+.vs.winv{background:#b88f3a;color:#1d1412}
+@media(prefers-reduced-motion:reduce){.card3{transition:none}}
+#tourP .banner:not(.rb){background:rgba(14,10,10,.92);padding:.08em .5em;border:2px solid currentColor;border-radius:4px;text-shadow:none;box-shadow:0 4px 18px rgba(0,0,0,.6)}
+/* 結果画面のボタンは画面下に固定（スクロールなしで次のコンビへ） */
+#result{padding-bottom:calc(136px + env(safe-area-inset-bottom))}
+#result .acts{position:fixed;left:0;right:0;bottom:0;z-index:20;width:auto;margin:0 auto;padding:10px max(12px,calc((100vw - 560px)/2)) calc(10px + env(safe-area-inset-bottom));background:rgba(24,18,16,.97);border-top:1px solid rgba(217,171,69,.3);gap:8px}
+#result .acts .row{display:flex;gap:8px}
+#result .acts .row>*{min-height:44px;font-size:13px;padding:6px 4px;display:flex;align-items:center;justify-content:center;text-align:center}
+#result .acts .big{min-height:52px}
+#shot{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:16px}
+#shot[hidden]{display:none}
+.cupc{color:#e8c56a;font-weight:700}
+.cupc.win{color:#ffe9a8;font-weight:900}
+/* 100を超えたステータス：バーは満タンのまま光らせる */
+.st.over .bar i{background:linear-gradient(90deg,#d9ab45,#fff3c4)!important;box-shadow:0 0 12px #ffe9a8!important}
+.st.over b{color:#ffe9a8}
+.shotin{width:min(100%,640px);display:grid;gap:10px;text-align:center}
+.shotin img{width:100%;border-radius:8px;border:1px solid rgba(217,171,69,.4)}
+.shotin .row{display:flex;gap:8px}.shotin .row>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
+/* ページ下部の共通リンク。ゲームの操作ボタン（SPIN・オート・飛ばす）からは離して置く */
+.site-foot{border-top:1px solid var(--line);margin-top:28px;padding:20px 0 24px;display:grid;gap:14px}
+/* 画面下に固定されたドック／結果のボタンに隠れないよう、遊んでいる間だけ下を空ける */
+#game:not([hidden])~.site-foot,#result:not([hidden])~.site-foot{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 18px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="title">
+ <div class="hero" aria-hidden="true">
+  <svg viewBox="0 0 400 300">
+   <defs>
+    <radialGradient id="gl" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#f5b915" stop-opacity=".35"/><stop offset="1" stop-color="#f5b915" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5b915" stop-opacity=".55"/><stop offset="1" stop-color="#f5b915" stop-opacity="0"/></linearGradient>
+   </defs>
+   <rect width="400" height="300" fill="#070303"/>
+   <circle cx="200" cy="125" r="150" fill="url(#gl)"/>
+   <g stroke="#f5b915" stroke-opacity=".35" fill="none">
+    <path d="M0 210H400M0 226H400M0 246H400M0 272H400"/>
+    <path d="M200 205L200 300M200 205L120 300M200 205L40 300M200 205L-40 300M200 205L280 300M200 205L360 300M200 205L440 300"/>
+   </g>
+   <polygon points="186,0 214,0 250,210 150,210" fill="url(#beam)" opacity=".5"/>
+   <g fill="none" stroke="#f5b915">
+    <ellipse cx="200" cy="208" rx="70" ry="12" stroke-width="2"/>
+    <ellipse cx="200" cy="208" rx="100" ry="18" stroke-opacity=".4"/>
+    <circle cx="200" cy="110" r="58" stroke-opacity=".5" stroke-dasharray="4 6"/>
+    <circle cx="200" cy="110" r="76" stroke-opacity=".25"/>
+    <path d="M140 110a60 60 0 0 1 30-52" stroke-width="3"/>
+    <path d="M260 110a60 60 0 0 1-30 52" stroke-width="3"/>
+   </g>
+   <g fill="#170808" stroke="#fff6e8" stroke-width="2">
+    <ellipse cx="200" cy="206" rx="26" ry="6"/>
+    <rect x="197" y="128" width="6" height="78"/>
+    <rect x="187" y="84" width="26" height="40" rx="12"/>
+    <path d="M191 96h18M191 104h18M191 112h18" stroke="#f5b915"/>
+    <rect x="187" y="122" width="26" height="7" fill="#f5b915" stroke="none"/>
+   </g>
+   <g font-family="Orbitron,sans-serif" font-size="10" fill="#f5b915" opacity=".8">
+    <text x="18" y="26">MANZAI LIFE SLOT</text><text x="18" y="40" fill="#ad927f">SYS.READY / 15 YEARS</text>
+    <text x="330" y="26">REC ●</text>
+    <text x="18" y="290" fill="#ad927f">STAGE CENTER MIC</text>
+   </g>
+  </svg>
+ </div>
+ <div>
+  <div class="tag">MANZAI LIFE SLOT</div>
+  <h1 class="logo">芸人人生<span>スロット</span></h1>
+  <p class="lead">結成1年目から15年。毎年スロットを回して実力を積み上げ、漫才の頂点<span style="white-space:nowrap">「漫-1グランプリ」</span>を獲りにいく。</p>
+  <form class="form panel" id="setup">
+   <div><label for="cname">コンビ名</label>
+    <div class="row" style="flex-wrap:nowrap;margin-top:6px"><input type="text" id="cname" maxlength="14" autocomplete="off"><button type="button" class="ghost" id="rname" style="flex:none;white-space:nowrap">変更</button></div></div>
+   <button class="big" type="submit">コンビ結成</button>
+   <p class="small" style="margin:0">このゲームに出てくる大会・劇場・コンビ名はすべて架空です。実在の大会・団体・個人とは関係ありません。賭けや換金の要素はなく、現実のお金は一切かかりません。結果は乱数によるもので、現実の芸能活動や収入を示すものではありません。</p>
+  </form>
+ </div>
+</section>
+
+<section id="game" hidden>
+ <div class="hud2">
+  <div><div class="yr" id="yr"></div><div class="combo" id="hcombo"></div></div>
+  <div class="pwbox"><span class="small">総合力</span><b id="pw">0</b><span id="pwd"></span></div>
+ </div>
+ <div class="side">
+  <div class="panel sp">
+   <div class="stats" id="stats"></div>
+   <div id="popRow"></div>
+   <div class="rowlab"><span>劇場</span><div class="ladder" id="ladder"></div></div>
+   <div class="rowlab"><span>漫-1</span><div class="strip" id="strip" aria-label="毎年の漫-1グランプリの成績"></div></div>
+  </div>
+ </div>
+ <div class="main">
+  <div class="machine" id="tourP">
+   <div class="mtitle"><span id="mtitle">漫-1グランプリ</span><span id="mseason"></span></div>
+   <div id="tourStage"></div>
+   <div class="mnote" id="mnote"></div>
+  </div>
+  <div class="machine" id="slotP">
+   <div class="mtitle"><span id="stitle">練習スロット</span><span class="en" style="color:var(--cy);font-size:13px">SLOT</span></div>
+   <div id="slotStage"></div>
+  </div>
+  <div class="panel">
+   <h2 style="font-size:16px;margin-bottom:8px">芸人ログ <span class="tag">LOG</span></h2>
+   <ol class="log" id="log"></ol>
+  </div>
+ </div>
+ <div class="dock">
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="choice" id="choice" hidden></div>
+  <div class="dockrow">
+   <button class="ghost" id="auto" aria-pressed="false">オート</button>
+   <button class="big" id="go">SPIN</button>
+   <button class="ghost" id="skip">飛ばす</button>
+  </div>
+ </div>
+</section>
+
+<div id="shot" hidden role="dialog" aria-modal="true" aria-label="結果の画像を保存"><div class="shotin"><div class="small">画像を長押し（パソコンは右クリック）で保存して、Xの投稿に添付してください</div><img id="shotImg" alt=""><div class="row"><button class="ghost" id="shotDl">画像を保存</button><a class="big" id="shotX" target="_blank" rel="noopener">Xを開く</a></div><button class="ghost" id="shotClose">閉じる</button></div></div>
+<section id="result" hidden>
+ <div class="card" id="card"></div>
+ <p class="small">架空の大会・劇場・コンビによるゲームの結果です。賭けや換金の要素はなく、現実の芸能活動や収入を示すものではありません。</p>
+ <div class="acts">
+  <div class="row">
+   <button class="ghost" id="copy">結果をコピー</button>
+   <button class="ghost" id="share">Xでシェア</button>
+   <button class="ghost" id="rename">名前を決める</button>
+  </div>
+  <button class="big" id="again">もう一度、コンビを組む</button>
+ </div>
+</section>
+
+<footer class="site-foot">
+ <nav class="foot-links" aria-label="サイトの案内">
+  <a href="/">fu-koro のツール</a>
+  <a href="/about/">運営者情報</a>
+  <a href="/privacy/">プライバシーポリシー</a>
+  <a href="/contact/">お問い合わせ</a>
+ </nav>
+</footer>
+
+</div>
+<script>
+{
+// ===== 芸人人生スロット engine (UIと共通) =====
+const SL={neta:'発想力',manzai:'掛け合い',nin:'ニン',dokyo:'度胸',netsu:'闘志',naka:'コンビ仲'};
+const SDESC={neta:'ボケの新しさと構成',manzai:'間・テンポ・ツッコミ',nin:'その人にしか出せない味',dokyo:'大舞台での強さ',netsu:'賞レースへの執念',naka:'低いと解散の危機'};
+const SKEYS=['neta','manzai','nin','dokyo','netsu','naka'];
+// 伸びやすさ（g）は全設定で同じ。才能の差は初期値だけで出す（伸び方の差は成長タイプだけ）
+const SETTINGS=[{w:25,lo:1,hi:10,g:1,cap:72},{w:25,lo:11,hi:25,g:1,cap:77},{w:20,lo:16,hi:30,g:1,cap:82},{w:15,lo:22,hi:37,g:1,cap:87},{w:10,lo:31,hi:46,g:1,cap:93},{w:5,lo:41,hi:56,g:1,cap:100}];
+const TYPES=[{n:'早熟',w:1,m:[1.5,1,.6]},{n:'普通',w:1,m:[1,1,1]},{n:'晩成',w:1,m:[.6,1,1.4]}];
+const RANKS=['無所属','ユース','レギュラー'];
+const RANK_MD=[1,1.3,1.6], RANK_NE=[1,1,1.2];
+// 重み順: ネタ, 漫才力, ニン, 度胸, 熱量
+// 実力社会：1回戦〜準々決勝は実力差が強く効き（k大）、その年の出来の揺れは1/4。準決勝から先は揺れ1/2で、運の要素が残る。強いコンビは毎年のように勝ち上がる
+// 通過率は現実の大会に近づけた。ただし1〜3回戦は、アマチュアや記念出場が多い現実より通りやすい（才能のあるプロは序盤から通り、中位の才能でも準々決勝に届く）、3回戦約38%、準々決勝約23%、準決勝→決勝約29%、決勝→最終決戦約30%、最終決戦→優勝約33%
+const ROUNDS={
+ r1:{n:'1回戦',k:2,p:0.1,b:20,w:[.2,.5,.1,0,.2]},
+ r2:{n:'2回戦',k:2.5,p:0.001,b:30,w:[.3,.4,.1,0,.2]},
+ r3:{n:'3回戦',k:3,p:0.00015,b:48,w:[.4,.3,.1,0,.2]},
+ qf:{n:'準々決勝',k:4,p:0.99,b:88,w:[.5,.2,.1,.1,.1]},
+ sf:{n:'準決勝',k:6,p:0.9,b:88,w:[.4,.1,.2,.2,.1]},
+ rv:{n:'敗者復活戦',k:1.5,p:0.00024,b:70,w:[.3,.1,.2,.2,.2]},
+ f1:{n:'決勝',k:0.8,p:0.5,b:110,w:[.35,.1,.25,.2,.1]},
+ ff:{n:'最終決戦',k:0.6,p:0.5,b:110,w:[.3,0,.35,.2,.15]}
+};
+const MF=.25,MFF=.5,AW=.6,GM=.42,SF=30,RQ=38,RF=48,XQ=49,XF=59;
+const CUPS={
+ rookie:{n:'芸歴5年以下 新人漫才杯',sub:'芸歴5年目以下の若手大会',at:5,q:{p:.10,b:RQ,k:.8},f:{p:.11,b:RF,k:.5},w:[.35,.4,.1,.1,.05],fin:9},
+ shinei:{n:'XYZお笑いグランプリ',sub:'芸歴10年以内の若手大会',at:10,q:{p:.10,b:XQ,k:.8},f:{p:.10,b:XF,k:.5},w:[.4,.3,.15,.1,.05],fin:12}
+};
+const LV={0:'1回戦敗退',1:'2回戦敗退',2:'3回戦敗退',3:'準々決勝敗退',4:'準決勝敗退',6:'決勝進出',7:'準優勝',8:'優勝'};
+const DP=0.9,K=0.8,FORM=14,NK=9,PD=.08,YB=29,QB=21,GA=.8,GB=2.5;
+const PRACTICE_STATS=['neta','manzai','nin','dokyo','netsu'];
+const SYM={neta:'発',manzai:'掛',nin:'人',dokyo:'胸',netsu:'闘'};
+const SYMS=['7','発','掛','人','胸','闘'];
+// 当たり：7揃い(JACKPOT) / 同じ絵柄3つ(BIG) / リーチ止まり(惜しい) / ハズレ
+const TIERS=[{k:'jackpot',n:'JACKPOT',w:4},{k:'big',n:'BIG',w:13},{k:'reach',n:'リーチ',w:28},{k:'miss',n:'ハズレ',w:55}];
+
+const EVENTS=[
+ {t:'二人で温泉旅行。帰りの車でネタが1本できた',e:{},w:8},
+ {t:'売れない時期を、二人で牛丼をすすって越えた',e:{},w:8,c:g=>g.rank<2},
+ {t:'ネタ作りの負担が片方に偏り、楽屋の空気が重い',e:{},w:9},
+ {t:'相方だけにピンの仕事が来た',e:{},w:6},
+ {t:'予選の失敗を押し付け合って大ゲンカ',e:{},w:8,c:g=>g.lastLvl<=2},
+ {t:'単独ライブを開催。新ネタを5本おろした',e:{},w:7},
+ {t:'放送作家と組んで構成を練り直した',e:{},w:5},
+ {t:'バイトのシフトが増えすぎてネタを書く時間がない',e:{},w:7,c:g=>g.rank<2},
+ {t:'同じネタの使い回しが続いた',e:{},w:5},
+ {t:'失恋して丸坊主に。それがなぜか舞台でウケた',e:{},w:6},
+ {t:'不器用すぎる私生活がラジオで話題に',e:{},w:6},
+ {t:'キャラを作りすぎて、ネタの中で浮いた',e:{},w:5},
+ {t:'事務所の方針で「さわやか路線」に変更',e:{},w:4},
+ {t:'相方が体調を崩して3か月休養',e:{},w:4},
+ {t:'同期が賞レースで優勝。悔しくて眠れない',e:{},w:6,c:g=>g.year>=3},
+ {t:'結婚した。守るものができた',e:{},w:4,c:g=>g.year>=4},
+ {t:'営業の仕事が増えて、生活が安定してきた',e:{},w:5,c:g=>g.best>=4||g.rank>=2},
+ {t:'大舞台で大スベリ。しばらく夢に出た',e:{},w:4,c:g=>g.lastLvl>=4},
+ {t:'先輩に朝まで漫才論を叩き込まれた',e:{},w:5},
+ {t:'地方営業で、客3人の前で全力でやり切った',e:{},w:5},
+ {t:'毎晩、公園でネタ合わせを続けた',e:{},w:6},
+ {t:'劇場で撮ったネタ動画がSNSでバズった',e:{},w:4},
+ {t:'SNSの発言が炎上してしまった',e:{},w:2,c:g=>g.pop>=20},
+ {t:'深夜ラジオのハガキ職人時代の仲間と再会',e:{},w:3}
+];
+
+function rf(a,b,R){return a+(b-a)*R()}
+function ri(a,b,R){return Math.floor(rf(a,b+1,R))}
+function pickW(ws,R){let s=ws.reduce((a,b)=>a+b,0),x=R()*s;for(let i=0;i<ws.length;i++){x-=ws[i];if(x<0)return i}return ws.length-1}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function sig(x){return 1/(1+Math.exp(-x))}
+function logit(p){return Math.log(p/(1-p))}
+
+function newGame(name,R=Math.random){
+ const si=pickW(SETTINGS.map(s=>s.w),R),ti=pickW(TYPES.map(t=>t.w),R),S=SETTINGS[si],st={};
+ for(const k of ['neta','manzai','nin','dokyo','netsu'])st[k]=ri(S.lo,S.hi,R);
+ st.naka=ri(45,55,R);
+ const pop0=ri(0,5,R);
+ return {name,pop:pop0,fame:0,tv:0,radio:0,kan:0,declined:-9,titles:[],kaku:0,setting:si+1,type:ti,st,year:0,rank:0,best:-1,bestYear:0,lastLvl:-1,low1:0,boost:0,rookieBest:null,shineiBest:null,finals:0,history:[],ended:null};
+}
+function phase(y){return y<=5?0:y<=10?1:2}
+function mult(g,k){
+ let m=SETTINGS[g.setting-1].g*TYPES[g.type].m[phase(g.year)];
+ // 覚醒：JACKPOTを引くたびに伸びやすさが60%ずつ上がり続ける（GMは全体の伸びの倍率）（当たりが重なれば才能の低いコンビものし上がれる）
+ m*=(1+AW*(g.awk||0))*GM;
+ 
+ if(k==='manzai'||k==='dokyo')m*=RANK_MD[g.rank];
+ if(k==='neta')m*=RANK_NE[g.rank];
+ if(k==='neta'||k==='manzai')m*=1-busy(g);
+ return m;
+}
+// テレビ・ラジオで忙しいほどネタと掛け合いが伸びにくい
+function busy(g){return Math.min(.5,g.tv*.04+g.kan*.1+g.radio*.02)}
+// 人気（0〜100）
+function addFame(g,d){const o=g.fame,f=Math.floor(d),di=f+(Math.random()<d-f?1:0);g.fame=clamp(o+di,0,100);return g.fame-o}
+function addPop(g,d){const o=g.pop,f=Math.floor(d),di=f+(Math.random()<d-f?1:0);g.pop=clamp(o+di,0,100);return g.pop-o}
+function room(v){return clamp((100-v)/60,.05,1.2)}
+// 変化量は整数に丸める（端数は確率で切り上げ）。表示とズレないようにするため
+// 高い値ほど上がりにくい（60を超えると徐々に、90を超えるとかなり鈍る）。上限はなく、100を超えても伸びる
+// 当たり（BIG・JACKPOT・確変）のときは鈍りが弱く、最低でも0.6倍は伸びる
+let HIT=false;
+// 売れ始める（テレビ・冠番組を持つか、全国的な知名度が30以上）までは、100未満なら鈍らずに伸びる
+function sold(g){return g.tv>0||g.kan>0||g.fame>=SF}
+function damp(v,g){const d=v<=60||(v<100&&g&&!sold(g))?1:v>=100?.03:clamp(Math.pow((100.5-v)/40.5,DP),.03,1);return HIT?Math.max(d,.6):d}
+function add(g,k,d,raw){if(d>0&&!raw)d*=damp(g.st[k],g);const o=g.st[k],f=Math.floor(d),di=f+(Math.random()<d-f?1:0);g.st[k]=clamp(o+di,0,k==='naka'?100:999);return g.st[k]-o}
+// ステータスに上限はない（コンビ仲だけ0〜100）。高いほど伸びにくくなるだけで、100を超えた分も実力値にそのまま効く
+function grow(g,k,base){return add(g,k,base*mult(g,k))}
+
+function power(g,w){
+ const s=g.st, mz=s.manzai+clamp((s.naka-50)/5,-10,10), nt=s.netsu+g.boost;
+ return s.neta*w[0]+mz*w[1]+s.nin*w[2]+s.dokyo*w[3]+nt*w[4];
+}
+function overall(g){return Math.round(power(g,[.25,.25,.25,.15,.1]))}
+function prob(p,b,pw,k=K){return clamp(sig(logit(p)+k*(pw-b)/10),.005,.995)}
+
+// 春：練習スロット（基礎の伸び + スロット）
+function spring(g,R){
+ g.year++;
+ const gains={};
+ for(const k of ['neta','manzai','nin','dokyo'])gains[k]=grow(g,k,rf(GA,GB,R));
+ if(g.year>=8)gains.nin+=add(g,'nin',.8);
+ const inKaku=g.kaku>0;
+ // 成長タイプで当たりやすい時期が変わる（早熟は前半、晩成は後半にJACKPOT・BIGが出やすい）
+ // 人気が高いと劇場の出番が増え、ネタをかける場所が増える → JACKPOT・BIGが出やすい（人気50で約1.6倍、100で2.25倍）
+ const pm=1+g.pop/80,tm=TYPES[g.type].m[phase(g.year)],W=(inKaku?[6,34,34,26]:TIERS.map(t=>t.w)).map((w,i)=>i<2?w*tm*pm:w);
+ const tier=TIERS[pickW(W,R)].k;
+ if(inKaku)g.kaku--;
+ let kakuStart=0;
+ if(tier==='jackpot'){kakuStart=3;g.kaku=Math.max(g.kaku,3)}
+ else if(tier==='big'&&!inKaku&&R()<.3){kakuStart=2;g.kaku=2}
+ const yokoku=R()<({jackpot:.7,big:.55,reach:.25,miss:.08})[tier];
+ // 上限に達した能力は当たりの対象にしない（当たったのに+0を防ぐ）
+ const pool=PRACTICE_STATS;
+ const stat=pool[ri(0,pool.length-1,R)],S=SYM[stat];
+ // 当たりの最低保証（上の方では保証も鈍る。ただし当たりで+0にはしない）
+ const hit=(k,b,min,soft=true)=>{HIT=soft;let d=grow(g,k,b);const m=Math.max(1,Math.round(min*damp(g.st[k],g)));HIT=false;if(d<m)d+=add(g,k,m-d,true);return d};
+ let reels;
+ // 当たり（BIG・JACKPOT）以外のリールは+5まで。大きい数字は必ず当たりの演出つきで出す
+ const capOthers=keep=>{for(const k of Object.keys(gains)){if(keep.includes(k))continue;if(gains[k]>5){g.st[k]-=gains[k]-5;gains[k]=5}}};
+ const other=ex=>{let x;do{x=SYMS[ri(0,5,R)]}while(ex.includes(x));return x};
+ if(tier==='jackpot'){reels=['7','7','7'];g.awk=(g.awk||0)+1;for(const k of PRACTICE_STATS)gains[k]=(gains[k]||0)+hit(k,rf(3,14,R),2);{let dn=add(g,'naka',Math.min(rf(3,14,R),100-g.st.naka)||0);if(dn<1&&g.st.naka<100)dn+=add(g,'naka',1,true);gains.naka=dn}}
+ else if(tier==='big'){const bs=stat;reels=[SYM[bs],SYM[bs],SYM[bs]];gains[bs]=(gains[bs]||0)+hit(bs,12,10);
+  // 演出は数字で決める：+10以上はBIG WIN、+6〜9はWIN。+5以下しか伸びなかったら当たり扱いにしない
+  let t2='big';if(gains[bs]<6){t2='reach'}
+  capOthers(t2==='big'?[bs]:[]);if(t2==='reach'&&gains[bs]>5){g.st[bs]-=gains[bs]-5;gains[bs]=5}
+  return {tier:t2,win:t2==='big'?(gains[bs]>=10?'BIG WIN':'WIN'):null,stat:bs,reels,gains,inKaku,kakuStart,kakuLeft:g.kaku,yokoku}}
+ else if(tier==='reach'){reels=[S,S,other([S,'7'])];gains[stat]=(gains[stat]||0)+hit(stat,5,1,false)}
+ else{const a=other([]);reels=[a,other([a]),other([])];gains[stat]=(gains[stat]||0)+grow(g,stat,2.5)}
+ if(tier!=='jackpot')capOthers([]);
+ return {tier,win:null,stat,reels,gains,inKaku,kakuStart,kakuLeft:g.kaku,yokoku};
+}
+
+// 若手大会
+function cup(g,key,R){
+ // 若手大会は一度きり（新人漫才杯は5年目、XYZは10年目）
+ const C=CUPS[key];if(g.year!==C.at)return null;
+ // 出場者は芸歴の浅い組だけなのでレベルは漫-1より低い。自分の実力がその中でどの位置かで決まる
+ const pw=power(g,C.w)+(R()+R()+R()-1.5)*FORM,pq=prob(C.q.p,C.q.b,pw,C.q.k),pf=prob(C.f.p,C.f.b,pw,C.f.k);
+ const r={key,name:C.n,pq,pf,qual:R()<pq,win:false,fx:[]};
+ if(r.qual){r.win=R()<pf;add(g,'dokyo',5);r.fx.push('度胸+5');addFame(g,r.win?12:3);r.fx.push('劇場人気+'+addPop(g,r.win?15:8))}
+ const stage=r.win?2:r.qual?1:0;
+ const bk=key+'Best';g[bk]=Math.max(g[bk]??-1,stage);if(r.win)g[key+'Win']=g.year;
+ if(r.win&&key==='rookie'){if(g.rank===1){g.rank=2;r.fx.push('レギュラーに昇格')}add(g,'netsu',5);r.fx.push('闘志+5')}
+ if(r.win&&key==='shinei'){g.boost=10;r.fx.push('今年の漫-1で闘志ボーナス')}
+ return r;
+}
+
+// 夏：劇場ランク判定（漫才力で上下）
+function theater(g){
+ const sc=overall(g),old=g.rank;
+ if(g.rank===0)return {old,now:0,score:sc,offer:(sc>=25||g.pop>=25)&&g.year>=g.declined+2};
+ // ユースは漫才力が落ちると出番を失う（無所属へ）。レギュラーは降格なし
+ if(g.rank===1&&sc<24&&g.pop<20){g.rank=0;g.declined=g.year}
+ return {old,now:g.rank,score:sc};
+}
+// ユースカップ：ユースの中で1組だけがレギュラーに昇格
+const YCUP={n:'レギュラー昇格決定戦',q:{p:.25,b:QB},f:{p:.10,b:YB},w:[.3,.3,.15,.15,.1],fin:10};
+function youthCup(g,R){
+ if(g.rank!==1)return null;
+ // 基本は実力勝負。観客投票もあるので、同じ実力なら劇場人気が高い方が少しだけ有利（人気100でも+8）
+ const pw=power(g,YCUP.w)+g.pop*.08,pq=prob(YCUP.q.p,YCUP.q.b,pw),pf=prob(YCUP.f.p,YCUP.f.b,pw);
+ const r={pq,pf,qual:R()<pq,win:false};
+ if(r.qual){r.win=R()<pf;add(g,'dokyo',2)}
+ if(r.win){g.rank=2;addPop(g,8)}
+ return r;
+}
+function joinTheater(g,yes,R=Math.random){
+ if(yes){g.rank=1;return {}}
+ g.declined=g.year;const up=k=>{let d=add(g,k,ri(2,6,R));if(d<1)d+=add(g,k,1,true);return d};return {neta:up('neta'),netsu:up('netsu')};
+}
+// 秋〜冬：漫-1グランプリ
+function m1(g,R){
+ const seq=[],seed=g.lastLvl>=3;
+ let lvl=seed?1:0;
+ const order=seed?['r2','r3','qf','sf']:['r1','r2','r3','qf','sf'];
+ // 1回戦〜準々決勝は揺れを小さく（実力でほぼ決まる）。準決勝から先は当日の出来がより効く
+ const fr=(R()+R()+R()-1.5)*FORM,form=fr*MF,formF=fr*MFF,bz=busy(g)*8,run=k=>{const Rd=ROUNDS[k],fm=['r1','r2','r3','qf'].includes(k)?form:formF,p=prob(Rd.p,Rd.b,power(g,Rd.w)-bz+fm,Rd.k||K),pass=R()<p;seq.push({k,n:Rd.n,p,pass});return pass};
+ let toFinal=false;
+ for(let i=0;i<order.length;i++){
+  const k=order[i];
+  if(!run(k)){
+   lvl={r1:0,r2:1,r3:2,qf:3,sf:4}[k];
+   if(k==='sf'&&run('rv'))toFinal=true;
+   break;
+  }
+  if(k==='sf')toFinal=true;
+ }
+ if(toFinal){lvl=6;if(run('f1')){lvl=7;if(run('ff'))lvl=8}}
+ g.boost=0;
+ const fx=[];
+ if(lvl>=4){add(g,'dokyo',3);fx.push('度胸+3')}
+ if(lvl>=4&&lvl<=7){add(g,'netsu',8);fx.push('惜敗で闘志+8')}
+ if(lvl>=6){g.finals++;add(g,'naka',5)}
+ if(lvl===0){g.low1++;if(g.low1>=2){add(g,'netsu',-6);fx.push('1回戦負けが続き闘志-6')}}else g.low1=0;
+  // 知名度（全国区・非表示）：決勝（テレビ中継）で大きく動く。上がり幅は確率
+ const PG={0:0,1:0,2:.5,3:1,4:8,6:22,7:32,8:48},BRK={6:.2,7:.3,8:.45};
+ let pv=PG[lvl]*rf(.3,1.6,R);const brk=R()<(BRK[lvl]||0);if(brk)pv+=rf(12,28,R);
+ addFame(g,pv);if(brk)fx.push('放送後にブレイク！ 全国に名前が広まった');
+ // 劇場人気：準決勝あたりから劇場のお客さんに覚えてもらえる
+ const SG={2:2,3:4,4:12,6:16,7:16,8:16};const sg=addPop(g,(SG[lvl]||0)*rf(.7,1.3,R));if(sg>0)fx.push('劇場人気+'+sg);
+ if(lvl>=4&&lvl<8&&g.rank===1&&R()<.35){g.rank=2;fx.push('劇場の人気投票でレギュラー入り！')}
+ if(lvl>g.best){g.best=lvl;g.bestYear=g.year}
+ g.lastLvl=lvl;
+ if(lvl===8){g.titles.push(g.year);add(g,'netsu',-12);fx.push('頂点を獲って燃え尽き 闘志-12')}
+ return {seq,lvl,seed,fx};
+}
+
+// テレビ・冠番組・ラジオの本数
+// テレビ・ラジオ・冠番組：全国的な知名度が高いほど増えやすいが、増減はすべて確率
+function updateMedia(g,R){
+ const o={tv:g.tv,radio:g.radio,kan:g.kan};
+ const tgt=clamp(Math.floor((g.fame-20)/6),0,12);
+ if(g.tv<tgt&&R()<.65)g.tv+=R()<.3?2:1;
+ else if(g.tv>tgt&&R()<.55)g.tv-=R()<.3?2:1;
+ else if(g.tv>0&&R()<.15)g.tv--;
+ g.tv=clamp(g.tv,0,12);
+ if(g.radio<4&&R()<clamp((g.fame-15)/80,0,.4))g.radio++;else if(g.radio>0&&R()<.12+(g.fame<15?.35:0))g.radio--;
+ if(g.kan<4&&g.fame>=50&&R()<clamp((g.fame-45)/100+(g.st.nin-40)/200,0,.35))g.kan++;else if(g.kan>0&&R()<.15+(g.fame<40?.45:0))g.kan--;
+ if(g.tv+g.kan>0)add(g,'netsu',-busy(g)*8);
+ return {tv:g.tv-o.tv,radio:g.radio-o.radio,kan:g.kan-o.kan};
+}
+// 年末：イベント・解散判定
+function yearEnd(g,R){
+ const pool=EVENTS.filter(e=>!e.c||e.c(g)),ev=pool[pickW(pool.map(e=>e.w),R)],d={};
+ add(g,'netsu',rf(-5,3,R));
+ if(g.year>=13)add(g,'netsu',5);
+ if(g.rank>=2&&g.year>=8)add(g,'netsu',-2);
+ add(g,"naka",rf(-NK,NK*.8,R),true);
+ // 知名度（全国区）：毎年揺れる。高いほど落ちやすく、テレビに出ていると保ちやすい
+ addFame(g,-g.fame*(g.tv>0?.07:.14)+rf(-3,3,R)-(R()<.08?rf(6,15,R):0));
+ // 劇場人気：劇場に出ていると増え、出ていないと減る。ニンがあると覚えてもらいやすい。テレビで忙しいと出番が減る
+ // 全国区で知られていると劇場人気も引き上げられる（逆は成り立たない）
+ addPop(g,(g.rank>0?rf(0,4,R):-rf(2,6,R))+g.st.nin/50-g.pop*PD-g.tv*.5+rf(-3,3,R)+Math.max(0,g.fame-g.pop)*.5);
+ const media=updateMedia(g,R);
+ let split=false;
+ if(g.year<15&&g.st.naka<20&&R()<(20-g.st.naka)*.03+.1){split=true;g.ended='split'}
+ if(!g.ended&&g.year>=15)g.ended='full';
+ return {ev:ev.t,d,split,media};
+}
+
+function playYear(g,R=Math.random){
+ const y={};
+ y.spring=spring(g,R);
+ y.rookie=cup(g,'rookie',R);
+ y.shinei=cup(g,'shinei',R);
+ y.theater=theater(g);if(y.theater.offer)joinTheater(g,true);else y.ycup=youthCup(g,R);
+ y.m1=m1(g,R);
+ if(!g.ended)y.end=yearEnd(g,R);
+ g.history.push({year:g.year,lvl:y.m1.lvl,rank:g.rank,place:placeOf(y.m1.lvl,R)});
+ return y;
+}
+
+// その後の芸人人生：条件に合う結末から重み付きで1つ選ぶ
+// c: 条件（g, x）  x = {best, nin, neta, mz, dk, ns, nk, split, titles, rank}
+const ENDINGS=[
+ // 優勝
+ {t:'ゴールデンの司会者',d:'優勝の翌年から冠番組が始まり、気づけば夜7時の司会席に座っていた。漫才は年に一度の特番だけになったが、それでも毎年ネタは新作をおろす。',inc:'年収 億単位',c:x=>x.best>=8&&x.kan>=1&&!x.split,w:3},
+ {t:'全国ツアーの漫才師',d:'テレビのひな壇は性に合わず、毎年47都道府県を回る漫才ツアーへ。チケットは発売5分で完売する。',inc:'年収 数千万',c:x=>x.best>=8&&x.mz>=60&&x.tv<=2&&x.kan===0&&!x.split,w:3},
+ {t:'優勝特需の嵐',d:'優勝直後は1日4本の収録をこなす狂乱の1年。体重が8キロ落ちたが、その年の稼ぎで両親に家を建てた。',inc:'年収 数千万〜億',c:x=>x.best>=8&&!x.split,w:2},
+ {t:'伝説の連覇コンビ',d:'漫-1を2年連続で獲ったコンビとして、教科書に載るような存在に。若手は二人のネタを書き起こして研究している。',inc:'年収 億単位',c:x=>x.renpa&&!x.split,w:8},
+ {t:'二度頂点に立った王者',d:'一度獲っても終わらず、何年後かにもう一度頂点へ。「あの二人はまだ伸びる」と、審査員席からも語られる存在に。',inc:'年収 億単位',c:x=>x.titles>=2&&!x.renpa&&!x.split,w:8},
+ {t:'審査員席の人',d:'王者になって10年後、今度は漫-1の審査員席に座ることに。辛口の講評がたびたびネットで話題になる。',inc:'年収 数千万',c:x=>x.best>=8&&x.neta>=70&&!x.split,w:2},
+ // 決勝・準優勝
+ {t:'無冠の帝王',d:'優勝こそ逃したが、決勝の爪あとでテレビに呼ばれ続け、ひな壇からMCへ。「優勝コンビより売れた」と言われる。',inc:'年収 数千万',c:x=>x.best>=6&&x.best<8&&x.nin>=60&&x.tvBig&&!x.split,w:3},
+ {t:'ひな壇の名手',d:'トーク番組のひな壇で毎週見かける顔に。エピソードトークの引き出しが多く、MCから真っ先に振られる。',inc:'年収 数千万',c:x=>x.tv>=3&&x.dk>=50&&x.best<8&&!x.split,w:3},
+ {t:'劇場の看板',d:'ルミナ劇場の香盤表の一番上に名前がある。二人の出番になると、客席の空気が変わる。',inc:'年収 数百万〜1千万',c:x=>x.best>=4&&x.rank>=2&&x.best<8&&!x.split,w:3},
+ {t:'ロケの名手',d:'スタジオよりロケで輝くタイプ。地方の商店街を歩けば、おばちゃんたちに囲まれて動けなくなる。',inc:'年収 1千万前後',c:x=>x.best>=6&&x.nin>=45&&x.tv>=2&&x.best<8&&!x.split,w:2},
+ {t:'準優勝ネタがCMに',d:'最終決戦のネタのフレーズが流行語に。そのままお菓子のCMに起用され、子どもたちが真似をする。',inc:'年収 数千万',c:x=>x.ru&&x.best<8&&!x.split,w:3},
+ // 準決勝・準々決勝
+ {t:'YouTubeの人気者',d:'テレビより先にYouTubeで火がついた。チャンネル登録者は80万人。動画の企画会議がいちばん楽しい時間。',inc:'年収 1千万前後',c:x=>x.best>=3&&x.neta>=50&&x.best<6&&!x.split,w:3},
+ {t:'ラジオの帝王',d:'深夜ラジオが10年続く長寿番組に。テレビではあまり見ないのに、リスナーのイベントは武道館が埋まる。',inc:'年収 1千万前後',c:x=>x.radio>=3&&x.tv<=2&&x.kan===0&&!x.split,w:5},
+ {t:'人気先行のアイドル芸人',d:'劇場の出待ちは毎回100人超え。ネタより先に顔と名前が売れ、本人たちは少しだけ複雑。',inc:'年収 数百万〜1千万',c:x=>x.pop>=60&&x.best<6&&!x.split,w:4},
+ {t:'深夜のカリスマ',d:'深夜番組とラジオでカルト的な人気。リスナーが作ったグッズのTシャツが妙に売れる。',inc:'年収 数百万',c:x=>x.best>=4&&x.nin>=55&&x.best<6&&(x.radio>=1||x.tv>=1)&&!x.split,w:3},
+ {t:'全国を飛び回る営業芸人',d:'ショッピングモール、学園祭、地方の祭り。年間250ステージを回り、どんな客層でも必ず笑わせて帰る。',inc:'年収 数百万〜1千万',c:x=>x.best>=3&&x.mz>=55&&x.best<6&&x.tv<=3&&!x.split,w:3},
+ {t:'劇場の実力派',d:'テレビにはあまり出ないが、若手が「あの人たちの漫才を袖で見ろ」と言われる存在に。',inc:'年収 数百万',c:x=>x.best>=3&&x.rank>=1&&x.best<6&&x.tv<=1&&x.kan===0&&!x.split,w:3},
+ {t:'放送作家に転身',d:'ネタを書く力を買われ、人気番組の構成作家に。打ち上げではいまだに一番面白い。',inc:'年収 数百万〜1千万',c:x=>x.best>=2&&x.best<6&&x.neta>=55&&x.nin<55&&x.tvNone,w:2},
+ {t:'売れっ子が慕う先輩',d:'自分たちは一向に売れないが、売れっ子の後輩たちから異様に慕われる。テレビで名前を出されるたびに、劇場の客が少し増える。',inc:'年収 300万前後',c:x=>x.best<=4&&x.nk>=50&&x.nin>=45&&x.tvNone&&x.fame<40&&!x.split,w:4},
+ {t:'地元のスター',d:'地元のローカル番組でレギュラーを持ち、スーパーの店頭イベントは毎回満員。県内の知名度は全国区の芸人より上。',inc:'年収 数百万',c:x=>x.best>=2&&x.best<=4&&x.tv<=1&&x.kan===0&&!x.split,w:3},
+ {t:'漫才の先生',d:'お笑い養成所の講師に。教え子が漫-1の決勝に行った夜、ひとりで泣いた。',inc:'年収 数百万',c:x=>x.best>=3&&x.mz>=50&&x.best<6&&x.tv<=2&&x.kan===0&&!x.split,w:2},
+ // 下位・続ける
+ {t:'売れないけど辞めない',d:'15年たっても売れない。それでも毎月の新ネタライブは欠かさない。後輩からは「あの人の漫才は本当に面白い」と言われ続けている。',inc:'芸人収入 年数十万',c:x=>x.best<=3&&x.ns>=45&&x.tvNone&&x.fame<40&&!x.split,w:4},
+ {t:'舞台とバイトの二刀流',d:'昼は居酒屋、夜は小さなライブハウス。バイト先では店長より頼られている。',inc:'芸人収入 年数十万',c:x=>x.best<=3&&x.tvNone&&x.fame<40&&!x.split,w:3},
+ {t:'芸人YouTuberの裏方',d:'芸人は辞めたが、同期のYouTubeチャンネルの編集と構成を担当。再生数が伸びるたびに、裏で小さくガッツポーズ。',inc:'年収 数百万',c:x=>x.best<=3&&x.neta>=40&&x.tvNone,w:2},
+ // 辞める
+ {t:'会社員、飲み会の伝説',d:'芸人を辞めて会社員に。忘年会の余興は毎年社長が泣くほどウケる。',inc:'年収 平均くらい',c:x=>x.best<=3&&x.nin>=40&&x.tvNone,w:3},
+ {t:'保育士になった',d:'辞めたあと保育士に。毎朝の朝の会が単独ライブ状態で、子どもたちの爆笑で一日が始まる。',inc:'年収 平均くらい',c:x=>x.best<=3&&x.tvNone,w:2},
+ {t:'家業を継ぐ',d:'地元に帰って実家の酒屋を継いだ。店先での会話のツッコミだけは、いまだにプロ級。',inc:'年収 平均くらい',c:x=>x.best<=2&&x.tvNone,w:3},
+ {t:'トップ営業マン',d:'芸人を辞めて不動産の営業に。つかみのトークで契約を取りまくり、3年連続で社内トップ。',inc:'年収 1千万前後',c:x=>x.best<=3&&x.dk>=45&&x.tvNone,w:2},
+ // 解散
+ {t:'最終決戦の3位',d:'最終決戦まで進み、あと一歩の3位。その年の年末は「あの3組目」として特番に呼ばれ続け、翌年から劇場の客が倍になった。',inc:'年収 1千万前後',c:x=>x.best===7&&!x.ru&&!x.split,w:4},
+ {t:'バラエティの常連',d:'賞レースの成績より先に、バラエティで重宝される存在に。週に何本もの番組に出て、街を歩けば声をかけられる。',inc:'年収 数千万',c:x=>x.tv>=3&&x.best<8&&!x.split,w:4},
+ {t:'ローカル番組の顔',d:'地方局の夕方の情報番組にレギュラー出演。全国区ではないが、その県では誰もが知っている顔に。',inc:'年収 数百万〜1千万',c:x=>x.tv>=1&&x.tv<3&&x.best<6&&!x.split,w:3},
+ {t:'ピン芸人として再出発',d:'解散後、ピン芸人として再出発。一人になってニンがむき出しになり、ピン芸人の大会で決勝に進んだ。',inc:'年収 数百万',c:x=>x.split&&x.nin>=50,w:4},
+ {t:'新コンビ結成',d:'解散から半年、まだ漫才を諦めきれず別の相方と新コンビを結成。芸歴はリセットされ、また1回戦からやり直す。',inc:'芸人収入 年数十万',c:x=>x.split&&x.ns>=40,w:4},
+ {t:'元相方がテレビに',d:'解散後に引退。数年後、ピンになった元相方をテレビで見かけるようになった。うれしいような、悔しいような。',inc:'年収 平均くらい',c:x=>x.split,w:3},
+ {t:'居酒屋での再会',d:'解散して芸人を引退。数年後、元相方と居酒屋で再会し、昔のネタを小声でやって二人で笑った。',inc:'年収 平均くらい',c:x=>x.split&&x.nk<30,w:3},
+ {t:'芸人ラジオの名物作家',d:'解散後、深夜ラジオの構成作家に。番組で読まれるハガキのツッコミは、だいたいこの人が書いている。',inc:'年収 数百万',c:x=>x.split&&x.neta>=50,w:2}
+];
+function digest(g,R=Math.random){
+ const s=g.st,x={best:g.best,nin:s.nin,neta:s.neta,mz:s.manzai,dk:s.dokyo,ns:s.netsu,nk:s.naka,split:g.ended==='split',ru:g.history.some(h=>h.lvl===7&&h.place===2),tvBig:g.tv>=3||g.kan>=1,tvNone:g.tv===0&&g.kan===0,titles:g.titles.length,renpa:g.titles.some((y,i)=>i>0&&y===g.titles[i-1]+1),rank:g.rank,pop:g.pop,fame:g.fame,tv:g.tv,kan:g.kan,radio:g.radio};
+ let pool=ENDINGS.filter(e=>e.c(x));
+ // どの条件にも当たらないときの受け皿（テレビの有無で分ける）
+ if(!pool.length)pool=ENDINGS.filter(e=>e.t===(x.split?'元相方がテレビに':x.tvNone?'舞台とバイトの二刀流':'ローカル番組の顔'));
+ const e=pool[pickW(pool.map(e=>e.w),R)];
+ let extra='';
+ if(!x.split&&x.best<8&&s.netsu>=70)extra='15年を終えても熱は冷めない。出場制限のない別の大会で、もう一度てっぺんを目指す。';
+ return {title:e.t,text:e.d,extra,inc:e.inc};
+}
+// 漫-1の順位（その年に敗れたラウンドから、全エントリー中のおおよその順位）。組数は概数
+const PLACE={0:[1801,12000],1:[351,1800],2:[131,350],3:[31,130],4:[11,30],6:[4,10],7:[2,3],8:[1,1]};
+function placeOf(lvl,R=Math.random){const [a,b]=PLACE[lvl];return a+Math.floor(R()*(b-a+1))}
+// 芸人人生スコア（順位づけ用）
+const LVP={0:0,1:1,2:3,3:8,4:20,6:50,7:80,8:150};
+// 15年目時点の評価：今の漫才力・人気・仕事・劇場の立場＋タイトル（優勝や決勝の肩書きは残る）＋直近3年の漫-1
+function careerScore(g){const RL={0:0,1:0,2:1,3:3,4:8,6:20,7:30,8:30};
+ let sc=overall(g)+g.fame+g.kan*25+g.tv*6+g.radio*6+g.rank*12;
+ if(g.titles.length)sc+=60+20*(g.titles.length-1);else if(g.best>=6)sc+=25;else if(g.best===4)sc+=8;
+ for(const h of g.history.slice(-3))sc+=RL[h.lvl];
+ if(g.ended==='split')sc*=.6;return Math.round(sc)}
+// シミュレーション4万回の15年目時点スコアの分位点（0〜100%を0.5%刻み）
+const SCOREQ=[5,17,19,22,27,31,33,35,37,38,40,43,45,48,52,55,58,59,60,61,62,63,64,65,66,66,67,68,68,69,69,70,70,71,71,72,72,73,73,74,74,75,75,76,76,77,77,78,79,79,80,80,81,81,82,83,83,84,84,85,86,86,87,87,88,89,89,90,91,92,92,93,94,95,95,96,97,98,98,99,100,100,101,102,103,103,104,105,106,106,107,108,108,109,110,111,111,112,113,114,115,115,116,117,118,119,120,121,122,123,124,125,126,127,128,130,131,132,133,135,136,138,139,141,143,145,147,149,152,154,157,161,164,167,170,172,174,177,179,181,184,186,189,191,194,196,199,202,205,208,211,215,218,221,225,229,232,236,241,246,251,257,262,268,273,279,284,290,295,300,306,310,316,321,326,331,336,341,346,351,356,361,366,371,376,382,387,393,399,405,411,418,426,434,442,451,461,472,487,508,591];
+function careerRank(g){const sc=careerScore(g),Q=SCOREQ,n=Q.length-1;let p;
+ if(sc>=Q[n])p=1;else if(sc<=Q[0])p=0;else{let i=1;while(Q[i]<=sc)i++;p=(i-1+(sc-Q[i-1])/Math.max(1,Q[i]-Q[i-1]))/n}
+ // 上位ほど人数が詰まるように変換（エントリーにはアマチュアや記念参加も多いため）
+ const total=12000,A=[[0,12000],[.5,2500],[.8,400],[.9,60],[.97,15],[.99,5],[.998,2],[1,1]];
+ let j=1;while(j<A.length-1&&A[j][0]<p)j++;
+ const [p0,v0]=A[j-1],[p1,v1]=A[j],t=(p-p0)/(p1-p0);
+ const pos=Math.max(1,Math.round(Math.exp(Math.log(v0)+(Math.log(v1)-Math.log(v0))*t)));
+ const top=pos/total;
+ const grade=pos<=3?'S+':pos<=30?'S':pos<=150?'A':pos<=1000?'B':pos<=4000?'C':'D';
+ return {pos,total,top,grade};
+}
+function resLabel(lvl,place){if(lvl===8)return '優勝';if((lvl===6||lvl===7)&&place)return place===2?'準優勝':`決勝${place}位`;return LV[lvl]}
+function bestLabel(g){if(g.best<0)return '出場なし';if(g.best===6||g.best===7){const ps=g.history.filter(h=>h.lvl===6||h.lvl===7).map(h=>h.place).filter(Boolean);if(ps.length)return resLabel(g.best,Math.min(...ps))}return LV[g.best]}
+
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=Math.random;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// コンビ名：前半50語×後半50語から1つずつ選んでくっつける（2,500通り、偏りなし）
+const NA=['真夜中の','ほろ酔い','満月','三丁目の','おかわり','ハイパー','ネオン','すっぴん','火曜日の','やみつき','逆さま','爆速','裏庭の','つぎはぎ','ひみつの','ゆるふわ','絶好調','迷子の','はらぺこ','午前三時','たそがれ','でこぼこ','ぴかぴか','終電の','雨上がり','ふくれっ面','大盛り','しょっぱい','月曜日の','空飛ぶ','うわさの','二丁目の','銀色の','のんきな','とびきり','昭和の','真冬の','手作り','ななめ','おしゃべり','ねむたい','南口の','うっかり','元祖','路地裏の','秒速','まんまる','ちぐはぐ','忘れ物の','満腹'];
+const NB=['ペリカン','ラジオ','探偵団','商店街','クラブ','ブラザーズ','銀行','ポテト','番長','ロケット','食堂','パレード','カルテット','パンダ','温泉','郵便局','カンガルー','電車','印刷所','ハムスター','鉄工所','キャラメル','劇団','金魚','モンブラン','時刻表','灯台','ペンギン','コロッケ','車掌','大臣','怪獣','ドーナツ','公民館','インコ','手品師','ブランコ','おでん','観覧車','タヌキ','消防団','焼き芋','天文台','ラッコ','八百屋','トランペット','落花生','バス停','スリッパ','職人'];
+
+// タイトルを親の幅に必ず収める（フォント読み込み後と画面幅の変化時に調整）
+function fitLogo(){const l=document.querySelector('.logo');if(!l)return;const p=l.parentElement;l.style.fontSize='';let fs=parseFloat(getComputedStyle(l).fontSize);const w=p.clientWidth-parseFloat(getComputedStyle(p).paddingLeft)-parseFloat(getComputedStyle(p).paddingRight);
+ if(l.scrollWidth>w&&w>0){fs=Math.max(18,Math.floor(fs*w/l.scrollWidth*0.98));l.style.fontSize=fs+'px';let n=0;while(l.scrollWidth>w&&fs>18&&n++<20){fs--;l.style.fontSize=fs+'px'}}}
+addEventListener('resize',fitLogo);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitLogo);setTimeout(fitLogo,0);
+const pickName=()=>NA[Math.floor(R()*NA.length)]+NB[Math.floor(R()*NB.length)];
+const TH='ルミナ劇場';
+const RK=r=>r===0?'無所属':`${TH} ${RANKS[r]}`;
+const H=64;
+let G=null,auto=false,fast=false,waiter=null,prev={},prevPw=0,chooser=null;
+
+const go=$('#go'),autoB=$('#auto');
+const rname=()=>{$('#cname').value=pickName()};
+rname();$('#rname').onclick=rname;
+
+function tap(label){
+ go.textContent=label;
+ if(fast)return Promise.resolve();
+ go.disabled=false;
+ return new Promise(r=>{waiter=r;if(auto)setTimeout(release,650)});
+}
+function release(){if(waiter){const r=waiter;waiter=null;go.disabled=true;r()}}
+go.onclick=release;
+autoB.onclick=()=>{auto=!auto;autoB.setAttribute('aria-pressed',auto);if(auto){release();if(chooser)chooser(true)}};
+$('#skip').onclick=()=>{fast=true;auto=true;release();if(chooser)chooser(true)};
+const sleep=ms=>fast||!ms?Promise.resolve():new Promise(r=>setTimeout(r,auto?ms*.55:ms));
+
+function choose(opts){
+ if(fast||auto)return Promise.resolve(true);
+ const box=$('#choice');$('.dockrow').hidden=true;box.hidden=false;
+ box.innerHTML=opts.map((o,i)=>`<button data-i="${i}">${o.t}<small>${o.s}</small></button>`).join('');
+ return new Promise(r=>{
+  chooser=v=>{chooser=null;box.hidden=true;$('.dockrow').hidden=false;r(v)};
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>chooser(b.dataset.i==='0'));
+ });
+}
+function say(h){$('#msg').innerHTML=h}
+const pct=p=>(p*100<1?(p*100).toFixed(1):Math.round(p*100))+'%';
+const sgn=v=>(v>=0?'+':'')+Math.round(v);
+
+// 演出
+function banner(text,cls,sel='#slotP'){
+ if(fast)return;
+ const m=$(sel),b=document.createElement('div');
+ b.className='banner '+cls;b.textContent=text;m.appendChild(b);setTimeout(()=>b.remove(),1500);
+}
+function burst(color,n=28,sel='#slotP'){
+ if(fast||RM)return;
+ const m=$(sel);
+ for(let i=0;i<n;i++){const p=document.createElement('i');p.className='pt';const a=R()*Math.PI*2,d=80+R()*160;
+  p.style.cssText=`--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--c:${color}`;m.appendChild(p);setTimeout(()=>p.remove(),1100)}
+}
+function shake(sel){if(fast||RM)return;const m=$(sel);m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake')}
+function rays(sel,col='255,224,102'){if(fast||RM)return;const m=$(sel),r=document.createElement('div');r.className='rays';r.style.setProperty('--rc',col);m.appendChild(r);setTimeout(()=>r.remove(),2200)}
+function rain(sel,n=50){if(fast||RM)return;const m=$(sel),cols=['#ffe9a8','#f5b915','#ff3b30','#ffffff'];
+ for(let i=0;i<n;i++){const p=document.createElement('i');p.className='cf';p.style.cssText=`left:${R()*100}%;--c:${cols[i%4]};--d:${1.2+R()*1.3}s;--dl:${R()*.6}s;--x:${(R()-.5)*80}px`;m.appendChild(p);setTimeout(()=>p.remove(),2600)}}
+function flash(sel='#slotP'){if(fast||RM)return;const m=$(sel);m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
+
+// 練習スロット：6つのステータスのリールが回り、伸びた数値で止まる
+const HH=40;
+const NUMS_G=['+0','+1','+2','+3','+4','+5','+6','+8','+10','+12','+15'];
+function slotHTML(){
+ return `<div class="slot6" id="slot">${SKEYS.map(k=>`<div class="r6" data-k="${k}"><small>${SL[k]}</small><div class="win"><div class="track"></div></div></div>`).join('')}</div>
+ <div class="legend">ステータスごとにリールが回り、今年の伸びで止まります。大きく伸びると光ります。</div>`;
+}
+function clearFx(){document.querySelectorAll('.banner,.pt,.rays,.cf').forEach(e=>e.remove())}
+function idleSlot(){
+ clearFx();$('#slotStage').innerHTML=slotHTML();
+ document.querySelectorAll('.track').forEach(t=>t.innerHTML=['+?','+?','+?'].map(x=>`<div class="nv">${x}</div>`).join(''));
+}
+function spinSlot(res){
+ const cells=[...document.querySelectorAll('.r6')],slot=$('#slot');
+ const keyStats=res.tier==='jackpot'?[...PRACTICE_STATS,'naka']:res.tier!=='miss'?[res.stat]:[];
+ let order=0;
+ // 金枠は実際に伸びた当たりのリールだけ（+0のリールには付けない）
+ const sps=cells.map(c=>c.dataset.k).filter(k=>keyStats.includes(k)&&res.tier!=='reach'&&(res.gains[k]||0)>0);
+ const proms=cells.map(c=>{
+  const k=c.dataset.k,t=c.querySelector('.track'),v=sgn(res.gains[k]||0),special=sps.includes(k);
+  const i=special?6:order++;
+  const n=14+i*4+(special?14:0),arr=[];for(let j=0;j<n;j++)arr.push(NUMS_G[ri(0,NUMS_G.length-1,R)]);
+  arr.push(v,NUMS_G[ri(0,NUMS_G.length-1,R)]);
+  t.innerHTML=arr.map(x=>`<div class="nv">${x}</div>`).join('');
+  const hh=t.firstElementChild.offsetHeight||HH,end=-(arr.length-3)*hh;
+  const fin=()=>{c.classList.add('done');if(special)c.classList.add('gold')};
+  if(fast||RM){t.style.transition='none';t.style.transform=`translateY(${end}px)`;fin();return Promise.resolve()}
+  t.style.transition='none';t.style.transform='translateY(0)';void t.offsetHeight;
+  const d=(0.7+i*0.22+(special?1.2:0))*(auto?.6:1);
+  t.style.transition=`transform ${d}s cubic-bezier(.12,.6,.18,1)`;t.style.transform=`translateY(${end}px)`;
+  if(special)setTimeout(()=>{if(!c.classList.contains('done')){c.classList.add('chance');if(k===sps[0]){banner('CHANCE!','mg');$('#slotP').classList.add('tension')}}},(0.7+5*0.22)*(auto?.6:1)*1000);
+  return new Promise(r=>setTimeout(()=>{c.classList.remove('chance');fin();r()},d*1000));
+ });
+ return Promise.all(proms).then(()=>$('#slotP').classList.remove('tension'));
+}
+function showGains(){}
+
+// ピラミッド
+const M1T=[['win','優勝'],['ff','最終決戦'],['f1','決勝'],['sf','準決勝'],['qf','準々決勝'],['r3','3回戦'],['r2','2回戦'],['r1','1回戦']];
+function pyramid(tiers){
+ const n=tiers.length;clearFx();
+ $('#tourStage').innerHTML=`<div class="pyr">${tiers.map(([k,l],i)=>`<div class="tier${i===0?' top':''}" data-k="${k}" style="width:${34+66*i/(n-1)}%"><span>${l}</span><em></em></div>`).join('')}</div>`;
+}
+function tier(k){return document.querySelector(`.tier[data-k="${k}"]`)}
+function setTier(k,cls,em){const t=tier(k);if(!t)return;t.classList.remove('cur','ok','ng','seed','hot');if(cls)t.classList.add(cls);if(em!==undefined)t.querySelector('em').textContent=em}
+
+function render(){
+ $('#yr').innerHTML=`芸歴<span class="en">${Math.max(1,G.year)}</span>年目<small> / 15</small>`;
+ $('#hcombo').textContent=G.name;
+ $('#hcombo').textContent=`${G.name}｜漫-1最高：${bestLabel(G)}`;
+ const pw=totalSt(G),dp=pw-prevPw;
+ $('#pw').textContent=pw;$('#pwd').innerHTML=dp>0?`<span class="up">+${dp}</span>`:dp<0?`<span class="dn">${dp}</span>`:'';
+ $('#stats').innerHTML=SKEYS.map(k=>{const v=G.st[k],d=Math.round(v)-Math.round(prev[k]??v);
+  return `<div class="st${k==='naka'&&v<25?' warn':''}${v>100?' over':''}"><span>${SL[k]}<small>${SDESC[k]}</small></span><span class="bar"><i style="width:${Math.min(v,100)}%"></i></span><b>${Math.round(v)}${d>0?`<span class="up">+${d}</span>`:d<0?`<span class="dn">${d}</span>`:''}</b></div>`}).join('');
+ $('#popRow').innerHTML=popHTML();
+ $('#ladder').innerHTML=RANKS.map((n,i)=>`<span class="${i===G.rank?'on':i<G.rank?'past':''}">${n}</span>`).join('');
+ $('#strip').innerHTML=stripHTML();
+}
+const SHORT={0:'1回',1:'2回',2:'3回',3:'準々',4:'準決',6:'決勝',7:'2位',8:'優勝'};
+function stripHTML(){return Array.from({length:15},(_,i)=>{const h=G.history[i];return `<span class="${h?'l'+h.lvl:''}${i===G.year-1&&!h?' now':''}" title="${i+1}年目">${h?((h.lvl===6||h.lvl===7)&&h.place?h.place+'位':SHORT[h.lvl]):''}</span>`}).join('')}
+// 増減の表示は「前年の終わりから」。年の初めにだけ基準を取り直す
+function snap(){}
+function yearSnap(){prev={...G.st};prevPw=totalSt(G);prevPop=G.pop}
+// 表示用の総合力：6つのステータスの単純合計（最大600）
+function totalSt(g){return SKEYS.reduce((a,k)=>a+Math.round(g.st[k]),0)}
+let prevPop=0;
+function popHTML(){const d=G.pop-prevPop;return `<div class="stats poprow2"><div class="st pop"><span>劇場人気</span><span class="bar"><i style="width:${G.pop}%"></i></span><b>${G.pop}${d>0?`<span class="up">+${d}</span>`:d<0?`<span class="dn">${d}</span>`:''}</b></div><div class="media"><span>テレビ<b>${G.tv}</b>本</span><span>冠番組<b>${G.kan}</b>本</span><span>ラジオ<b>${G.radio}</b>本</span></div></div>`}
+function logYear(parts){const li=document.createElement('li');li.innerHTML=`<b>${G.year}年目</b>　`+parts.join('／');$('#log').prepend(li)}
+
+async function start(e){
+ e.preventDefault();
+ const name=$('#cname').value.trim()||pickName();
+ G=newGame(name,R);fast=false;auto=false;autoB.setAttribute('aria-pressed','false');
+ $('#log').innerHTML='';$('#mseason').textContent='WINTER';$('#mtitle').textContent='漫-1グランプリ';pyramid(M1T);$('#mnote').textContent=`エントリー 約${fmt(FIELD.r1[0])}組`;
+ $('#title').hidden=true;$('#result').hidden=true;$('#game').hidden=false;scrollTo(0,0);
+ yearSnap();render();
+ say(`「${esc(name)}」結成。15年でどこまで行けるか。`);
+ while(!G.ended)await playYearUI();
+ await sleep(600);
+ showResult();
+}
+$('#setup').addEventListener('submit',start);
+
+// 各ラウンドの組数（概数。決勝は敗者復活の1組を含む10組）
+const FIELD={r1:[12000,1800],r2:[1800,350],r3:[350,130],qf:[130,30],sf:[30,9],rv:[20,1],f1:[10,3],ff:[3,1]};
+const CUPF={rookie:{q:[2420,9],f:[9,1]},shinei:{q:[null,12],f:[12,1]}};
+const fmt=n=>n.toLocaleString('ja-JP');
+function frac(p){
+ if(p>=.995)return 'ほぼ確実';
+ if(p>=.5){const t=Math.round(p*10);return t>=10?'ほぼ確実':`約10分の${t}`}
+ const n=Math.round(1/p);return `約${fmt(n)}分の1`;
+}
+function fieldLine(inN,outN){return inN?`${fmt(inN)}組 → ${fmt(outN)}組`:`勝ち抜けば決勝${outN}組`}
+
+async function playYearUI(){
+ const parts=[];
+ yearSnap();
+ if(G.year===0){$('#stitle').textContent='1年目 · 練習スロット';idleSlot()}
+ await tap(G.year===0?'SPIN':`${G.year+1}年目へ ― SPIN`);
+ if(G.year>0){$('#stitle').textContent=`${G.year+1}年目 · 練習スロット`;idleSlot();await sleep(120)}
+ go.textContent='SPIN中…';
+ snap();render();
+ const s=spring(G,R);
+ const sp=$('#slotP');
+ $('#yr').innerHTML=`芸歴<span class="en">${G.year}</span>年目<small> / 15</small>`;
+ sp.classList.toggle('kaku',s.inKaku);
+ $('#stitle').textContent=`${G.year}年目 · ${s.inKaku?'確変中！':'練習スロット'}`;
+ if(s.yokoku&&!fast){
+  sp.classList.add('yokoku');
+  banner((s.tier==='jackpot'||s.tier==='big')&&R()<.6?'激アツ!!':'チャンス!?','mg jp');
+  shake('#slotP');await sleep(950);sp.classList.remove('yokoku');
+ }
+ await spinSlot(s);
+ render();
+ if(s.tier==='jackpot'){rays('#slotP');banner('JACKPOT!!','gold');flash();shake('.main');shake('.side');burst('#ffe9a8',40);rain('#slotP',40)}
+ else if(s.tier==='big'){rays('#slotP','245,185,21');banner(s.win+'!','cy');shake('#slotP');burst('#f5b915')}
+ if(s.kakuStart){await sleep(1300);banner('確変突入!!','rb jp');sp.classList.add('kaku');burst('#ff3b30',30)}
+ else if(s.inKaku&&s.kakuLeft===0){await sleep(600);sp.classList.remove('kaku');banner('確変終了','mg jp')}
+ if(s.kakuLeft>0)$('#stitle').textContent=`${G.year}年目 · 確変中（残り${s.kakuLeft}回）`;
+ render();
+ say((s.kakuStart?`<span class="big-r gold">確変突入</span>この先${s.kakuLeft}年、当たりやすい！ `:'')+(s.tier==='jackpot'?'<span class="big-r gold">JACKPOT</span>すべての力が大きく伸びた！':s.tier==='big'?`<span class="big-r">${s.win}</span>${SL[s.stat]}が大きく伸びた。`:s.tier==='reach'?`${SL[s.stat]}がよく伸びた一年。`:'地道な練習の一年。'));
+ await sleep(1500);
+
+ for(const key of ['rookie','shinei']){
+  const C=CUPS[key],F=CUPF[key];
+  if(G.year!==C.at)continue;
+  snap();
+  go.textContent='若手大会 開催中…';
+  $('#mtitle').textContent=C.n;$('#mseason').textContent='SUMMER';$('#mnote').textContent=C.sub+'。一度きりのチャンス';
+  pyramid([['w','優勝'],['f',`決勝（${C.fin}組）`],['q','予選']]);
+  say(`<span class="big-r">${C.n}</span>出場できるのは今年が最後。`);
+  await sleep(900);
+  const r=cup(G,key,R);
+  setTier('q','cur','挑戦中');$('#mnote').innerHTML=`予選：${fieldLine(F.q[0],F.q[1])}`;await sleep(1200);
+  setTier('q',r.qual?'ok':'ng',r.qual?'通過':'敗退');
+  if(r.qual){await sleep(500);setTier('f','cur','挑戦中');$('#mnote').innerHTML=`決勝：${C.fin}組 → 優勝1組`;await sleep(1400);
+   setTier('f',r.win?'ok':'ng',r.win?'優勝':'敗退');if(r.win){setTier('w','ok','');banner('優勝!!','gold jp','#tourP');burst('#ffe9a8',28,'#tourP')}}
+  render();
+  const res=r.win?'優勝！':r.qual?'決勝進出':'予選敗退';
+  say(`${C.n}：<span class="big-r${r.win?' gold':r.qual?'':' bad'}">${res}</span>${r.fx.length?`<span class="small">${r.fx.join('　')}</span>`:''}`);
+  parts.push(`${C.n} ${res}`);
+  await sleep(1800);
+ }
+
+ const th=theater(G);
+ if(th.offer){
+  render();
+  say(`<span class="big-r">${TH}から声がかかった</span>劇場に所属しますか？`);
+  const yes=await choose([{t:'所属する',s:'ユースとして出番をもらう。掛け合いと度胸が伸びやすくなる'},{t:'所属しない',s:'フリーで自由にやる（発想力・闘志が少し伸びる）'}]);
+  snap();const d=joinTheater(G,yes,R);render();
+  if(yes){banner('劇場所属','cy jp');say(`<span class="big-r">${TH} ユースに所属</span>毎年のレギュラー昇格決定戦で優勝すればレギュラーに昇格。`);parts.push(`${TH} ユースに所属`)}
+  else{say(`<span class="big-r">所属を断った</span>自分たちの場所は自分たちで作る。また声がかかるかも。<span class="small">発想力${sgn(d.neta)}　闘志${sgn(d.netsu)}</span>`);parts.push('劇場の誘いを断る')}
+  await sleep(1800);
+ }else if(th.now<th.old){
+  render();
+  say(`<span class="big-r bad">劇場の出番を失った</span>ユースから外れ、無所属に戻った。`);
+  parts.push('ユースから外れ無所属に');
+  await sleep(1800);
+ }else if(G.rank===1){
+  snap();
+  go.textContent='昇格決定戦 開催中…';
+  $('#mtitle').textContent=YCUP.n;$('#mseason').textContent='SUMMER';$('#mnote').textContent='基本は実力勝負。観客投票もあり、同じ実力なら劇場人気が高い方が少し有利';
+  pyramid([['w','レギュラー昇格'],['f',`決勝（${YCUP.fin}組）`],['q','予選']]);
+  await sleep(800);
+  const r=youthCup(G,R);
+  setTier('q','cur','挑戦中');await sleep(1000);
+  setTier('q',r.qual?'ok':'ng',r.qual?'通過':'敗退');
+  if(r.qual){await sleep(400);setTier('f','cur','挑戦中');tier('f').classList.add('hot');$('#tourP').classList.add('tension');await sleep(1300);$('#tourP').classList.remove('tension');
+   setTier('f',r.win?'ok':'ng',r.win?'優勝':'敗退');
+   if(r.win){setTier('w','ok','');rays('#tourP','245,185,21');banner('レギュラー昇格!!','gold jp','#tourP');burst('#ffe9a8',30,'#tourP')}}
+  render();
+  const res=r.win?'優勝・レギュラー昇格！':r.qual?'決勝で敗退':'予選敗退';
+  say(`${YCUP.n}：<span class="big-r${r.win?' gold':r.qual?'':' bad'}">${res}</span>`);
+  parts.push(`${YCUP.n} ${res}`);
+  await sleep(1800);
+ }
+
+ snap();
+ go.textContent='漫-1 開催中…';
+ $('#mtitle').textContent='漫-1グランプリ';$('#mseason').textContent='WINTER';$('#mnote').textContent=`エントリー 約${fmt(FIELD.r1[0])}組`;
+ pyramid(M1T);
+ say('年に一度の漫-1グランプリ。');
+ await sleep(1000);
+ const m=m1(G,R);
+ if(m.seed){setTier('r1','seed','シード');say('前年の成績でシード。2回戦から登場。')}
+ const place=placeOf(m.lvl,R);
+ for(const rd of m.seq){
+  const k=rd.k==='rv'?'sf':rd.k,F=FIELD[rd.k];
+  if(rd.k==='ff'){setTier(k,'cur','開票中');await voteShow(m.lvl===8?1:place)}
+  const big=['sf','rv','f1','ff'].includes(rd.k);
+  if(rd.k==='rv'){const t=tier('sf');t.querySelector('span').textContent='敗者復活戦';t.classList.add('rvx');banner('敗者復活戦へ','mg jp','#tourP');$('#mtitle').textContent='漫-1グランプリ 敗者復活戦';await sleep(900)}
+  setTier(k,'cur',rd.k==='rv'?'復活をかけて':'挑戦中');if(big){tier(k).classList.add('hot');$('#tourP').classList.add('tension')}
+  $('#mnote').innerHTML=rd.k==='rv'?`敗者復活戦：準決勝で敗れた${fmt(F[0])}組 → 決勝へ行けるのは${F[1]}組`:`${rd.n}：${fieldLine(F[0],F[1])}`;
+  await sleep(rd.k==='f1'||rd.k==='ff'?1500:1000);
+  $('#tourP').classList.remove('tension');
+  setTier(k,rd.pass?'ok':'ng',rd.pass?(rd.k==='rv'?'復活！':'通過'):(rd.k==='sf'&&m.seq.some(x=>x.k==='rv')?'敗退…':'敗退'));
+  if(rd.pass&&rd.k==='sf')banner('決勝進出!','cy jp','#tourP');
+  if(rd.pass&&rd.k==='rv')banner('敗者復活!!','cy jp','#tourP');
+  if(rd.pass&&rd.k==='f1')banner('最終決戦へ!','cy jp','#tourP');
+  if(big&&rd.pass&&rd.k!=='ff'){shake('#tourP');burst('#f5b915',16,'#tourP')}
+  if(!rd.pass&&(rd.k==='f1'||rd.k==='ff'))banner('惜敗…','mg jp','#tourP');
+  if(big)await sleep(500);
+  if(rd.k==='sf'&&!rd.pass)await sleep(600);
+ }
+ if(m.lvl===8){setTier('win','ok','');rays('#tourP');banner(G.titles.length>1?`${G.titles.length}度目の優勝!!`:'優勝!!','gold jp','#tourP');flash('#tourP');shake('.main');shake('.side');burst('#ffe9a8',48,'#tourP');rain('#tourP',60)}
+ else if(m.lvl>=6)burst('#f5b915',18,'#tourP');
+ G.history.push({year:G.year,lvl:m.lvl,rank:G.rank,place});
+ $('#mnote').innerHTML=`今年の順位：<b>${m.lvl===8?'1位':'約'+fmt(place)+'位'}</b>（約${fmt(FIELD.r1[0])}組中）`;
+ parts.unshift(`漫-1 <b>${resLabel(m.lvl,place)}</b>（${m.lvl===8?'1位':'約'+fmt(place)+'位'}）`);
+
+ let ev=null;
+ if(!G.ended){ev=yearEnd(G,R);
+  parts.push(`年末：${esc(ev.ev)}`);
+  const md=ev.media,mm=[];if(md.kan>0)mm.push('冠番組スタート！');if(md.kan<0)mm.push('冠番組が終了');if(md.radio>0)mm.push('ラジオのレギュラー獲得');if(md.radio<0)mm.push('ラジオが終了');if(md.tv>0)mm.push(`テレビのレギュラー${G.tv}本に`);if(md.tv<0)mm.push(`テレビのレギュラーが${G.tv}本に減った`);
+  if(mm.length)parts.push(`<b>${mm.join('・')}</b>`);}
+ render();
+ say(`漫-1グランプリ：<span class="big-r${m.lvl===8?' gold':m.lvl<=2?' bad':''}">${resLabel(m.lvl,place)}${m.lvl===8?(G.titles.length>1?`！！（${G.titles.length}度目）`:'！！'):''}</span><span class="small">${m.lvl===8?'':'約'+fmt(place)+'位　'}${m.fx.join('　')}</span>${ev&&ev.split?'<span class="big-r bad">年末、コンビ解散……</span>':''}`);
+ logYear(parts);
+ if(G.ended)await tap('結果を見る');
+}
+
+
+// 最終決戦の開票：審査員9人が1票ずつ。結果（1位/2位/3位）は抽選済みの順位に合わせる
+function votesFor(rank){
+ for(let t=0;t<500;t++){const v=[0,0,0];for(let i=0;i<9;i++)v[Math.floor(R()*3)]++;
+  const me=v[0],o=[v[1],v[2]];const mx=Math.max(...o),mn=Math.min(...o);
+  if(rank===1&&me>mx)return v;
+  if(rank===2&&mx>me&&me>mn)return v;
+  if(rank===3&&me<mn)return v}
+ return rank===1?[5,3,1]:rank===2?[3,5,1]:[1,5,3];
+}
+async function voteShow(rank){
+ if(fast)return;
+ const names=[G.name];while(names.length<3){const n=pickName();if(!names.includes(n))names.push(n)}
+ const v=votesFor(rank),seq=[];v.forEach((c,i)=>{for(let j=0;j<c;j++)seq.push(i)});
+ for(let i=seq.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[seq[i],seq[j]]=[seq[j],seq[i]]}
+ const box=document.createElement('div');box.className='vote';
+ box.innerHTML=`<div class="vt">最終決戦　審査員9人による投票</div>
+ <div class="boards">${seq.map((c,i)=>`<div class="bd"><div class="card3 c${c}"><div class="fc fr">漫<br>-<br>1</div><div class="fc bk" style="font-size:${Math.min(14,Math.floor(118/Math.max(5,[...names[c]].length)))}px">${esc(names[c])}</div></div><span>${'ABCDEFGHI'[i]}</span></div>`).join('')}</div>
+ <div class="vsum">${names.map((n,i)=>`<div class="vs c${i}"><b>${esc(n)}</b><em>0</em></div>`).join('')}</div>`;
+ $('#tourP').appendChild(box);
+ const cards=[...box.querySelectorAll('.card3')],sums=[...box.querySelectorAll('.vs')],cnt=[0,0,0];
+ await sleep(1500);
+ for(let i=0;i<9;i++){
+  cards[i].classList.add('flip');
+  await sleep(i>=6?1300:800);
+  const c=seq[i];cnt[c]++;sums[c].querySelector('em').textContent=cnt[c];
+ }
+ const top=cnt.indexOf(Math.max(...cnt));sums[top].classList.add('winv');
+ box.querySelectorAll('.card3.c'+top).forEach(x=>x.classList.add('wincard'));
+ await sleep(2200);
+ box.remove();
+}
+
+function shareText(d){
+ const T=G.titles,top=T.length?`漫-1グランプリ優勝${T.length>1?T.length+'回':''}（${T.join('・')}年目）！`+(G.ended==='split'?`芸歴${G.year}年目で解散`:''):G.ended==='split'?`芸歴${G.year}年目で解散（漫-1最高：${bestLabel(G)}）`:`15年の漫-1最高成績：${bestLabel(G)}`;
+ const cups=['rookie','shinei'].filter(k=>G[k+'Best']>=1).map(k=>`${CUPN[k][0]} ${G[k+'Best']===2?'優勝':'決勝進出'}`);
+ return `【芸人人生スロット】\nコンビ「${G.name}」\n才能設定${G.setting}・${TYPES[G.type].n}\n${top}${cups.length?'\n'+cups.join('・'):''}\nその後：${d.title}`;
+}
+// 結果画像の代替テキスト。画像が表示されないときでも、何年目・どのコンビ・最高成績が伝わるようにする
+function shotAlt(d){
+ const span=G.ended==='split'?`芸歴${G.year}年目で解散`:'15年を走り切った';
+ const best=G.titles.length>1?`優勝 ${G.titles.length}回`:bestLabel(G);
+ return `結果カードの画像。コンビ「${G.name}」、${span}。漫-1グランプリの最高成績は${best}。総合力 ${totalSt(G)}。その後の芸人人生は「${d.title}」。`;
+}
+// 結果画像のモーダル：閉じるボタンと Escape で閉じる
+const closeShot=()=>{$('#shot').hidden=true};
+$('#shotClose').onclick=closeShot;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#shot').hidden){e.preventDefault();closeShot()}});
+// 画像の保存：ブラウザのふつうのダウンロード
+let shotBlob=null;
+$('#shotDl').onclick=()=>{
+ if(!shotBlob)return;
+ const url=URL.createObjectURL(shotBlob);
+ const a=document.createElement('a');a.href=url;a.download='geinin-slot.png';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+// シェア用の結果画像（1200×675）
+async function drawShot(d){
+ try{await document.fonts.ready}catch(_){}
+ const W=1200,H=675,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+ const JP='"Zen Kaku Gothic New",sans-serif',EN='Orbitron,sans-serif';
+ const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#3a1316');bg.addColorStop(.45,'#1d1412');bg.addColorStop(1,'#151010');c.fillStyle=bg;c.fillRect(0,0,W,H);
+ c.strokeStyle='rgba(217,171,69,.6)';c.lineWidth=3;c.strokeRect(18,18,W-36,H-36);
+ const txt=(t,x,y,f,col,al='left',max)=>{c.font=f;c.fillStyle=col;c.textAlign=al;c.textBaseline='alphabetic';if(max){let sz=parseInt(f.match(/(\d+)px/)[1]);while(c.measureText(t).width>max&&sz>12){sz-=2;c.font=f.replace(/\d+px/,sz+'px')}}c.fillText(t,x,y)};
+ txt('芸人人生スロット',50,72,`900 30px ${JP}`,'#d9ab45');txt('RESULT',W-50,72,`700 22px ${EN}`,'#d9ab45','right');
+ const L=50,LW=600;
+ txt(G.ended==='split'?`芸歴${G.year}年目で解散`:'15年を走り切った',L,128,`700 22px ${JP}`,'#b9aca6');
+ txt(G.name,L,200,`900 64px ${JP}`,'#fff6e8','left',LW);
+ txt('漫-1グランプリ 最高成績',L,252,`700 22px ${JP}`,'#b9aca6');
+ const champ=G.best===8;txt(G.titles.length>1?`優勝 ×${G.titles.length}`:bestLabel(G),L,316,`900 56px ${JP}`,champ?'#ffe9a8':'#ece6e1','left',LW);
+ txt(`才能設定 ${G.setting}　${TYPES[G.type].n}　総合力 ${totalSt(G)}`,L,368,`700 24px ${JP}`,'#ece6e1');
+ // 15年の成績
+ const COL={0:['#2e2222','#bfaeae'],1:['#45302c','#e6d6d6'],2:['#5e3a2e','#f3e3d6'],3:['#7d4a2c','#fff'],4:['#a3672a','#fff'],6:['#cf9a2a','#2a0a00'],7:['#ecc03f','#2a0a00'],8:['#fff3c4','#6a0a10']};
+ txt('15年の漫-1成績',L,418,`700 20px ${JP}`,'#b9aca6');
+ const bw=(LW+40-14*5)/15;for(let i=0;i<15;i++){const h=G.history[i],x=L+i*(bw+5),y=432,col=h?COL[h.lvl]:null;c.fillStyle=col?col[0]:'rgba(255,255,255,.08)';c.fillRect(x,y,bw,44);
+  if(h){txt((h.lvl===6||h.lvl===7)&&h.place?h.place+'位':SHORT[h.lvl],x+bw/2,y+29,`900 15px ${JP}`,col[1],'center',bw-4)}}
+ txt('その後の芸人人生',L,530,`700 20px ${JP}`,'#b9aca6');
+ txt(d.title,L,584,`900 40px ${JP}`,'#ffe9a8','left',LW+40);
+ // 若手大会で決勝以上なら、下に一行（色だけ変える）
+ {let bx=L;for(const key of ['rookie','shinei']){const v=G[key+'Best'];if(!(v>=1))continue;const lab=`${CUPN[key][0]} ${v===2?'優勝':'決勝進出'}`;
+  txt(lab,bx,630,`700 22px ${JP}`,v===2?'#ffe9a8':'#e8c56a');c.font=`700 22px ${JP}`;bx+=c.measureText(lab).width+28}}
+ // 右：ステータス
+ const R0=760,RW=390;c.fillStyle='rgba(0,0,0,.28)';c.fillRect(R0-30,110,RW+60,500);
+ const rows=SKEYS.map(k=>[SL[k],Math.round(G.st[k]),'#d9ab45']).concat([['劇場人気',G.pop,'#ff6fa3']]);
+ rows.forEach(([n,v,col],i)=>{const y=160+i*62;txt(n,R0,y,`700 22px ${JP}`,'#ece6e1');txt(String(v),R0+RW,y,`700 24px ${EN}`,'#fff6e8','right');
+  c.fillStyle='rgba(255,255,255,.1)';c.fillRect(R0,y+12,RW,12);c.fillStyle=v>100?'#fff3c4':col;c.fillRect(R0,y+12,RW*Math.min(v,100)/100,12)});
+ txt(`テレビ ${G.tv}本　冠番組 ${G.kan}本　ラジオ ${G.radio}本`,R0+RW/2,590,`700 20px ${JP}`,'#b9aca6','center');
+ return cv;
+}
+// 若手大会の成績バッジ：決勝進出以上は大きく強調
+const CUPN={rookie:['新人漫才杯',5],shinei:['XYZお笑いグランプリ',10]};
+function cupHTML(key){const v=G[key+'Best'];
+ // 決勝進出以上は色だけ変える（文字の大きさはそのまま）
+ return v==null?'―':v>=1?`<span class="cupc${v===2?' win':''}">${v===2?'優勝':'決勝進出'}</span>`:'予選敗退'}
+function showResult(){
+ const d=digest(G,R),C3=['予選敗退','決勝進出','優勝'];
+ $('#game').hidden=true;$('#result').hidden=false;scrollTo(0,0);
+ const ending=G.ended==='split'?`芸歴${G.year}年目で解散`:'15年を走り切った';
+ $('#card').innerHTML=`
+ <div class="head"><span>芸人人生スロット</span><span class="tag">RESULT</span></div>
+ <div class="body">
+  <div><div class="small">${ending}</div><div class="rname">${esc(G.name)}</div></div>
+  <div><div class="small">漫-1グランプリ 最高成績${G.titles.length?`（${G.titles.join('・')}年目）`:G.bestYear?`（${G.bestYear}年目）`:''}</div><div class="best main${G.best===8?' gold':''}">${G.titles.length>1?`優勝 ×${G.titles.length}`:bestLabel(G)}</div></div>
+  <div class="reveal"><span>才能設定 ${G.setting}</span><span>${TYPES[G.type].n}</span><span>総合力 ${totalSt(G)}</span></div>
+  <div class="small">15年の漫-1成績</div><div class="strip">${stripHTML()}</div>
+  <div class="small">新人漫才杯 ${cupHTML('rookie')}／XYZお笑いグランプリ ${cupHTML('shinei')}／劇場：${RK(G.rank)}</div>
+  <div class="dg"><div class="small">その後の芸人人生</div><h2>${d.title}</h2><p>${d.text}</p>${d.extra?`<p>${d.extra}</p>`:''}</div>
+  <div class="small">劇場人気 ${G.pop}　テレビ ${G.tv}本　冠番組 ${G.kan}本　ラジオ ${G.radio}本</div>
+  <div class="stats">${SKEYS.map(k=>`<div class="st${G.st[k]>100?' over':''}"><span>${SL[k]}</span><span class="bar"><i style="width:${Math.min(G.st[k],100)}%"></i></span><b>${Math.round(G.st[k])}</b></div>`).join('')}</div>
+ </div>`;
+ const t=shareText(d);
+ const xurl='https://twitter.com/intent/tweet?text='+encodeURIComponent(t);
+ $('#share').onclick=async()=>{
+  const cv=await drawShot(d),url=cv.toDataURL('image/png');
+  try{const b=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([b],'geinin-slot.png',{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+  shotBlob=await new Promise(r=>cv.toBlob(r,'image/png'));$('#shotImg').src=url;$('#shotImg').alt=shotAlt(d);$('#shotX').href=xurl;$('#shotDl').textContent='画像を保存';$('#shot').hidden=false};
+ $('#copy').textContent='結果をコピー';
+ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('#copy').textContent='コピーしました'}catch(_){$('#copy').textContent='コピーできませんでした'}};
+}
+$('#again').onclick=()=>{rname();start({preventDefault(){}})};
+$('#rename').onclick=()=>{$('#result').hidden=true;$('#title').hidden=false;rname();scrollTo(0,0)};
+}
+</script>
+</body>
+</html>

@@ -2,15 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fu-koro.com/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://fu-koro.com/geinin-life/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://fu-koro.com/about/</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://fu-koro.com/privacy/</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://fu-koro.com/contact/</loc>
