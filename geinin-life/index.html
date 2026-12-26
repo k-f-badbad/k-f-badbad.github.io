@@ -1227,7 +1227,7 @@ async function voteShow(rank){
 function shareText(d){
  const T=G.titles,top=T.length?`漫-1グランプリ優勝${T.length>1?T.length+'回':''}（${T.join('・')}年目）！`+(G.ended==='split'?`芸歴${G.year}年目で解散`:''):G.ended==='split'?`芸歴${G.year}年目で解散（漫-1最高：${bestLabel(G)}）`:`15年の漫-1最高成績：${bestLabel(G)}`;
  const cups=['rookie','shinei'].filter(k=>G[k+'Best']>=1).map(k=>`${CUPN[k][0]} ${G[k+'Best']===2?'優勝':'決勝進出'}`);
- return `【芸人人生スロット】\nコンビ「${G.name}」\n才能設定${G.setting}・${TYPES[G.type].n}\n${top}${cups.length?'\n'+cups.join('・'):''}\nその後：${d.title}`;
+ return `【芸人人生スロット】\nコンビ「${G.name}」\n才能設定${G.setting}・${TYPES[G.type].n}\n${top}${cups.length?'\n'+cups.join('・'):''}\nその後：${d.title}\n※架空の大会をめぐる無料ゲームです\nhttps://fu-koro.com/geinin-life/`;
 }
 // 結果画像の代替テキスト。画像が表示されないときでも、何年目・どのコンビ・最高成績が伝わるようにする
 function shotAlt(d){
