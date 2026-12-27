@@ -35,6 +35,7 @@ button{cursor:pointer}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
 [hidden]{display:none!important}
 .small{font-size:13px;color:var(--mute)}
+.datalink{display:inline-block;min-height:44px;padding:13px 0;font-size:13px}
 
 .panel{background:linear-gradient(180deg,rgba(245,185,21,.06),transparent 40%),var(--panel);border:1px solid var(--line);padding:16px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));position:relative}
 .tag{font-family:Orbitron,sans-serif;font-size:12px;color:var(--cy);letter-spacing:.04em}
@@ -485,6 +486,7 @@ body{color:var(--ink);background:linear-gradient(180deg,#3a1316 0%,#1d1412 38%,#
    <button class="big" type="submit">コンビ結成</button>
    <p class="small" style="margin:0">このゲームに出てくる大会・劇場・コンビ名はすべて架空です。実在の大会・団体・個人とは関係ありません。賭けや換金の要素はなく、現実のお金は一切かかりません。結果は乱数によるもので、現実の芸能活動や収入を示すものではありません。</p>
   </form>
+  <p class="small" style="margin:0"><a class="datalink" href="/geinin-life/probability/">15年後の結果はどう分かれるか（結果のデータ）</a></p>
  </div>
 </section>
 
@@ -531,6 +533,7 @@ body{color:var(--ink);background:linear-gradient(180deg,#3a1316 0%,#1d1412 38%,#
 <section id="result" hidden>
  <div class="card" id="card"></div>
  <p class="small">架空の大会・劇場・コンビによるゲームの結果です。賭けや換金の要素はなく、現実の芸能活動や収入を示すものではありません。</p>
+ <p class="small" style="margin:0"><a class="datalink" href="/geinin-life/probability/">どれくらい珍しい結果だったのか（結果のデータ）</a></p>
  <div class="acts">
   <div class="row">
    <button class="ghost" id="copy">結果をコピー</button>
