@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>架空の競走馬で予想を当てる無料ブラウザゲーム｜ウマ読み</title>
+<meta name="description" content="架空の出走表を読んで着順を予想する無料のブラウザゲームです。登録もインストールも不要で、現金のやり取りはありません。">
+<meta name="theme-color" content="#1b5e43">
+<link rel="canonical" href="https://fu-koro.com/umayomi/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="架空の競走馬で予想を当てる無料ブラウザゲーム｜ウマ読み">
+<meta property="og:description" content="架空の出走表を読んで着順を予想する無料のブラウザゲームです。登録もインストールも不要で、現金のやり取りはありません。">
+<meta property="og:url" content="https://fu-koro.com/umayomi/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fu-koro.com/ogp-umayomi.png">
+<meta property="og:site_name" content="fu-koro のツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b9d581f3-f758-4d59-aff1-66523ba27ad9" data-exclude-hash="true"></script>
+<link rel="stylesheet" href="/site.css">
+<style>
+main { max-width: 680px; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0 0 16px; }
+.card > h2 { margin: 0 0 8px; font-size: 1rem; padding-left: 10px; border-left: 4px solid var(--felt); line-height: 1.5; }
+.fineprint { color: var(--ink-soft); font-size: 0.75rem; line-height: 1.6; margin: 8px 0 0; }
+
+/* 持ち金と番組 */
+.funds { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.funds b { font-size: 1.75rem; font-variant-numeric: tabular-nums; color: var(--felt); line-height: 1.2; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 4px 0 0; font-size: 0.9375rem; }
+.meta .race-name { font-weight: 700; }
+.chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; font-size: 0.8125rem; }
+.chip.turf { background: #e3f1e6; border-color: #9cc4a6; }
+.chip.dirt { background: #f1e9df; border-color: #c9ae8e; }
+
+/* 出走表。.c-waku / .c-name の box-shadow はぼかし半径 0 の 1px 線で、border を引けない
+   position: sticky のセルに罫線を足すためのもの。映像では影もぼかしも使わない（外部設計 [VIDEO]） */
+/* 枠番の色。色の値はここにだけ書く */
+:root {
+  --waku-1: #ffffff; --waku-2: #1b1b1b; --waku-3: #d7384c; --waku-4: #2168c4;
+  --waku-5: #f2cf26; --waku-6: #199a51; --waku-7: #ea7a1d; --waku-8: #f2a0c0;
+  --waku-ink-dark: #141414; --waku-ink-light: #ffffff;
+}
+.scroller { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.entries { border-collapse: separate; border-spacing: 0; font-size: 0.8125rem; width: 100%; }
+table.entries th, table.entries td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; background: var(--surface); }
+table.entries thead th { position: sticky; top: 0; z-index: 3; background: #e7efe9; font-size: 0.75rem; }
+/* .c-name の left は .c-waku の幅（中身 20px ＋ 左右の余白 4px ずつ）と同じにする */
+table.entries .c-waku { position: sticky; left: 0; z-index: 2; box-sizing: content-box; width: 20px; min-width: 20px; text-align: center; box-shadow: 1px 0 0 var(--line); }
+table.entries thead .c-waku { z-index: 4; }
+table.entries .c-name { position: sticky; left: 28px; z-index: 2; box-shadow: 1px 0 0 var(--line); }
+table.entries thead .c-name { z-index: 4; }
+table.entries tr.picked td { background: #e8f3ec; }
+table.entries tr.picked .c-waku { box-shadow: inset 3px 0 0 var(--felt), 1px 0 0 var(--line); }
+.waku { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; box-sizing: border-box; border: 1px solid transparent; border-radius: 4px; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--waku-ink-light); }
+.waku.w1 { background: var(--waku-1); color: var(--waku-ink-dark); border-color: var(--ink-soft); }
+.waku.w2 { background: var(--waku-2); }
+.waku.w3 { background: var(--waku-3); }
+.waku.w4 { background: var(--waku-4); }
+.waku.w5 { background: var(--waku-5); color: var(--waku-ink-dark); }
+.waku.w6 { background: var(--waku-6); }
+.waku.w7 { background: var(--waku-7); color: var(--waku-ink-dark); }
+.waku.w8 { background: var(--waku-8); color: var(--waku-ink-dark); }
+.horse-line { display: flex; align-items: center; gap: 4px; font-weight: 700; }
+.horse-line .no { min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; }
+.horse-sub { color: var(--ink-soft); font-size: 0.6875rem; }
+.horse-odds { font-variant-numeric: tabular-nums; }
+.pastrun { font-variant-numeric: tabular-nums; font-size: 0.6875rem; line-height: 1.5; }
+.pastrun .place { font-size: 1.25rem; font-weight: 700; }
+.pastrun .place.p1 { color: #b3261e; }
+.pastrun .place.p2 { color: #1f5fae; }
+.pastrun .place.p3 { color: #1c7a43; }
+table.entries .none { color: var(--ink-soft); }
+
+/* 馬の印（出走表・選択・映像で同じ見た目を使う） */
+.silk { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px; border: 2px solid; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.silk.p-sash { background-image: linear-gradient(60deg, transparent 40%, currentColor 40%, currentColor 60%, transparent 60%); }
+.silk.p-hoop { background-image: linear-gradient(transparent 38%, currentColor 38%, currentColor 62%, transparent 62%); }
+.silk.p-stripe { background-image: repeating-linear-gradient(90deg, transparent 0 4px, currentColor 4px 7px); }
+.silk.p-dots { background-image: radial-gradient(currentColor 28%, transparent 30%); background-size: 9px 9px; }
+.silk.p-stars { background-image: repeating-linear-gradient(45deg, transparent 0 5px, currentColor 5px 7px); }
+.silk.mini { flex: none; width: 16px; height: 16px; border-radius: 4px; }
+.silk span, .runner span { position: relative; background-color: inherit; border-radius: 3px; padding: 0 2px; }
+
+/* 券種・馬・金額 */
+.picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.picker button { min-height: 44px; min-width: 44px; padding: 6px 14px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 700; }
+.picker button[aria-pressed="true"] { border-color: var(--felt); background: #d9ebe0; color: #10402e; }
+.picker button[aria-pressed="true"]::before { content: "✓ "; }
+.horses { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.horses button { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); padding: 2px; }
+.horses button[aria-pressed="true"] { border-color: var(--felt); border-width: 3px; background: #d9ebe0; }
+.horses .pop { font-size: 0.625rem; color: var(--ink-soft); line-height: 1; }
+.horses button[aria-pressed="true"] .pop { color: #10402e; font-weight: 700; }
+.amount { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.amount output { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 5em; text-align: right; }
+.amount button { min-height: 44px; min-width: 52px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 700; }
+.act { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.act button { flex: 1 1 auto; min-height: 48px; border-radius: 8px; border: 2px solid var(--felt); background: var(--felt); color: var(--felt-ink); font-weight: 700; padding: 8px 12px; }
+.act button.sub { background: var(--surface); color: var(--felt); }
+.act button:disabled { opacity: 0.45; cursor: default; }
+.msg { margin: 8px 0 0; min-height: 1.6em; font-size: 0.875rem; font-weight: 700; color: #9d3b2f; }
+.slips { list-style: none; margin: 8px 0 0; padding: 0; font-size: 0.875rem; }
+.slips li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px dotted var(--line); font-variant-numeric: tabular-nums; }
+.slips .paid { color: var(--felt); font-weight: 700; }
+.slips .lost { color: var(--ink-soft); }
+
+/* 映像 */
+.track { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; padding: 18px 0 4px; }
+.track.turf { background: repeating-linear-gradient(0deg, #3e7d57 0 22px, #45865e 22px 44px); }
+.track.dirt { background: repeating-linear-gradient(0deg, #8a6f53 0 22px, #937a5d 22px 44px); }
+.lane { position: relative; height: 22px; }
+.runner { position: absolute; left: 0; top: 0; width: 26px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 5px; border: 2px solid; font-size: 0.6875rem; font-weight: 700; font-variant-numeric: tabular-nums; will-change: transform; }
+.goal { position: absolute; top: 16px; bottom: 0; right: 13px; width: 3px; background: repeating-linear-gradient(0deg, #fff 0 6px, #c0392b 6px 12px); }
+.goal-label { position: absolute; right: 4px; top: 1px; font-size: 0.6875rem; line-height: 16px; color: #fff; }
+.telop { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 8px 0 0; font-weight: 700; }
+.telop .phase { font-size: 1rem; }
+.skiprow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.skiprow button { min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 2px solid var(--felt); background: var(--surface); color: var(--felt); font-weight: 700; }
+.skiprow label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 0.875rem; }
+.skiprow input { width: 20px; height: 20px; }
+
+/* 結果 */
+table.result { border-collapse: collapse; width: 100%; font-size: 0.8125rem; }
+table.result th, table.result td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+table.result .num { text-align: right; font-variant-numeric: tabular-nums; }
+table.result tr.top td { background: #f3f8f4; font-weight: 700; }
+.balance { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 10px 0 0; font-variant-numeric: tabular-nums; }
+.balance dt { color: var(--ink-soft); }
+.balance dd { margin: 0; font-weight: 700; }
+
+/* 記録 */
+.record { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+.record dt { color: var(--ink-soft); }
+.record dd { margin: 0; font-weight: 700; }
+.share { width: 100%; font: inherit; font-size: 0.875rem; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fbfdfb; color: var(--ink); }
+details { margin: 0 0 12px; }
+summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+.terms { margin: 0; }
+.terms dt { font-weight: 700; margin-top: 8px; }
+.terms dd { margin: 0; }
+
+@media (max-width: 360px) {
+  main { padding-left: 10px; padding-right: 10px; }
+  .funds b { font-size: 1.5rem; }
+  /* 320px で「前走」の列を丸ごと収めるために余白だけ詰める（既定の余白では 3px 足りない）。
+     .c-waku は幅と .c-name の left が連動しているので触らない。 */
+  table.entries .c-name { padding-left: 2px; padding-right: 2px; }
+  table.entries td.pastrun,
+  table.entries thead th:not(.c-waku):not(.c-name) { padding-left: 3px; padding-right: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .runner { will-change: auto; }
+}
+</style>
+</head>
+<body>
+<header class="site-header is-sub">
+<a class="site-name" href="/">fu-koro のツール</a>
+<h1>ウマ読み</h1>
+</header>
+<main>
+
+<section id="intro" class="card">
+<h2>架空の出走表を読んで、着順を当てる</h2>
+<p>1 年に 20 回ある架空の G1 を、出走表だけを手がかりに予想していくゲームです。持ち金 10,000 円から始めて、どこまで伸ばせるかを競います。</p>
+<p class="fineprint">このゲームの「G1」はゲーム内だけの格付けで、実在の格付け制度や競馬の統括団体とは関係ありません。</p>
+<div class="act">
+<button type="button" id="start">はじめる</button>
+<button type="button" id="resume" class="sub" hidden>続きから</button>
+</div>
+<p class="msg" id="intro-msg" role="status"></p>
+<noscript><p class="msg">このゲームは JavaScript が必要です。有効にしてからお試しください。</p></noscript>
+<p class="fineprint">画面に表示される金額はゲーム内の数値です。</p>
+</section>
+
+<section id="purse" class="card" hidden>
+<h2>持ち金</h2>
+<p class="funds"><b id="funds">0</b> <span>円</span> <span class="chip" id="peak"></span></p>
+<p class="fineprint">画面に表示される金額はゲーム内の数値です。</p>
+</section>
+
+<section id="program" class="card" hidden>
+<h2>今日のレース</h2>
+<p class="meta"><span id="when"></span> <span class="race-name" id="race-name"></span> <span class="chip" id="surface"></span> <span id="distance"></span> <span id="course"></span></p>
+<p class="fineprint">このゲームの「G1」はゲーム内だけの格付けで、実在の格付け制度や競馬の統括団体とは関係ありません。</p>
+</section>
+
+<section id="card" class="card" hidden>
+<h2>出走表</h2>
+<div class="scroller">
+<table class="entries">
+<thead><tr><th class="c-waku">枠</th><th class="c-name">馬番・馬名</th><th>前走</th><th>前々走</th><th>3走前</th></tr></thead>
+<tbody id="entries"></tbody>
+</table>
+</div>
+<p class="fineprint">表が切れているときは、横にスクロールすると続きが見られます。</p>
+</section>
+
+<section id="buy" class="card" hidden>
+<h2>券種と馬と金額を決める</h2>
+<div class="picker" id="kinds" role="group" aria-label="券種を選ぶ"></div>
+<p class="fineprint" id="kind-help"></p>
+<div class="horses" id="horses" role="group" aria-label="馬を選ぶ"></div>
+<div class="amount">
+<button type="button" id="minus"></button>
+<output id="stake" aria-live="off">100</output><span>円</span>
+<button type="button" id="plus"></button>
+<button type="button" id="max-stake">全額</button>
+</div>
+<div class="act">
+<button type="button" id="place">この馬券を買う</button>
+<button type="button" id="close" class="sub">締め切ってレースへ</button>
+</div>
+<p class="msg" id="buy-msg" role="status"></p>
+<ul class="slips" id="slips"></ul>
+<p class="fineprint">画面に表示される金額はゲーム内の数値です。</p>
+</section>
+
+<section id="video" class="card" hidden>
+<h2>レースの様子</h2>
+<div class="track" id="track"><div class="goal"></div><span class="goal-label" id="goal-label"></span></div>
+<p class="telop"><span class="phase" id="phase"></span></p>
+<div class="skiprow">
+<button type="button" id="skip"></button>
+<label><input type="checkbox" id="auto-skip"><span id="auto-skip-label"></span></label>
+</div>
+<p class="fineprint">レースの映像は、ゲーム内の計算結果をもとに描いた図です。実在のレースの映像ではありません。</p>
+</section>
+
+<section id="result" class="card" hidden>
+<h2>結果</h2>
+<div class="scroller">
+<table class="result">
+<thead><tr><th>着</th><th>馬番</th><th>馬名</th><th class="num">単勝</th></tr></thead>
+<tbody id="finish"></tbody>
+</table>
+</div>
+<ul class="slips" id="paid"></ul>
+<div class="skiprow" id="autoskip-row" hidden>
+<button type="button" id="watch-again"></button>
+<span class="fineprint" id="autoskip-note"></span>
+</div>
+<dl class="balance">
+<dt>買った額</dt><dd id="staked">0 円</dd>
+<dt>返ってきた額</dt><dd id="returned">0 円</dd>
+<dt>このレースの増減</dt><dd id="delta">±0 円</dd>
+</dl>
+<div class="act" id="result-act">
+<button type="button" id="next">次のレースへ</button>
+<button type="button" id="quit" class="sub">やめて記録を残す</button>
+</div>
+<p class="fineprint">画面に表示される金額はゲーム内の数値です。</p>
+</section>
+
+<section id="over" class="card" hidden>
+<h2 id="over-title">記録</h2>
+<dl class="record">
+<dt>手持ち</dt><dd id="r-funds"></dd>
+<dt>最高到達額</dt><dd id="r-peak"></dd>
+<dt>レース数</dt><dd id="r-races"></dd>
+<dt>的中率</dt><dd id="r-hit"></dd>
+</dl>
+<p class="fineprint">画面に表示される金額はゲーム内の数値です。</p>
+<label class="fineprint" for="share">この記録を貼り付ける文</label>
+<textarea class="share" id="share" rows="3" readonly></textarea>
+<div class="act">
+<button type="button" id="copy">文をコピーする</button>
+<button type="button" id="again" class="sub">もう一度はじめる</button>
+</div>
+<p class="msg" id="over-msg" role="status"></p>
+</section>
+
+<section id="about" class="card">
+<h2>このゲームについて</h2>
+<p>このゲームに現金の入金・出金・換金・景品はありません。</p>
+<p>登場する競走馬・騎手・レース・競馬場・格付けはすべて架空です。実在のものとは関係ありません。</p>
+<p>このゲームの「G1」はゲーム内だけの格付けで、実在の格付け制度や競馬の統括団体とは関係ありません。</p>
+<p>レースの映像は、ゲーム内の計算結果をもとに描いた図です。実在のレースの映像ではありません。</p>
+<p>遊んだ記録はお使いの端末の中にだけ保存されます。別の端末には引き継がれません。</p>
+<details>
+<summary>言葉の意味</summary>
+<dl class="terms">
+<dt>単勝</dt><dd>1 着になる馬を 1 頭選ぶ買い方。</dd>
+<dt>複勝</dt><dd>3 着までに入る馬を 1 頭選ぶ買い方。当たりやすいぶん、返ってくる額は小さい。</dd>
+<dt>馬連</dt><dd>1 着と 2 着になる 2 頭を、順番を問わずに選ぶ買い方。</dd>
+<dt>人気</dt><dd>売れ行きの順位。1 がいちばん売れている馬。</dd>
+<dt>単勝のオッズ</dt><dd>1 着になったとき、100 円が何倍になって返るかの目安。</dd>
+<dt>脚質</dt><dd>走り方のくせ。逃げは前、先行は前より少し後ろ、差しは中ほど、追込は後方から進む。</dd>
+<dt>枠</dt><dd>馬番を 2 頭ずつまとめた区分。色で見分ける。</dd>
+<dt>上がり</dt><dd>ゴール前 600m にかかった時間（秒）。小さいほど終盤に速い。</dd>
+<dt>適性</dt><dd>その馬が力を出しやすい馬場。芝・ダート・両方の 3 種類。</dd>
+</dl>
+</details>
+</section>
+
+</main>
+<footer class="site-footer">
+<ul class="footer-links">
+<li><a href="/about/">運営者情報</a></li>
+<li><a href="/privacy/">プライバシーポリシー</a></li>
+<li><a href="/contact/">お問い合わせ</a></li>
+</ul>
+<small>© 2026 fu-koro</small>
+</footer>
+<script src="game.js?v=97feee60"></script>
+<script>
+/*
+ * 描画層。DOM を触るのはここだけで、判断はすべて game.js（src/umayomi/）に任せる。
+ * ここに計算を書かない。乱数も引かない（種は時計から取る）。
+ */
+(function () {
+  'use strict';
+  var api = window.umayomi;
+  if (!api) {
+    // game.js だけが読めなかった場合。<noscript> は出ないので、ここで知らせる
+    document.getElementById('start').disabled = true;
+    document.getElementById('intro-msg').textContent =
+      'ゲームを読み込めませんでした。このゲームは JavaScript が必要です。ページを再読み込みしてください。';
+    return;
+  }
+
+  /*
+   * 映像に出す文言の定数表。映像の中の文字はここだけに書く（外部設計 [PAGES]）。
+   * 審査はスクリーンショットを見るので、現金性の語をここに置かない。
+   */
+  var TELOP = {
+    start: 'スタート',
+    middle: '道中',
+    stretch: '直線',
+    goal: '1 着の馬がゴール板を通過',
+    skip: '映像を飛ばす',
+    toResult: '結果を見る',
+    autoSkip: '次から自動で飛ばす',
+    autoSkipOn: '映像は自動で飛ばしています。',
+    watchAgain: '次から映像を見る',
+    goalLine: 'ゴール板'
+  };
+
+  var STYLE_LABEL = { front: '逃げ', stalk: '先行', late: '差し', closer: '追込' };
+  var SURFACE_LABEL = { turf: '芝', dirt: 'ダ' };
+  var APTITUDE_LABEL = { turf: '芝向き', dirt: 'ダート向き', both: '芝ダート' };
+  // 選ぶ頭数（need）は書かない。api.NUMBERS_PER_BET から引く（2 か所に書くと黙ってずれる）
+  var KINDS = [
+    { kind: 'win', label: '単勝', help: '1 着になる馬を 1 頭選びます。' },
+    { kind: 'place', label: '複勝', help: '3 着までに入る馬を 1 頭選びます。' },
+    { kind: 'quinella', label: '馬連', help: '1 着と 2 着になる 2 頭を、順番を問わずに選びます。' }
+  ];
+  var UNIT = api.BET_UNIT;
+  var BET_ERROR = {
+    'insufficient-funds': '持ち金が足りません。',
+    'not-a-unit': '金額は ' + UNIT + ' 円単位で選んでください。',
+    'wrong-count': '選んだ頭数が券種と合っていません。',
+    'unknown-number': 'その馬番は出走していません。',
+    closed: 'このレースはもう締め切りました。'
+  };
+  var DURATION = 10000;
+  // 画面の好みを置く鍵。遊びの保存（api.SAVE_KEY）とは分ける
+  var PREFS_KEY = 'umayomi-prefs';
+  var RUNNER_WIDTH = 26;
+
+  var el = {};
+  [
+    'intro', 'start', 'resume', 'intro-msg', 'purse', 'funds', 'peak', 'program', 'when',
+    'race-name', 'surface', 'distance', 'course', 'card', 'entries', 'buy', 'kinds',
+    'kind-help', 'horses', 'minus', 'plus', 'max-stake', 'stake', 'place', 'close',
+    'buy-msg', 'slips', 'video', 'track', 'goal-label', 'phase', 'skip', 'auto-skip',
+    'auto-skip-label', 'result', 'finish', 'paid', 'staked', 'returned', 'delta', 'next',
+    'quit', 'result-act', 'autoskip-row', 'watch-again', 'autoskip-note', 'over', 'over-title', 'r-funds', 'r-peak', 'r-races', 'r-hit', 'share', 'copy',
+    'again', 'over-msg'
+  ].forEach(function (id) {
+    el[id] = document.getElementById(id);
+  });
+
+  var game = null;
+  var pick = { kind: 'win', numbers: [], amount: UNIT };
+  var autoSkip = false;
+  var saveBroken = false;
+  var playing = null;
+  // 再生に使っているトラックの幅。0 は再生していないこと
+  var playingWidth = 0;
+
+  // ---- 保存（localStorage が使えなくても最後まで遊べる） ----
+
+  function readSave() {
+    return window.localStorage.getItem(api.SAVE_KEY);
+  }
+
+  function writeSave(text) {
+    window.localStorage.setItem(api.SAVE_KEY, text);
+  }
+
+  function save() {
+    if (!game) return;
+    if (!api.saveGame(game, writeSave) && !saveBroken) {
+      saveBroken = true;
+      note(el['buy-msg'], 'この端末では続きを保存できません。このまま最後まで遊べます。');
+    }
+  }
+
+  /*
+   * 遊びの保存とは別の鍵。遊びの中身ではなく画面の好みなので、混ぜると
+   * SAVE_SCHEMA を上げたときに好みまで消える。読めなければ既定に倒すだけで、世界は作り直さない。
+   */
+  function loadPrefs() {
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(PREFS_KEY));
+      return { autoSkip: !!(saved && saved.autoSkip === true) };
+    } catch (e) {
+      return { autoSkip: false };
+    }
+  }
+
+  function savePrefs() {
+    try {
+      window.localStorage.setItem(PREFS_KEY, JSON.stringify({ autoSkip: autoSkip }));
+    } catch (e) {
+      // 書けなくてもその回は遊べる
+    }
+  }
+
+  function clearSave() {
+    try {
+      window.localStorage.removeItem(api.SAVE_KEY);
+    } catch (e) {
+      // 消せなくても遊べる。次の保存で上書きされる
+    }
+  }
+
+  // ---- 小さな道具 ----
+
+  function yen(amount) {
+    return String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function text(node, value) {
+    node.textContent = value;
+  }
+
+  function note(node, message) {
+    if (node) node.textContent = message;
+  }
+
+  function show(node, visible) {
+    node.hidden = !visible;
+  }
+
+  function clear(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  function make(tag, className, content) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content !== undefined) node.textContent = content;
+    return node;
+  }
+
+  /** 背景が暗いかどうかで番号の色を決める（色だけに頼らず、番号を必ず読めるようにする） */
+  function inkOn(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    var lum = 0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+    return lum < 150 ? '#ffffff' : '#141414';
+  }
+
+  /** 勝負服の地と柄を塗る。番号は入れない */
+  function paintPattern(node, row, base) {
+    node.className = base + ' p-' + row.silk.pattern;
+    node.style.backgroundColor = row.silk.base;
+    node.style.borderColor = row.silk.accent;
+    node.style.color = row.silk.accent;
+  }
+
+  function paintSilk(node, row, base) {
+    paintPattern(node, row, base);
+    var label = make('span', null, String(row.number));
+    label.style.color = inkOn(row.silk.base);
+    clear(node);
+    node.appendChild(label);
+  }
+
+  function needOf(kind) {
+    for (var i = 0; i < KINDS.length; i++) if (KINDS[i].kind === kind) return KINDS[i];
+    return KINDS[0];
+  }
+
+  /** その券種で選ぶ頭数 */
+  function countFor(kind) {
+    return api.NUMBERS_PER_BET[kind];
+  }
+
+  function reducedMotion() {
+    return !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  /** 持ち金で買える最大の、100 円単位の額 */
+  function maxStake() {
+    return Math.max(UNIT, game.funds - (game.funds % UNIT));
+  }
+
+  // ---- 画面の出し分け ----
+
+  /*
+   * withResult は破産のときだけ true。記録を結果の下に並べて出し、最後のレースの着順と払戻を残す
+   * （破産はこの遊びの終わり方そのものなので、いちばん見たい場面を記録の画面で隠さない）。
+   */
+  function screen(name, withResult) {
+    var result = name === 'result' || withResult === true;
+    // 映像の間は持ち金を出さない。締切で精算が済んでいるので、出すと着順より先に当たり外れが分かる
+    show(el.intro, name === 'intro');
+    show(el.purse, name === 'race' || result);
+    show(el.program, name === 'race' || name === 'video');
+    show(el.card, name === 'race');
+    show(el.buy, name === 'race');
+    show(el.video, name === 'video');
+    show(el.result, result);
+    show(el.over, name === 'over');
+    if (name === 'video') el.video.scrollIntoView(true);
+    else if (result) el.result.scrollIntoView(true);
+    else if (name === 'over') el.over.scrollIntoView(true);
+  }
+
+  function renderPurse() {
+    text(el.funds, yen(game.funds));
+    text(el.peak, '最高 ' + yen(game.peak) + ' 円');
+  }
+
+  function renderProgram(view) {
+    text(el.when, view.year + ' 年目 第 ' + view.card.day + ' 戦');
+    text(el['race-name'], view.card.name);
+    el.surface.className = 'chip ' + view.card.surface;
+    text(el.surface, SURFACE_LABEL[view.card.surface]);
+    text(el.distance, view.card.distance + 'm');
+    text(el.course, view.card.course);
+  }
+
+  var PAST_RUN_COLUMNS = 3;
+
+  function pastRunCell(run) {
+    var cell = make('td', 'pastrun');
+    if (!run) {
+      cell.appendChild(make('span', 'none', '—'));
+      return cell;
+    }
+    var top = make('div');
+    top.appendChild(make('span', run.place <= 3 ? 'place p' + run.place : 'place', String(run.place)));
+    top.appendChild(
+      document.createTextNode('着 ' + SURFACE_LABEL[run.surface] + '・' + run.fieldSize + '頭')
+    );
+    cell.appendChild(top);
+    cell.appendChild(
+      make('div', null, '上がり ' + run.lastFurlong.toFixed(1))
+    );
+    return cell;
+  }
+
+  function frameCell(row, fieldSize) {
+    var frame = api.frameOf(row.number, fieldSize);
+    var cell = make('td', 'c-waku');
+    var badge = make('span', 'waku w' + frame, String(frame));
+    badge.setAttribute('role', 'img');
+    badge.setAttribute('aria-label', frame + '枠');
+    cell.appendChild(badge);
+    return cell;
+  }
+
+  function horseCell(row) {
+    var cell = make('td', 'c-name');
+    var line = make('div', 'horse-line');
+    line.appendChild(make('span', 'no', String(row.number)));
+    line.appendChild(make('span', null, row.name));
+    var silk = make('span');
+    paintPattern(silk, row, 'silk mini');
+    silk.setAttribute('aria-hidden', 'true');
+    line.appendChild(silk);
+    cell.appendChild(line);
+    cell.appendChild(
+      make('div', 'horse-sub', APTITUDE_LABEL[row.aptitude] + '・' + STYLE_LABEL[row.style])
+    );
+    cell.appendChild(
+      make('div', 'horse-odds', row.odds.toFixed(1) + ' (' + row.popularity + '人気)')
+    );
+    return cell;
+  }
+
+  function renderEntries(view) {
+    clear(el.entries);
+    view.rows.forEach(function (row) {
+      var tr = make('tr');
+      tr.setAttribute('data-number', String(row.number));
+      tr.appendChild(frameCell(row, view.rows.length));
+      tr.appendChild(horseCell(row));
+      if (row.pastRuns.length === 0) {
+        var debut = make('td');
+        debut.colSpan = PAST_RUN_COLUMNS;
+        debut.className = 'pastrun none';
+        // 狭い画面で切れないように 2 行に分ける
+        debut.appendChild(make('div', null, '新馬'));
+        debut.appendChild(make('div', null, '（出走がありません）'));
+        tr.appendChild(debut);
+      } else {
+        for (var i = 0; i < PAST_RUN_COLUMNS; i++) tr.appendChild(pastRunCell(row.pastRuns[i]));
+      }
+      el.entries.appendChild(tr);
+    });
+  }
+
+  function renderKinds() {
+    clear(el.kinds);
+    KINDS.forEach(function (entry) {
+      var button = make('button', null, entry.label);
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(entry.kind === pick.kind));
+      button.addEventListener('click', function () {
+        pick.kind = entry.kind;
+        pick.numbers = [];
+        renderKinds();
+        renderHorses();
+        note(el['buy-msg'], '');
+      });
+      el.kinds.appendChild(button);
+    });
+    text(el['kind-help'], needOf(pick.kind).help);
+  }
+
+  function renderHorses() {
+    var view = api.raceViewOf(game.world);
+    clear(el.horses);
+    view.rows.forEach(function (row) {
+      var picked = pick.numbers.indexOf(row.number) >= 0;
+      var button = make('button');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(picked));
+      button.setAttribute('aria-label', row.number + '番 ' + row.name + ' ' + row.popularity + '番人気');
+      var silk = make('span');
+      paintSilk(silk, row, 'silk');
+      button.appendChild(silk);
+      button.appendChild(make('span', 'pop', row.popularity + '人気'));
+      button.addEventListener('click', function () {
+        toggleHorse(row.number);
+      });
+      el.horses.appendChild(button);
+    });
+    highlightRows();
+  }
+
+  function highlightRows() {
+    var rows = el.entries.getElementsByTagName('tr');
+    for (var i = 0; i < rows.length; i++) {
+      var number = Number(rows[i].getAttribute('data-number'));
+      rows[i].className = pick.numbers.indexOf(number) >= 0 ? 'picked' : '';
+    }
+  }
+
+  function toggleHorse(number) {
+    var at = pick.numbers.indexOf(number);
+    if (at >= 0) {
+      pick.numbers.splice(at, 1);
+    } else {
+      pick.numbers.push(number);
+      // 券種の頭数を超えたら古いほうから外す（選び直しのために押し直させない）
+      while (pick.numbers.length > countFor(pick.kind)) pick.numbers.shift();
+    }
+    note(el['buy-msg'], '');
+    renderHorses();
+  }
+
+  function renderStake() {
+    text(el.stake, yen(pick.amount));
+  }
+
+  function renderAutoSkip() {
+    el['auto-skip'].checked = autoSkip;
+    show(el['autoskip-row'], autoSkip);
+  }
+
+  function renderAmountButtons() {
+    text(el.minus, '−' + UNIT);
+    el.minus.setAttribute('aria-label', '金額を ' + UNIT + ' 円減らす');
+    text(el.plus, '＋' + UNIT);
+    el.plus.setAttribute('aria-label', '金額を ' + UNIT + ' 円増やす');
+  }
+
+  function renderSlips() {
+    clear(el.slips);
+    game.pending.forEach(function (bet) {
+      var li = make('li');
+      li.appendChild(make('span', null, needOf(bet.kind).label + ' ' + bet.numbers.join('-')));
+      li.appendChild(make('span', null, yen(bet.amount) + ' 円'));
+      el.slips.appendChild(li);
+    });
+  }
+
+  function renderRace() {
+    var view = api.raceViewOf(game.world);
+    renderPurse();
+    renderProgram(view);
+    renderEntries(view);
+    renderKinds();
+    renderHorses();
+    if (pick.amount > game.funds) pick.amount = maxStake();
+    renderStake();
+    renderSlips();
+    text(el.close, game.pending.length === 0 ? '買わずにレースへ' : '締め切ってレースへ');
+    el.place.disabled = game.funds < UNIT;
+    screen('race');
+  }
+
+  // ---- 購入 ----
+
+  function placeBet() {
+    var need = countFor(pick.kind);
+    if (pick.numbers.length !== need) {
+      note(el['buy-msg'], '馬をあと ' + (need - pick.numbers.length) + ' 頭選んでください。');
+      return;
+    }
+    var placed = api.placeBet(game, {
+      kind: pick.kind,
+      numbers: pick.numbers.slice(),
+      amount: pick.amount
+    });
+    if (!placed.ok) {
+      note(el['buy-msg'], BET_ERROR[placed.error] || '買えませんでした。');
+      return;
+    }
+    game = placed.value;
+    pick.numbers = [];
+    note(el['buy-msg'], '');
+    save();
+    renderRace();
+  }
+
+  // ---- 映像 ----
+
+  function buildLanes(view) {
+    var lanes = [];
+    var old = el.track.getElementsByClassName('lane');
+    while (old.length) el.track.removeChild(old[0]);
+    view.rows.forEach(function (row) {
+      var lane = make('div', 'lane');
+      var runner = make('span');
+      paintSilk(runner, row, 'runner');
+      lane.appendChild(runner);
+      el.track.appendChild(lane);
+      lanes.push(runner);
+    });
+    return lanes;
+  }
+
+  function stopPlaying() {
+    playingWidth = 0;
+    if (playing !== null) {
+      window.cancelAnimationFrame(playing);
+      playing = null;
+    }
+  }
+
+  function phaseFor(progress) {
+    if (progress < 0.08) return TELOP.start;
+    if (progress < 0.6) return TELOP.middle;
+    if (progress < 0.995) return TELOP.stretch;
+    return TELOP.goal;
+  }
+
+  function playVideo() {
+    var trace = api.raceTraceOf(game);
+    if (!trace || autoSkip || reducedMotion()) {
+      showResult();
+      return;
+    }
+    var view = api.raceViewOf(game.world);
+    renderProgram(view);
+    el.track.className = 'track ' + view.card.surface;
+    text(el['goal-label'], TELOP.goalLine);
+    text(el.skip, TELOP.skip);
+    text(el['auto-skip-label'], TELOP.autoSkip);
+    el['auto-skip'].checked = autoSkip;
+    screen('video');
+
+    var lanes = buildLanes(view);
+    // 走れる幅は再生の間ずっと同じものを使う。途中で変わったら下の resize でスキップに倒す
+    playingWidth = el.track.clientWidth;
+    var runway = Math.max(playingWidth - RUNNER_WIDTH, 1);
+    var last = trace.length - 1;
+    var shown = '';
+    var started = 0;
+
+    function draw(progress) {
+      var x = progress * last;
+      var i = Math.min(Math.floor(x), last - 1);
+      var f = x - i;
+      var from = trace[i];
+      var to = trace[i + 1];
+      for (var h = 0; h < lanes.length; h++) {
+        var p = from[h] + (to[h] - from[h]) * f;
+        if (p < 0) p = 0;
+        if (p > 1) p = 1;
+        lanes[h].style.transform = 'translate3d(' + (p * runway).toFixed(2) + 'px,0,0)';
+      }
+      // テロップはフレームごとに書き換えない（変わったときだけ）
+      var phase = phaseFor(progress);
+      if (phase !== shown) {
+        shown = phase;
+        text(el.phase, phase);
+      }
+    }
+
+    function step(now) {
+      if (!started) started = now;
+      var progress = Math.min((now - started) / DURATION, 1);
+      draw(progress);
+      if (progress < 1) {
+        playing = window.requestAnimationFrame(step);
+        return;
+      }
+      playing = null;
+      text(el.skip, TELOP.toResult);
+      window.setTimeout(function () {
+        if (!el.video.hidden) showResult();
+      }, 1200);
+    }
+
+    draw(0);
+    playing = window.requestAnimationFrame(step);
+  }
+
+  // ---- 結果 ----
+
+  function renderFinish(settlement) {
+    var byNumber = {};
+    settlement.rows.forEach(function (row) {
+      byNumber[row.number] = row;
+    });
+    clear(el.finish);
+    settlement.finishOrder.forEach(function (number, i) {
+      var row = byNumber[number];
+      var tr = make('tr', i < 3 ? 'top' : '');
+      tr.appendChild(make('td', null, i + 1 + '着'));
+      var no = make('td');
+      var silk = make('span');
+      paintSilk(silk, row, 'silk');
+      no.appendChild(silk);
+      tr.appendChild(no);
+      tr.appendChild(make('td', null, row.name));
+      tr.appendChild(make('td', 'num', row.odds.toFixed(1)));
+      el.finish.appendChild(tr);
+    });
+  }
+
+  function renderPayouts(settlement) {
+    clear(el.paid);
+    settlement.payouts.forEach(function (paid) {
+      var li = make('li');
+      var what = needOf(paid.bet.kind).label + ' ' + paid.bet.numbers.join('-') + '　' + yen(paid.bet.amount) + ' 円';
+      li.appendChild(make('span', null, what));
+      li.appendChild(
+        paid.payout > 0
+          ? make('span', 'paid', '＋' + yen(paid.payout) + ' 円')
+          : make('span', 'lost', '0 円')
+      );
+      el.paid.appendChild(li);
+    });
+  }
+
+  function showResult() {
+    stopPlaying();
+    var settlement = api.settlementOf(game);
+    if (!settlement) {
+      renderRace();
+      return;
+    }
+    renderPurse();
+    renderFinish(settlement);
+    renderPayouts(settlement);
+    text(el.staked, yen(settlement.staked) + ' 円');
+    text(el.returned, yen(settlement.returned) + ' 円');
+    var delta = settlement.returned - settlement.staked;
+    var sign = delta > 0 ? '＋' : delta < 0 ? '−' : '±';
+    text(el.delta, sign + yen(Math.abs(delta)) + ' 円');
+    renderAutoSkip();
+    // 破産したら次へ・やめるは押せることがないので出さない。代わりに記録を下に並べる
+    var bankrupt = api.isBankrupt(game);
+    show(el['result-act'], !bankrupt);
+    if (bankrupt) showOver(true);
+    else screen('result');
+  }
+
+  // ---- 終了画面 ----
+
+  function showOver(bankrupt) {
+    var record = api.recordOf(game);
+    text(el['over-title'], bankrupt ? '持ち金が尽きました' : '記録');
+    text(el['r-funds'], yen(record.funds) + ' 円');
+    text(el['r-peak'], yen(record.peak) + ' 円（' + record.peakRace + ' 戦目）');
+    text(el['r-races'], record.years + ' 年目・' + record.races + ' 戦');
+    text(el['r-hit'], Math.round(record.hitRate * 1000) / 10 + '%');
+    el.share.value = api.shareText(record);
+    note(el['over-msg'], '');
+    screen('over', bankrupt);
+  }
+
+  // ---- 開始・再開 ----
+
+  function startNew() {
+    show(el['result-act'], true);
+    // 乱数は引かない。種は時計から取る
+    game = api.startGame(Date.now() >>> 0);
+    pick = { kind: 'win', numbers: [], amount: UNIT };
+    save();
+    renderRace();
+  }
+
+  function resume() {
+    // 再生中にリロードされた場合は、素直に結果へ進ませる（映像は作り直さない）
+    if (api.settlementOf(game)) showResult();
+    else renderRace();
+  }
+
+  function boot() {
+    renderAmountButtons();
+    text(el['watch-again'], TELOP.watchAgain);
+    text(el['autoskip-note'], TELOP.autoSkipOn);
+    autoSkip = loadPrefs().autoSkip;
+    renderAutoSkip();
+    var loaded = api.loadGame(readSave);
+    if (loaded.ok) {
+      game = loaded.value;
+      show(el.resume, true);
+      note(el['intro-msg'], '前回の続きから遊べます。');
+    } else if (loaded.error !== 'empty') {
+      clearSave();
+      note(el['intro-msg'], '保存を読めなかったので、世界を作り直しました。');
+    }
+    screen('intro');
+  }
+
+  // ---- 操作 ----
+
+  el.start.addEventListener('click', startNew);
+  el.resume.addEventListener('click', function () {
+    if (game) resume();
+  });
+  el.place.addEventListener('click', placeBet);
+  el.minus.addEventListener('click', function () {
+    pick.amount = Math.max(UNIT, pick.amount - UNIT);
+    renderStake();
+  });
+  el.plus.addEventListener('click', function () {
+    pick.amount = Math.min(maxStake(), pick.amount + UNIT);
+    renderStake();
+  });
+  el['max-stake'].addEventListener('click', function () {
+    pick.amount = maxStake();
+    renderStake();
+  });
+  el.close.addEventListener('click', function () {
+    game = api.closeAndRun(game);
+    save();
+    playVideo();
+  });
+  el.skip.addEventListener('click', function () {
+    stopPlaying();
+    showResult();
+  });
+  /*
+   * 端末を回すなどで横幅が変わると、測り直さない限り馬の位置が合わなくなる
+   * （最後尾がはみ出すか、先頭がゴール板に届かない）。結果と食い違わせないよう、映像は飛ばす。
+   * 高さだけの変化（スマホの URL 欄の出入り）では飛ばさない。
+   */
+  window.addEventListener('resize', function () {
+    if (el.video.hidden || playingWidth === 0) return;
+    if (el.track.clientWidth === playingWidth) return;
+    stopPlaying();
+    showResult();
+  });
+
+  el['auto-skip'].addEventListener('change', function () {
+    autoSkip = el['auto-skip'].checked;
+    savePrefs();
+  });
+  el['watch-again'].addEventListener('click', function () {
+    autoSkip = false;
+    savePrefs();
+    renderAutoSkip();
+  });
+  el.next.addEventListener('click', function () {
+    game = api.nextRace(game);
+    pick.numbers = [];
+    save();
+    renderRace();
+  });
+  el.quit.addEventListener('click', function () {
+    showOver(false);
+  });
+  el.again.addEventListener('click', function () {
+    clearSave();
+    startNew();
+  });
+  el.copy.addEventListener('click', function () {
+    el.share.focus();
+    el.share.select();
+    var copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch (e) {
+      copied = false;
+    }
+    note(el['over-msg'], copied ? 'コピーしました。' : '選択しました。長押しでコピーしてください。');
+  });
+
+  boot();
+})();
+</script>
+
+</body>
+</html>
