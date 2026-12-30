@@ -19,6 +19,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b9d581f3-f758-4d59-aff1-66523ba27ad9" data-domains="fu-koro.com" data-exclude-hash="true"></script>
+<script defer src="/play-stats.js"></script>
 <link rel="stylesheet" href="/site.css?v=4e283005">
 <style>
 main { max-width: 680px; }
@@ -318,7 +319,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 <p class="fineprint">的中率は、買ったレースのうち、当たったレースの割合です。</p>
 <p class="fineprint">画面に表示される金額はゲーム内の数値です。</p>
 <label class="fineprint" for="share">この記録を貼り付ける文</label>
-<textarea class="share" id="share" rows="3" readonly></textarea>
+<textarea class="share" id="share" rows="7" readonly></textarea>
 <div class="act">
 <button type="button" id="copy">文をコピーする</button>
 <button type="button" id="again" class="sub">もう一度はじめる</button>
@@ -367,7 +368,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 </ul>
 <small>© 2026 fu-koro</small>
 </footer>
-<script src="game.js?v=789a321d"></script>
+<script src="game.js?v=69d378a3"></script>
 <script>
 /*
  * 描画層。DOM を触るのはここだけで、判断はすべて game.js（src/umayomi/）に任せる。
@@ -1200,6 +1201,11 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
     save();
   }
 
+  /** 計測（/play-stats.js）を読めなくてもゲームは動く */
+  function stat(name) {
+    if (window.gameStats) window.gameStats[name]();
+  }
+
   function closeRace() {
     if (Date.now() < closeLockedUntil) return;
     if (cart.length > 0) {
@@ -1207,6 +1213,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
       return;
     }
     game = api.closeAndRun(game);
+    stat('played');
     playVideo();
     // 画面を切り替えてから保存する。先に保存すると、保存できない知らせが見えないまま消える
     save();
@@ -1495,6 +1502,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
     } catch (e) {
       copied = false;
     }
+    if (copied) stat('shared');
     note(el['over-msg'], copied ? 'コピーしました。' : '選択しました。長押しでコピーしてください。');
   });
 

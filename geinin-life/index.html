@@ -19,6 +19,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b9d581f3-f758-4d59-aff1-66523ba27ad9" data-domains="fu-koro.com" data-exclude-hash="true"></script>
+<script defer src="/play-stats.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -939,7 +940,7 @@ function tap(label){
 function release(){if(waiter){const r=waiter;waiter=null;go.disabled=true;r()}}
 go.onclick=release;
 autoB.onclick=()=>{auto=!auto;autoB.setAttribute('aria-pressed',auto);if(auto){release();if(chooser)chooser(true)}};
-$('#skip').onclick=()=>{fast=true;auto=true;release();if(chooser)chooser(true)};
+$('#skip').onclick=()=>{if(!fast)stat('played');fast=true;auto=true;release();if(chooser)chooser(true)};
 const sleep=ms=>fast||!ms?Promise.resolve():new Promise(r=>setTimeout(r,auto?ms*.55:ms));
 
 function choose(opts){
@@ -1067,11 +1068,14 @@ function frac(p){
 }
 function fieldLine(inN,outN){return inN?`${fmt(inN)}組 → ${fmt(outN)}組`:`勝ち抜けば決勝${outN}組`}
 
+// 計測（/play-stats.js）を読めなくてもゲームは動く
+function stat(name){if(window.gameStats)window.gameStats[name]()}
 async function playYearUI(){
  const parts=[];
  yearSnap();
  if(G.year===0){$('#stitle').textContent='1年目 · 練習スロット';idleSlot()}
  await tap(G.year===0?'SPIN':`${G.year+1}年目へ ― SPIN`);
+ if(!fast)stat('played');
  if(G.year>0){$('#stitle').textContent=`${G.year+1}年目 · 練習スロット`;idleSlot();await sleep(120)}
  go.textContent='SPIN中…';
  snap();render();
@@ -1236,7 +1240,7 @@ function withTags(base){let t=base;for(const tag of SHARE_TAGS){const n=t+(t===b
 function shareText(d){
  const T=G.titles,top=T.length?`漫-1グランプリ優勝${T.length>1?T.length+'回':''}（${T.join('・')}年目）！`+(G.ended==='split'?`芸歴${G.year}年目で解散`:''):G.ended==='split'?`芸歴${G.year}年目で解散（漫-1最高：${bestLabel(G)}）`:`15年の漫-1最高成績：${bestLabel(G)}`;
  const cups=['rookie','shinei'].filter(k=>G[k+'Best']>=1).map(k=>`${CUPN[k][0]} ${G[k+'Best']===2?'優勝':'決勝進出'}`);
- return withTags(`【芸人人生スロット】\nコンビ「${G.name}」\n才能設定${G.setting}・${TYPES[G.type].n}\n${top}${cups.length?'\n'+cups.join('・'):''}\nその後：${d.title}\n※架空の大会をめぐる無料ゲームです\nhttps://fu-koro.com/geinin-life/`);
+ return withTags(`【芸人人生スロット】\nコンビ「${G.name}」\n才能設定${G.setting}・${TYPES[G.type].n}\n${top}${cups.length?'\n'+cups.join('・'):''}\nその後：${d.title}\n※架空の大会をめぐる無料ゲームです\nhttps://fu-koro.com/geinin-life/?utm_source=share`);
 }
 // 結果画像の代替テキスト。画像が表示されないときでも、何年目・どのコンビ・最高成績が伝わるようにする
 function shotAlt(d){
@@ -1315,10 +1319,11 @@ function showResult(){
  $('#share').onclick=async()=>{
   const cv=await drawShot(d),url=cv.toDataURL('image/png');
   try{const b=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([b],'geinin-slot.png',{type:'image/png'});
-   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});stat('shared');return}}catch(e){if(e&&e.name==='AbortError')return}
   shotBlob=await new Promise(r=>cv.toBlob(r,'image/png'));$('#shotImg').src=url;$('#shotImg').alt=shotAlt(d);$('#shotX').href=xurl;$('#shotDl').textContent='画像を保存';$('#shot').hidden=false};
+ $('#shotX').onclick=()=>stat('shared');
  $('#copy').textContent='結果をコピー';
- $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('#copy').textContent='コピーしました'}catch(_){$('#copy').textContent='コピーできませんでした'}};
+ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);stat('shared');$('#copy').textContent='コピーしました'}catch(_){$('#copy').textContent='コピーできませんでした'}};
 }
 $('#again').onclick=()=>{rname();start({preventDefault(){}})};
 $('#rename').onclick=()=>{$('#result').hidden=true;$('#title').hidden=false;rname();scrollTo(0,0)};

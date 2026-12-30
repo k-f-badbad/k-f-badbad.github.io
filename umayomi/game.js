@@ -1127,7 +1127,8 @@
       `手持ち ${yen(funds)} 円、`,
       `${peakRace} 戦目に最高 ${yen(peak)} 円、`,
       `的中率 ${percent(hitRate)}%。`,
-      "架空の競馬の無料ゲームです（金額はゲーム内の数値）。"
+      "架空の競馬の無料ゲームです（金額はゲーム内の数値）。",
+      "\nhttps://fu-koro.com/umayomi/?utm_source=share"
     ].join("");
   }
 
