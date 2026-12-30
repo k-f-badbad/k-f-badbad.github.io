@@ -98,9 +98,17 @@ table.entries .none { color: var(--ink-soft); }
 .horses button[aria-pressed="true"] { border-color: var(--felt); border-width: 3px; background: #d9ebe0; }
 .horses .pop { font-size: 0.625rem; color: var(--ink-soft); line-height: 1; }
 .horses button[aria-pressed="true"] .pop { color: #10402e; font-weight: 700; }
-.amount { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.amount output { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 5em; text-align: right; }
-.amount button { min-height: 44px; min-width: 52px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 700; }
+.step { margin: 14px 0 6px; font-size: 0.8125rem; font-weight: 700; color: var(--ink-soft); }
+.picker.tight button { padding: 6px 10px; font-variant-numeric: tabular-nums; }
+.multi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 0.875rem; font-weight: 700; }
+.multi input { width: 20px; height: 20px; }
+/* 別の場所（軸・2着など）で選んでいる番号 */
+.horses button.elsewhere { border-style: dashed; border-color: var(--felt); }
+.cost { margin: 10px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; min-height: 1.6em; }
+.amount { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.amount output { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.amount button:disabled { opacity: 0.45; cursor: default; }
+.amount button { min-height: 44px; min-width: 52px; padding: 4px 10px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 700; }
 .act { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .act button { flex: 1 1 auto; min-height: 48px; border-radius: 8px; border: 2px solid var(--felt); background: var(--felt); color: var(--felt-ink); font-weight: 700; padding: 8px 12px; }
 .act button.sub { background: var(--surface); color: var(--felt); }
@@ -108,6 +116,15 @@ table.entries .none { color: var(--ink-soft); }
 .msg { margin: 8px 0 0; min-height: 1.6em; font-size: 0.875rem; font-weight: 700; color: #9d3b2f; }
 .slips { list-style: none; margin: 8px 0 0; padding: 0; font-size: 0.875rem; }
 .slips li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px dotted var(--line); font-variant-numeric: tabular-nums; }
+.slips li.ticket { align-items: center; padding: 6px 0; }
+.slips .body { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.slips .body b { display: block; }
+.slips .sub { display: block; color: var(--ink-soft); font-size: 0.8125rem; }
+.slips .hit { display: block; color: var(--felt); font-weight: 700; }
+.slips li.ticket button { flex: none; min-height: 44px; min-width: 52px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 700; }
+.slips li.ticket .paid, .slips li.ticket .lost { flex: none; }
+.bundle { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.bundle h3 { margin: 0; font-size: 0.9375rem; }
 .slips .paid { color: var(--felt); font-weight: 700; }
 .slips .lost { color: var(--ink-soft); }
 
@@ -206,21 +223,51 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 
 <section id="buy" class="card" hidden>
 <h2>券種と馬と金額を決める</h2>
-<div class="picker" id="kinds" role="group" aria-label="券種を選ぶ"></div>
+<p class="step">券種</p>
+<div class="picker tight" id="kinds" role="group" aria-label="券種を選ぶ"></div>
 <p class="fineprint" id="kind-help"></p>
-<div class="horses" id="horses" role="group" aria-label="馬を選ぶ"></div>
-<div class="amount">
-<button type="button" id="minus"></button>
-<output id="stake" aria-live="off">100</output><span>円</span>
-<button type="button" id="plus"></button>
-<button type="button" id="max-stake">全額</button>
+<div id="method-row">
+<p class="step">買い方</p>
+<div class="picker tight" id="methods" role="group" aria-label="買い方を選ぶ"></div>
+<p class="fineprint" id="method-help"></p>
 </div>
+<p class="step" id="number-step">馬</p>
+<div class="picker tight" id="slots" role="group" aria-label="番号を入れる場所を選ぶ"></div>
+<div id="axis-row">
+<p class="step">軸の着順</p>
+<div class="picker tight" id="positions" role="group" aria-label="軸の着順を選ぶ"></div>
+<label class="multi"><input type="checkbox" id="multi">マルチ（着順を入れ替えた組も買う）</label>
+</div>
+<div class="horses" id="horses" role="group" aria-labelledby="number-step"></div>
+<p class="step">1 点あたりの金額</p>
+<div class="amount">
+<output id="stake" aria-live="off">100</output><span>円</span>
+</div>
+<div class="amount" id="amounts"></div>
+<p class="cost" id="cost" role="status"></p>
 <div class="act">
-<button type="button" id="place">この馬券を買う</button>
-<button type="button" id="close" class="sub">締め切ってレースへ</button>
+<button type="button" id="add">買い目に追加</button>
 </div>
 <p class="msg" id="buy-msg" role="status"></p>
+<div class="bundle" id="cart-box" hidden>
+<h3>購入前の馬券</h3>
+<ul class="slips" id="cart"></ul>
+<p class="cost" id="cart-total"></p>
+<div class="act">
+<button type="button" id="place">まとめて購入</button>
+</div>
+<p class="fineprint">購入後は取り消せません。</p>
+</div>
+<div class="bundle" id="slips-box" hidden>
+<h3>購入した馬券</h3>
 <ul class="slips" id="slips"></ul>
+</div>
+<div class="bundle">
+<div class="act">
+<button type="button" id="close" class="sub">締め切ってレースへ</button>
+</div>
+<p class="msg" id="close-msg" role="status"></p>
+</div>
 <p class="fineprint">画面に表示される金額はゲーム内の数値です。</p>
 </section>
 
@@ -268,6 +315,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 <dt>レース数</dt><dd id="r-races"></dd>
 <dt>的中率</dt><dd id="r-hit"></dd>
 </dl>
+<p class="fineprint">的中率は、買ったレースのうち、当たったレースの割合です。</p>
 <p class="fineprint">画面に表示される金額はゲーム内の数値です。</p>
 <label class="fineprint" for="share">この記録を貼り付ける文</label>
 <textarea class="share" id="share" rows="3" readonly></textarea>
@@ -290,7 +338,16 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 <dl class="terms">
 <dt>単勝</dt><dd>1 着になる馬を 1 頭選ぶ買い方。</dd>
 <dt>複勝</dt><dd>3 着までに入る馬を 1 頭選ぶ買い方。当たりやすいぶん、返ってくる額は小さい。</dd>
+<dt>枠連</dt><dd>1 着と 2 着になる馬の枠を、順番を問わずに選ぶ買い方。同じ枠の 2 頭で決まる組もある。</dd>
 <dt>馬連</dt><dd>1 着と 2 着になる 2 頭を、順番を問わずに選ぶ買い方。</dd>
+<dt>ワイド</dt><dd>3 着までに入る 2 頭を、順番を問わずに選ぶ買い方。</dd>
+<dt>馬単</dt><dd>1 着と 2 着になる馬を、着順どおりに選ぶ買い方。</dd>
+<dt>3連複</dt><dd>3 着までに入る 3 頭を、順番を問わずに選ぶ買い方。</dd>
+<dt>3連単</dt><dd>1 着から 3 着までの馬を、着順どおりに選ぶ買い方。</dd>
+<dt>ボックス</dt><dd>選んだ馬でできる組を、すべて買う方法。</dd>
+<dt>ながし</dt><dd>中心にする馬（軸）を決め、ほかの馬（相手）との組をすべて買う方法。</dd>
+<dt>マルチ</dt><dd>ながしで、軸と相手の着順を入れ替えた組もすべて買う方法。</dd>
+<dt>フォーメーション</dt><dd>着順ごとに候補の馬を選び、できる組をすべて買う方法。</dd>
 <dt>人気</dt><dd>売れ行きの順位。1 がいちばん売れている馬。</dd>
 <dt>単勝のオッズ</dt><dd>1 着になったとき、100 円が何倍になって返るかの目安。</dd>
 <dt>脚質</dt><dd>走り方のくせ。逃げは前、先行は前より少し後ろ、差しは中ほど、追込は後方から進む。</dd>
@@ -310,7 +367,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 </ul>
 <small>© 2026 fu-koro</small>
 </footer>
-<script src="game.js?v=97feee60"></script>
+<script src="game.js?v=789a321d"></script>
 <script>
 /*
  * 描画層。DOM を触るのはここだけで、判断はすべて game.js（src/umayomi/）に任せる。
@@ -347,18 +404,34 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   var STYLE_LABEL = { front: '逃げ', stalk: '先行', late: '差し', closer: '追込' };
   var SURFACE_LABEL = { turf: '芝', dirt: 'ダ' };
   var APTITUDE_LABEL = { turf: '芝向き', dirt: 'ダート向き', both: '芝ダート' };
-  // 選ぶ頭数（need）は書かない。api.NUMBERS_PER_BET から引く（2 か所に書くと黙ってずれる）
+  // 選ぶ頭数や、券種ごとの買い方は書かない。api から引く（2 か所に書くと黙ってずれる）
   var KINDS = [
     { kind: 'win', label: '単勝', help: '1 着になる馬を 1 頭選びます。' },
     { kind: 'place', label: '複勝', help: '3 着までに入る馬を 1 頭選びます。' },
-    { kind: 'quinella', label: '馬連', help: '1 着と 2 着になる 2 頭を、順番を問わずに選びます。' }
+    { kind: 'bracketQuinella', label: '枠連', help: '1 着と 2 着になる馬の枠を、順番を問わずに選びます。' },
+    { kind: 'quinella', label: '馬連', help: '1 着と 2 着になる 2 頭を、順番を問わずに選びます。' },
+    { kind: 'wide', label: 'ワイド', help: '3 着までに入る 2 頭を、順番を問わずに選びます。' },
+    { kind: 'exacta', label: '馬単', help: '1 着と 2 着になる馬を、着順どおりに選びます。' },
+    { kind: 'trio', label: '3連複', help: '3 着までに入る 3 頭を、順番を問わずに選びます。' },
+    { kind: 'trifecta', label: '3連単', help: '1 着から 3 着までの馬を、着順どおりに選びます。' }
   ];
+  var METHODS = {
+    normal: { label: '通常', help: '1 点だけ買います。' },
+    box: { label: 'ボックス', help: '選んだ中でできる組を、すべて買います。' },
+    wheel: { label: 'ながし', help: '軸と相手の組を、すべて買います。' },
+    formation: { label: 'フォーメーション', help: '場所ごとに候補を選び、できる組をすべて買います。' }
+  };
   var UNIT = api.BET_UNIT;
+  var AMOUNT_STEPS = [100, 500, 1000, 5000];
   var BET_ERROR = {
     'insufficient-funds': '持ち金が足りません。',
-    'not-a-unit': '金額は ' + UNIT + ' 円単位で選んでください。',
-    'wrong-count': '選んだ頭数が券種と合っていません。',
-    'unknown-number': 'その馬番は出走していません。',
+    'not-a-unit': '1 点あたりの金額を ' + UNIT + ' 円単位で選んでください。',
+    'wrong-count': '同じ番号を 2 回選んでいます。',
+    'unknown-number': 'その番号は出走していません。',
+    'not-enough': '選んだ数が足りません。',
+    'wrong-method': 'この券種では選べない買い方です。',
+    'no-combination': '同じ馬どうしの組しかありません。別の馬も選んでください。',
+    empty: '購入する馬券がありません。',
     closed: 'このレースはもう締め切りました。'
   };
   var DURATION = 10000;
@@ -370,8 +443,10 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   [
     'intro', 'start', 'resume', 'intro-msg', 'purse', 'funds', 'peak', 'program', 'when',
     'race-name', 'surface', 'distance', 'course', 'card', 'entries', 'buy', 'kinds',
-    'kind-help', 'horses', 'minus', 'plus', 'max-stake', 'stake', 'place', 'close',
-    'buy-msg', 'slips', 'video', 'track', 'goal-label', 'phase', 'skip', 'auto-skip',
+    'kind-help', 'method-row', 'methods', 'method-help', 'number-step', 'slots', 'axis-row',
+    'positions', 'multi', 'horses', 'amounts', 'stake', 'cost', 'add', 'cart-box', 'cart',
+    'cart-total', 'place', 'close', 'close-msg',
+    'buy-msg', 'slips-box', 'slips', 'video', 'track', 'goal-label', 'phase', 'skip', 'auto-skip',
     'auto-skip-label', 'result', 'finish', 'paid', 'staked', 'returned', 'delta', 'next',
     'quit', 'result-act', 'autoskip-row', 'watch-again', 'autoskip-note', 'over', 'over-title', 'r-funds', 'r-peak', 'r-races', 'r-hit', 'share', 'copy',
     'again', 'over-msg'
@@ -380,7 +455,19 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   });
 
   var game = null;
-  var pick = { kind: 'win', numbers: [], amount: UNIT };
+  /*
+   * いま選んでいるもの。picked は場所（1着・軸など）ごとに選んだ番号で、並びは slotsOf と同じ。
+   * position は軸の着順の選択肢（positionsOf）の何番目か。
+   */
+  var pick = { kind: 'win', method: 'normal', picked: [[]], slot: 0, position: 0, multi: false, amount: UNIT };
+  // 購入前の一覧。保存しない（持ち金はまだ減っていない）
+  var cart = [];
+  // オッズの窓口。作り直すと確率の計算もやり直すので、同じレースの間は使い回す
+  var quote = null;
+  var quoteWorld = null;
+  // 購入の直後は一覧が縮んでボタンの位置が動く。連打が締切に当たらないよう、この時刻までは締め切らない
+  var closeLockedUntil = 0;
+  var maxButton = null;
   var autoSkip = false;
   var saveBroken = false;
   var playing = null;
@@ -399,7 +486,8 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 
   function save() {
     if (!game) return;
-    if (!api.saveGame(game, writeSave) && !saveBroken) {
+    // 知らせは 1 度だけ。購入画面が出ていないときに失敗したら、次に出たときの保存で知らせる
+    if (!api.saveGame(game, writeSave) && !saveBroken && !el.buy.hidden) {
       saveBroken = true;
       note(el['buy-msg'], 'この端末では続きを保存できません。このまま最後まで遊べます。');
     }
@@ -491,18 +579,24 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
     return KINDS[0];
   }
 
-  /** その券種で選ぶ頭数 */
-  function countFor(kind) {
-    return api.NUMBERS_PER_BET[kind];
+  function isOrdered(kind) {
+    return api.ORDERED_KINDS.indexOf(kind) >= 0;
+  }
+
+  function isBracket(kind) {
+    return kind === 'bracketQuinella';
   }
 
   function reducedMotion() {
     return !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  /** 持ち金で買える最大の、100 円単位の額 */
-  function maxStake() {
-    return Math.max(UNIT, game.funds - (game.funds % UNIT));
+  function oddsQuote() {
+    if (quoteWorld !== game.world) {
+      quote = api.oddsQuoteOf(game.world);
+      quoteWorld = game.world;
+    }
+    return quote;
   }
 
   // ---- 画面の出し分け ----
@@ -612,68 +706,434 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
     });
   }
 
+  // ---- 券種・買い方・番号・金額を選ぶ ----
+
+  /** 番号を入れる場所。max はそこに入る数の上限 */
+  function slotsOf(kind, method) {
+    var need = api.NUMBERS_PER_BET[kind];
+    var many = api.FIELD_SIZE;
+    if (method === 'wheel') {
+      return [{ label: '軸', max: need - 1 }, { label: '相手', max: many }];
+    }
+    // 通常の枠連は、同じ枠を 2 回選べるように場所を分ける
+    var divided = method === 'formation' || (method === 'normal' && (isOrdered(kind) || isBracket(kind)));
+    if (!divided) return [{ label: '', max: method === 'box' ? many : need }];
+    var slots = [];
+    for (var i = 1; i <= need; i++) {
+      slots.push({
+        label: isOrdered(kind) ? i + '着' : i + (isBracket(kind) ? '枠目' : '頭目'),
+        max: method === 'formation' ? many : 1
+      });
+    }
+    return slots;
+  }
+
+  /** 軸を置ける着順の選択肢。軸の頭数で変わる */
+  function positionsOf(kind, axisCount) {
+    var need = api.NUMBERS_PER_BET[kind];
+    var choices = [];
+    for (var a = 1; a <= need; a++) {
+      if (axisCount < 2) choices.push([a]);
+      else for (var b = a + 1; b <= need; b++) choices.push([a, b]);
+    }
+    return choices;
+  }
+
+  function resetNumbers() {
+    pick.picked = slotsOf(pick.kind, pick.method).map(function () {
+      return [];
+    });
+    pick.slot = 0;
+    pick.position = 0;
+    pick.multi = false;
+  }
+
+  function ascending(numbers) {
+    return numbers.slice().sort(function (a, b) {
+      return a - b;
+    });
+  }
+
+  function flat(lists) {
+    return [].concat.apply([], lists);
+  }
+
+  /** いまの選択を、エンジンに渡す形にする */
+  function currentTicket() {
+    var ticket = { kind: pick.kind, method: pick.method, amount: pick.amount };
+    if (pick.method === 'wheel') {
+      var axis = pick.picked[0];
+      ticket.axis = axis.slice();
+      ticket.partners = ascending(pick.picked[1]);
+      ticket.multi = isOrdered(pick.kind) && pick.multi;
+      ticket.positions = isOrdered(pick.kind) ? positionsOf(pick.kind, axis.length)[pick.position] : [];
+    } else if (pick.method === 'formation') {
+      ticket.columns = pick.picked.map(ascending);
+    } else {
+      ticket.numbers = isOrdered(pick.kind) && pick.method === 'normal' ? flat(pick.picked) : ascending(flat(pick.picked));
+    }
+    return ticket;
+  }
+
+  /** いまの選択の点数。金額によらない。買えない選び方なら 0 */
+  function currentPoints() {
+    var ticket = currentTicket();
+    ticket.amount = UNIT;
+    var cost = api.ticketCost(ticket, api.FIELD_SIZE);
+    return cost.ok ? cost.value.points : 0;
+  }
+
+  /** あと何を選べばよいか。足りていれば空 */
+  function missingOf() {
+    var need = api.NUMBERS_PER_BET[pick.kind];
+    var unit = isBracket(pick.kind) ? ' 枠' : ' 頭';
+    var thing = isBracket(pick.kind) ? '枠' : '馬';
+    var slots = slotsOf(pick.kind, pick.method);
+    // 番号は選択中の場所に入る。空いているのが別の場所なら、切り替え方から伝える
+    var guide = function (at, ask) {
+      return (at === pick.slot ? '' : '「' + slots[at].label + '」を押して、') + ask;
+    };
+    if (pick.method === 'wheel') {
+      var axis = pick.picked[0].length;
+      var partners = need - axis - pick.picked[1].length;
+      if (axis === 0) return guide(0, '軸の' + thing + 'を選んでください。');
+      if (partners <= 0) return '';
+      var ask = guide(1, '相手をあと ' + partners + unit + '選んでください。');
+      return pick.slot === 0 && axis < slots[0].max ? ask + '軸はもう 1' + unit + '選べます。' : ask;
+    }
+    if (slots.length === 1) {
+      var left = need - pick.picked[0].length;
+      return left > 0 ? thing + 'をあと ' + left + unit + '選んでください。' : '';
+    }
+    for (var i = 0; i < slots.length; i++) {
+      if (pick.picked[i].length === 0) return guide(i, slots[i].label + 'の' + thing + 'を選んでください。');
+    }
+    return '';
+  }
+
+  function choice(label, pressed, onClick) {
+    var button = make('button', null, label);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(pressed));
+    button.addEventListener('click', onClick);
+    return button;
+  }
+
   function renderKinds() {
     clear(el.kinds);
     KINDS.forEach(function (entry) {
-      var button = make('button', null, entry.label);
-      button.type = 'button';
-      button.setAttribute('aria-pressed', String(entry.kind === pick.kind));
-      button.addEventListener('click', function () {
-        pick.kind = entry.kind;
-        pick.numbers = [];
-        renderKinds();
-        renderHorses();
-        note(el['buy-msg'], '');
-      });
-      el.kinds.appendChild(button);
+      el.kinds.appendChild(
+        choice(entry.label, entry.kind === pick.kind, function () {
+          pick.kind = entry.kind;
+          if (api.methodsFor(pick.kind).indexOf(pick.method) < 0) pick.method = 'normal';
+          resetNumbers();
+          renderPicker();
+        })
+      );
     });
     text(el['kind-help'], needOf(pick.kind).help);
   }
 
-  function renderHorses() {
-    var view = api.raceViewOf(game.world);
-    clear(el.horses);
-    view.rows.forEach(function (row) {
-      var picked = pick.numbers.indexOf(row.number) >= 0;
-      var button = make('button');
-      button.type = 'button';
-      button.setAttribute('aria-pressed', String(picked));
-      button.setAttribute('aria-label', row.number + '番 ' + row.name + ' ' + row.popularity + '番人気');
-      var silk = make('span');
-      paintSilk(silk, row, 'silk');
-      button.appendChild(silk);
-      button.appendChild(make('span', 'pop', row.popularity + '人気'));
-      button.addEventListener('click', function () {
-        toggleHorse(row.number);
-      });
-      el.horses.appendChild(button);
+  function renderMethods() {
+    var methods = api.methodsFor(pick.kind);
+    show(el['method-row'], methods.length > 1);
+    clear(el.methods);
+    methods.forEach(function (method) {
+      el.methods.appendChild(
+        choice(METHODS[method].label, method === pick.method, function () {
+          pick.method = method;
+          resetNumbers();
+          renderPicker();
+        })
+      );
     });
-    highlightRows();
+    text(el['method-help'], METHODS[pick.method].help);
+  }
+
+  function renderSlots() {
+    var slots = slotsOf(pick.kind, pick.method);
+    show(el.slots, slots.length > 1);
+    clear(el.slots);
+    slots.forEach(function (slot, i) {
+      var numbers = pick.picked[i];
+      // 軸だけは選んだ順に着順へ置くので、並べ替えずに見せる
+      var shown = slot.label === '軸' ? numbers : ascending(numbers);
+      el.slots.appendChild(
+        choice(slot.label + ': ' + (shown.length ? shown.join(', ') : '—'), i === pick.slot, function () {
+          pick.slot = i;
+          note(el['buy-msg'], '');
+          renderChoices();
+        })
+      );
+    });
+    var ordered = pick.method === 'wheel' && isOrdered(pick.kind);
+    show(el['axis-row'], ordered);
+    if (!ordered) return;
+    el.multi.checked = pick.multi;
+    clear(el.positions);
+    positionsOf(pick.kind, pick.picked[0].length).forEach(function (positions, i) {
+      var button = choice(positions.join('着・') + '着', !pick.multi && i === pick.position, function () {
+        pick.position = i;
+        renderChoices();
+      });
+      button.disabled = pick.multi;
+      el.positions.appendChild(button);
+    });
+  }
+
+  /** 番号のボタンを並べる。枠連では枠、ほかは馬 */
+  function renderNumbers() {
+    var rows = api.raceViewOf(game.world).rows;
+    text(el['number-step'], isBracket(pick.kind) ? '枠' : '馬');
+    clear(el.horses);
+    for (var number = 1; number <= api.numberCountOf(pick.kind, rows.length); number++) {
+      el.horses.appendChild(
+        isBracket(pick.kind) ? frameButton(number, rows) : horseButton(rows[number - 1])
+      );
+    }
+  }
+
+  function numberButton(number, label, mark, sub) {
+    var button = make('button');
+    button.type = 'button';
+    button.setAttribute('data-number', String(number));
+    button.setAttribute('data-label', label);
+    button.appendChild(mark);
+    button.appendChild(make('span', 'pop', sub));
+    button.addEventListener('click', function () {
+      toggleNumber(number);
+    });
+    return button;
+  }
+
+  function horseButton(row) {
+    var silk = make('span');
+    paintSilk(silk, row, 'silk');
+    var label = row.number + '番 ' + row.name + ' ' + row.popularity + '番人気';
+    return numberButton(row.number, label, silk, row.popularity + '人気');
+  }
+
+  function frameButton(frame, rows) {
+    var numbers = rows
+      .filter(function (row) {
+        return api.frameOf(row.number, rows.length) === frame;
+      })
+      .map(function (row) {
+        return row.number;
+      });
+    var label = frame + '枠 ' + numbers.join('番と') + '番';
+    return numberButton(frame, label, make('span', 'waku w' + frame, String(frame)), numbers.join('・') + '番');
+  }
+
+  /** 選んだ状態だけを塗り直す。ボタンは作り直さない（作り直すとフォーカスが外れる） */
+  function markNumbers() {
+    var slots = slotsOf(pick.kind, pick.method);
+    var buttons = el.horses.getElementsByTagName('button');
+    for (var i = 0; i < buttons.length; i++) {
+      var number = Number(buttons[i].getAttribute('data-number'));
+      var label = buttons[i].getAttribute('data-label');
+      var elsewhere = false;
+      for (var at = 0; at < slots.length; at++) {
+        if (at === pick.slot || pick.picked[at].indexOf(number) < 0) continue;
+        elsewhere = true;
+        label += '（' + slots[at].label + 'で選択中）';
+      }
+      buttons[i].className = elsewhere ? 'elsewhere' : '';
+      buttons[i].setAttribute('aria-pressed', String(pick.picked[pick.slot].indexOf(number) >= 0));
+      buttons[i].setAttribute('aria-label', label);
+    }
   }
 
   function highlightRows() {
+    var all = flat(pick.picked);
     var rows = el.entries.getElementsByTagName('tr');
     for (var i = 0; i < rows.length; i++) {
-      var number = Number(rows[i].getAttribute('data-number'));
-      rows[i].className = pick.numbers.indexOf(number) >= 0 ? 'picked' : '';
+      var horse = Number(rows[i].getAttribute('data-number'));
+      var number = isBracket(pick.kind) ? api.frameOf(horse, rows.length) : horse;
+      rows[i].className = all.indexOf(number) >= 0 ? 'picked' : '';
     }
   }
 
-  function toggleHorse(number) {
-    var at = pick.numbers.indexOf(number);
+  function toggleNumber(number) {
+    var slots = slotsOf(pick.kind, pick.method);
+    var numbers = pick.picked[pick.slot];
+    var at = numbers.indexOf(number);
+    var axisBefore = pick.picked[0].length;
+    var max = slots[pick.slot].max;
     if (at >= 0) {
-      pick.numbers.splice(at, 1);
+      numbers.splice(at, 1);
+    } else if (pick.method === 'wheel' && max > 1 && numbers.length === max) {
+      // 軸 2 頭は着順と組になっている。黙って入れ替えると、意図と違う組になる
+      note(el['buy-msg'], '軸は ' + max + ' 頭までです。替えるときは、先に選んだ軸を外してください。');
+      return;
     } else {
-      pick.numbers.push(number);
-      // 券種の頭数を超えたら古いほうから外す（選び直しのために押し直させない）
-      while (pick.numbers.length > countFor(pick.kind)) pick.numbers.shift();
+      // 通常とながしでは、同じ馬を 2 か所に置けない。先に選んだほうから外す（枠連はゾロ目があるので残す）
+      if (pick.method !== 'formation' && !isBracket(pick.kind)) {
+        pick.picked.forEach(function (other) {
+          var same = other.indexOf(number);
+          if (same >= 0) other.splice(same, 1);
+        });
+      }
+      numbers.push(number);
+      // 上限を超えたら古いほうから外す（選び直しのために押し直させない）
+      while (numbers.length > max) numbers.shift();
+      // 1 つしか入らない場所とながしの軸は、埋まったら最初の空きへ進む
+      var full = numbers.length === max && (max === 1 || pick.method === 'wheel');
+      var empty = pick.picked.findIndex(function (other) {
+        return other.length === 0;
+      });
+      if (full && empty >= 0) pick.slot = empty;
     }
+    // 軸が 1 頭と 2 頭とでは着順の選択肢が違う。0 頭と 1 頭は同じなので、選んだ着順を残す
+    if (pick.method === 'wheel' && pick.picked[0].length > 1 !== axisBefore > 1) pick.position = 0;
     note(el['buy-msg'], '');
-    renderHorses();
+    renderChoices();
   }
 
-  function renderStake() {
+  function renderCost() {
     text(el.stake, yen(pick.amount));
+    var missing = missingOf();
+    var points = missing ? 0 : currentPoints();
+    maxButton.disabled = api.maxAmount(game.funds, cart, points) === 0;
+    if (points === 0) {
+      text(el.cost, missing || BET_ERROR['no-combination']);
+      return;
+    }
+    var line = yen(points) + '点 × ' + yen(pick.amount) + '円 = ' + yen(points * pick.amount) + '円';
+    if (points === 1) {
+      var ticket = currentTicket();
+      // オッズは金額によらない。0 円のままでも見られるようにする
+      ticket.amount = UNIT;
+      line += '　オッズ ' + oddsText(ticket);
+    }
+    text(el.cost, line);
+  }
+
+  /** 選んだものに応じて変わる部分だけを描き直す */
+  function renderChoices() {
+    renderSlots();
+    markNumbers();
+    highlightRows();
+    renderCost();
+  }
+
+  function renderPicker() {
+    note(el['buy-msg'], '');
+    renderKinds();
+    renderMethods();
+    renderNumbers();
+    renderChoices();
+  }
+
+  function setAmount(amount) {
+    pick.amount = amount;
+    note(el['buy-msg'], '');
+    renderCost();
+  }
+
+  function amountButton(label, onClick) {
+    var button = make('button', null, label);
+    button.type = 'button';
+    button.addEventListener('click', onClick);
+    el.amounts.appendChild(button);
+    return button;
+  }
+
+  function buildAmountButtons() {
+    AMOUNT_STEPS.forEach(function (step) {
+      amountButton('＋' + yen(step), function () {
+        setAmount(pick.amount + step);
+      }).setAttribute('aria-label', '1 点あたり ' + yen(step) + ' 円増やす');
+    });
+    // 0 円に戻す。100 円に戻すと、＋1,000 を押しても 1,100 円になってちょうどにできない
+    amountButton('クリア', function () {
+      setAmount(0);
+    });
+    maxButton = amountButton('上限', function () {
+      setAmount(api.maxAmount(game.funds, cart, currentPoints()));
+    });
+  }
+
+  // ---- 馬券の書き方（一覧・購入後・結果で同じ） ----
+
+  function comboText(kind, numbers) {
+    return numbers.join(isOrdered(kind) ? '→' : '-');
+  }
+
+  function numbersText(ticket) {
+    if (ticket.method === 'normal') return comboText(ticket.kind, ticket.numbers);
+    if (ticket.method === 'box') return ticket.numbers.join(',');
+    if (ticket.method === 'formation') {
+      return ticket.columns
+        .map(function (column) {
+          return column.join(',');
+        })
+        .join(isOrdered(ticket.kind) ? ' → ' : ' - ');
+    }
+    var axis = ticket.axis.map(function (number, i) {
+      return !ticket.multi && ticket.positions.length ? ticket.positions[i] + '着 ' + number : String(number);
+    });
+    return '軸 ' + axis.join('・') + ' ／ 相手 ' + ticket.partners.join(',');
+  }
+
+  function ticketTitle(ticket) {
+    var multi = ticket.method === 'wheel' && ticket.multi ? 'マルチ' : '';
+    return needOf(ticket.kind).label + ' ' + METHODS[ticket.method].label + multi + ' ' + numbersText(ticket);
+  }
+
+  function oddsText(ticket) {
+    var range = oddsQuote().rangeOf(ticket);
+    if (!range) return '—';
+    var min = range.min.toFixed(1);
+    return range.min === range.max ? min : min + '〜' + range.max.toFixed(1);
+  }
+
+  /** 馬券 1 件の行。題と補足だけを入れ、右端は呼ぶ側が足す */
+  function ticketRow(ticket, details) {
+    var li = make('li', 'ticket');
+    var body = make('div', 'body');
+    body.appendChild(make('b', null, ticketTitle(ticket)));
+    details.forEach(function (detail) {
+      body.appendChild(make('span', detail.hit ? 'hit' : 'sub', detail.text));
+    });
+    li.appendChild(body);
+    return li;
+  }
+
+  function costText(ticket) {
+    var cost = api.ticketCost(ticket, api.FIELD_SIZE).value;
+    return yen(cost.points) + '点 × ' + yen(ticket.amount) + '円 = ' + yen(cost.total) + '円';
+  }
+
+  function betDetails(ticket) {
+    return [{ text: costText(ticket) }, { text: 'オッズ ' + oddsText(ticket) }];
+  }
+
+  function renderCart() {
+    show(el['cart-box'], cart.length > 0);
+    clear(el.cart);
+    cart.forEach(function (ticket, i) {
+      var li = ticketRow(ticket, betDetails(ticket));
+      var remove = make('button', null, '取消');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', ticketTitle(ticket) + ' を取り消す');
+      remove.addEventListener('click', function () {
+        cart = api.removeFromCart(cart, i);
+        note(el['buy-msg'], '');
+        note(el['close-msg'], '');
+        renderCart();
+        renderCost();
+      });
+      li.appendChild(remove);
+      el.cart.appendChild(li);
+    });
+    var total = api.cartTotal(cart);
+    var short = total - game.funds;
+    text(
+      el['cart-total'],
+      '合計 ' + yen(total) + '円' + (short > 0 ? '　持ち金が ' + yen(short) + ' 円足りません。' : '')
+    );
+    el.place.disabled = cart.length === 0 || short > 0;
   }
 
   function renderAutoSkip() {
@@ -681,20 +1141,11 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
     show(el['autoskip-row'], autoSkip);
   }
 
-  function renderAmountButtons() {
-    text(el.minus, '−' + UNIT);
-    el.minus.setAttribute('aria-label', '金額を ' + UNIT + ' 円減らす');
-    text(el.plus, '＋' + UNIT);
-    el.plus.setAttribute('aria-label', '金額を ' + UNIT + ' 円増やす');
-  }
-
   function renderSlips() {
+    show(el['slips-box'], game.pending.length > 0);
     clear(el.slips);
-    game.pending.forEach(function (bet) {
-      var li = make('li');
-      li.appendChild(make('span', null, needOf(bet.kind).label + ' ' + bet.numbers.join('-')));
-      li.appendChild(make('span', null, yen(bet.amount) + ' 円'));
-      el.slips.appendChild(li);
+    game.pending.forEach(function (ticket) {
+      el.slips.appendChild(ticketRow(ticket, betDetails(ticket)));
     });
   }
 
@@ -703,38 +1154,62 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
     renderPurse();
     renderProgram(view);
     renderEntries(view);
-    renderKinds();
-    renderHorses();
-    if (pick.amount > game.funds) pick.amount = maxStake();
-    renderStake();
+    if (pick.amount > game.funds) pick.amount = UNIT;
+    renderPicker();
+    renderCart();
     renderSlips();
+    note(el['close-msg'], '');
     text(el.close, game.pending.length === 0 ? '買わずにレースへ' : '締め切ってレースへ');
-    el.place.disabled = game.funds < UNIT;
     screen('race');
   }
 
   // ---- 購入 ----
 
-  function placeBet() {
-    var need = countFor(pick.kind);
-    if (pick.numbers.length !== need) {
-      note(el['buy-msg'], '馬をあと ' + (need - pick.numbers.length) + ' 頭選んでください。');
+  /** 選んだものを一覧に入れる。持ち金はまだ減らない */
+  function addTicket() {
+    var missing = missingOf();
+    if (missing) {
+      note(el['buy-msg'], missing);
       return;
     }
-    var placed = api.placeBet(game, {
-      kind: pick.kind,
-      numbers: pick.numbers.slice(),
-      amount: pick.amount
-    });
-    if (!placed.ok) {
-      note(el['buy-msg'], BET_ERROR[placed.error] || '買えませんでした。');
+    var added = api.addToCart(cart, currentTicket());
+    if (!added.ok) {
+      note(el['buy-msg'], BET_ERROR[added.error]);
       return;
     }
-    game = placed.value;
-    pick.numbers = [];
+    cart = added.value;
+    resetNumbers();
     note(el['buy-msg'], '');
-    save();
+    note(el['close-msg'], '');
+    renderChoices();
+    renderCart();
+  }
+
+  function buyCart() {
+    // 連打の 2 回目。1 回目で一覧は空になっている
+    if (cart.length === 0) return;
+    var bought = api.buyTickets(game, cart);
+    if (!bought.ok) {
+      note(el['buy-msg'], BET_ERROR[bought.error]);
+      return;
+    }
+    game = bought.value;
+    cart = [];
+    closeLockedUntil = Date.now() + 600;
     renderRace();
+    save();
+  }
+
+  function closeRace() {
+    if (Date.now() < closeLockedUntil) return;
+    if (cart.length > 0) {
+      note(el['close-msg'], 'まだ購入していない馬券があります。購入するか、取り消してください。');
+      return;
+    }
+    game = api.closeAndRun(game);
+    playVideo();
+    // 画面を切り替えてから保存する。先に保存すると、保存できない知らせが見えないまま消える
+    save();
   }
 
   // ---- 映像 ----
@@ -857,12 +1332,24 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   function renderPayouts(settlement) {
     clear(el.paid);
     settlement.payouts.forEach(function (paid) {
-      var li = make('li');
-      var what = needOf(paid.bet.kind).label + ' ' + paid.bet.numbers.join('-') + '　' + yen(paid.bet.amount) + ' 円';
-      li.appendChild(make('span', null, what));
+      var ticket = paid.ticket;
+      var result = paid.result;
+      var details = [
+        { text: costText(ticket) },
+        { text: yen(result.points) + '点中 ' + result.hits.length + '点 的中' }
+      ].concat(
+        result.hits.map(function (hit) {
+          return {
+            hit: true,
+            text:
+              comboText(ticket.kind, hit.numbers) + '　' + hit.odds.toFixed(1) + '倍　' + yen(hit.payout) + '円'
+          };
+        })
+      );
+      var li = ticketRow(ticket, details);
       li.appendChild(
-        paid.payout > 0
-          ? make('span', 'paid', '＋' + yen(paid.payout) + ' 円')
+        result.payout > 0
+          ? make('span', 'paid', '＋' + yen(result.payout) + ' 円')
           : make('span', 'lost', '0 円')
       );
       el.paid.appendChild(li);
@@ -912,9 +1399,14 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
     show(el['result-act'], true);
     // 乱数は引かない。種は時計から取る
     game = api.startGame(Date.now() >>> 0);
-    pick = { kind: 'win', numbers: [], amount: UNIT };
-    save();
+    pick.kind = 'win';
+    pick.method = 'normal';
+    pick.amount = UNIT;
+    resetNumbers();
+    cart = [];
+    // 描画は知らせの欄を空にする。保存できない知らせを消さないよう、描いてから保存する
     renderRace();
+    save();
   }
 
   function resume() {
@@ -924,7 +1416,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   }
 
   function boot() {
-    renderAmountButtons();
+    buildAmountButtons();
     text(el['watch-again'], TELOP.watchAgain);
     text(el['autoskip-note'], TELOP.autoSkipOn);
     autoSkip = loadPrefs().autoSkip;
@@ -947,23 +1439,12 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   el.resume.addEventListener('click', function () {
     if (game) resume();
   });
-  el.place.addEventListener('click', placeBet);
-  el.minus.addEventListener('click', function () {
-    pick.amount = Math.max(UNIT, pick.amount - UNIT);
-    renderStake();
-  });
-  el.plus.addEventListener('click', function () {
-    pick.amount = Math.min(maxStake(), pick.amount + UNIT);
-    renderStake();
-  });
-  el['max-stake'].addEventListener('click', function () {
-    pick.amount = maxStake();
-    renderStake();
-  });
-  el.close.addEventListener('click', function () {
-    game = api.closeAndRun(game);
-    save();
-    playVideo();
+  el.add.addEventListener('click', addTicket);
+  el.place.addEventListener('click', buyCart);
+  el.close.addEventListener('click', closeRace);
+  el.multi.addEventListener('change', function () {
+    pick.multi = el.multi.checked;
+    renderChoices();
   });
   el.skip.addEventListener('click', function () {
     stopPlaying();
@@ -992,9 +1473,11 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   });
   el.next.addEventListener('click', function () {
     game = api.nextRace(game);
-    pick.numbers = [];
-    save();
+    resetNumbers();
+    cart = [];
+    // 描画は知らせの欄を空にする。保存できない知らせを消さないよう、描いてから保存する
     renderRace();
+    save();
   });
   el.quit.addEventListener('click', function () {
     showOver(false);
