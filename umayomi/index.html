@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>架空の競走馬で予想を当てる無料ブラウザゲーム｜ウマ読み</title>
 <meta name="description" content="架空の出走表を読んで着順を予想する無料のブラウザゲームです。登録もインストールも不要で、現金のやり取りはありません。">
-<meta name="theme-color" content="#1b5e43">
+<meta name="theme-color" content="#232852">
 <link rel="canonical" href="https://fu-koro.com/umayomi/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
@@ -19,12 +19,12 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b9d581f3-f758-4d59-aff1-66523ba27ad9" data-exclude-hash="true"></script>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=4e283005">
 <style>
 main { max-width: 680px; }
 [hidden] { display: none !important; }
 button { font: inherit; color: inherit; cursor: pointer; }
-button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus-outer); outline-offset: 2px; box-shadow: 0 0 0 2px var(--focus-inner); }
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 0 0 16px; }
 .card > h2 { margin: 0 0 8px; font-size: 1rem; padding-left: 10px; border-left: 4px solid var(--felt); line-height: 1.5; }
@@ -160,10 +160,11 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 }
 </style>
 </head>
-<body>
+<body class="ground-turf">
 <header class="site-header is-sub">
 <a class="site-name" href="/">fu-koro のツール</a>
 <h1>ウマ読み</h1>
+<div class="course" aria-hidden="true"><i style="--x:72%;--y:2px;--c:#d9b54a;--n:#2a2036;--wait:0ms">4</i><i style="--x:58%;--y:15px;--c:#a8433b;--n:#fff;--wait:90ms">7</i><i style="--x:44%;--y:0px;--c:#e9e4d8;--n:#2a2036;--wait:160ms">1</i><i style="--x:30%;--y:14px;--c:#2f4f86;--n:#fff;--wait:240ms">5</i><i style="--x:14%;--y:4px;--c:#6c4a86;--n:#fff;--wait:320ms">2</i></div>
 </header>
 <main>
 

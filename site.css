@@ -7,7 +7,13 @@
   --line: #cfd9d2;
   --felt: #1b5e43;
   --felt-ink: #e8f3ec;
-  --focus: #dfa637;
+  /* 工具を掛ける有孔ボード */
+  --board: #c08a55;
+  /* 見出しの看板と、ページの下端の帯 */
+  --band: #1d2a3a;
+  /* キーボード操作の枠。背景が何色でも見えるよう、明暗 2 色を重ねる */
+  --focus-outer: #1d2a3a;
+  --focus-inner: #ffffff;
   --font-ui: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
   --measure: 640px;
 }
@@ -16,17 +22,47 @@
 
 body {
   margin: 0;
-  background: var(--paper);
+  /* 「ツール」を掛ける有孔ボード。穴と、穴の下の縁に当たる光を重ねる（ADR 0058） */
+  background:
+    radial-gradient(circle at 50% 50%, #5d4023 0 2.5px, transparent 3px) 0 0 / 24px 24px,
+    radial-gradient(circle at 50% calc(50% + 1px), #e6c69c 0 3px, transparent 3.5px) 0 0 / 24px 24px,
+    var(--board);
   color: var(--ink);
   font-family: var(--font-ui);
   line-height: 1.8;
 }
 
+/* 上から照らされ、隅が暗くなる壁。iOS でも画面に固定されるよう、固定した要素に描く */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 100% 75% at 50% 15%, rgb(255 236 200 / 0.38), transparent 45%, rgb(45 20 4 / 0.62) 115%);
+}
+
+/* 芝の刈り目（ウマ読み）。画像は使わない（ウマ読みの外部設計 [VIDEO]） */
+.ground-turf {
+  background: repeating-linear-gradient(180deg, #4b9150 0 64px, #3f8246 64px 128px);
+}
+
+.ground-turf::before { background: radial-gradient(ellipse 100% 75% at 50% 30%, rgb(226 255 170 / 0.22), transparent 50%, rgb(3 32 18 / 0.6) 115%); }
+
+/* スロットの結果データ。スロット本体（geinin-life/）と同じ背景にする */
+.ground-stage {
+  --felt: #9e2a2f;
+  --felt-ink: #fff1ec;
+  --band: #9e2a2f;
+  background: linear-gradient(180deg,#3a1316 0%,#1d1412 38%,#151010 100%) fixed;
+  background-color: #151010;
+}
+.ground-stage::before { content: none; }
+
 a { color: var(--felt); }
-a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a:focus-visible { outline: 3px solid var(--focus-outer); outline-offset: 2px; box-shadow: 0 0 0 2px var(--focus-inner); }
 
 .site-header {
-  background: var(--felt);
+  background: var(--band);
   color: var(--felt-ink);
   padding: 32px 16px 28px;
 }
@@ -36,35 +72,111 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .site-header p { margin-block: 4px 0; }
 
 /* 下層ページのヘッダー: サイト名は小さく、ページ名を見出しにする */
-.site-header.is-sub { padding-block: 16px 24px; }
-.site-name { display: inline-block; color: var(--felt-ink); font-weight: 700; text-decoration: none; }
+.site-header.is-sub { padding-block: 8px 24px; }
+.site-name { display: flex; align-items: center; min-height: 44px; color: var(--felt-ink); font-weight: 700; text-decoration: none; }
 .site-name:hover { text-decoration: underline; }
-.site-header.is-sub h1 { margin-top: 12px; font-size: 1.5rem; }
+.site-header.is-sub h1 { margin-top: 4px; font-size: 1.5rem; }
+
+/* トップの見出し: 壁にねじ留めした看板 */
+.is-top .site-header {
+  width: calc(100% - 32px);
+  max-width: 1040px;
+  margin: 20px auto 0;
+  padding: 26px 30px;
+  border: 2px solid #f3e3c4;
+  border-radius: 12px;
+  outline: 5px solid var(--band);
+  background:
+    radial-gradient(circle at 12px 12px, #e6c069 0 3.5px, transparent 4.5px),
+    radial-gradient(circle at calc(100% - 12px) 12px, #e6c069 0 3.5px, transparent 4.5px),
+    radial-gradient(circle at 12px calc(100% - 12px), #e6c069 0 3.5px, transparent 4.5px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), #e6c069 0 3.5px, transparent 4.5px),
+    var(--band);
+  box-shadow: 0 12px 22px rgb(40 18 0 / 0.5);
+}
+.is-top .site-header > * { max-width: none; }
+.is-top .site-header h1 { font-size: clamp(1.85rem, 8.5vw, 3.25rem); font-weight: 900; line-height: 1.2; }
+.is-top main { max-width: 1072px; }
+.is-top .sheet { max-width: var(--measure); margin-inline: auto; }
+
+/* ウマ読みの見出し: 夕暮れの競馬場。馬の絵は使わず、番号の印を走らせる */
+.ground-turf .site-header {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 96px;
+  background:
+    linear-gradient(#fff, #fff) 0 calc(100% - 58px) / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, #fff 0 3px, transparent 3px 48px) 0 calc(100% - 46px) / 100% 12px no-repeat,
+    repeating-linear-gradient(180deg, #4b9150 0 15px, #3f8246 15px 30px) 0 100% / 100% 60px no-repeat,
+    radial-gradient(circle 24px at 82% calc(100% - 74px), #ffe3a3 0 23px, transparent 24px),
+    linear-gradient(180deg, #232852 0, #3b2f66 45%, #b54d68 72%, #ffb871 100%) 0 0 / 100% calc(100% - 60px) no-repeat;
+}
+.ground-turf .site-header h1 { font-size: 2.25rem; font-weight: 900; }
+.course { position: absolute; inset: auto 0 6px; height: 40px; max-width: none; }
+.course i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #fff;
+  border-radius: 7px;
+  background: var(--c);
+  color: var(--n, #fff);
+  font: 800 0.8125rem/1 var(--font-ui);
+  animation: gallop 1.4s cubic-bezier(0.15, 0.7, 0.25, 1) var(--wait) backwards;
+}
+/* 走ってきて位置につく。ページを開いたときの 1 回だけ */
+@keyframes gallop { from { transform: translateX(-100vw); } }
 
 main { max-width: var(--measure); margin: 0 auto; padding: 24px 16px 48px; }
 
+/* 文章は背景の模様の上だと読みにくいので、白い紙に載せる */
+.sheet { background: var(--surface); padding: 24px 16px 28px; border-radius: 10px; box-shadow: 0 2px 3px rgb(0 0 0 / 0.3); }
+main.sheet { width: calc(100% - 32px); margin-block: 16px 32px; }
+
 main h2 { margin: 32px 0 8px; font-size: 1.15rem; padding-left: 10px; border-left: 4px solid var(--felt); line-height: 1.5; }
 main h2:first-child { margin-top: 0; }
+.sheet > :last-child { margin-bottom: 0; }
 main p, main ul, main ol, main dl { margin: 0 0 12px; }
 main ul, main ol { padding-left: 1.4em; }
 
 /* トップのアプリ一覧 */
-.apps { list-style: none; margin: 0 0 32px; padding: 0; display: grid; gap: 12px; }
+.apps { list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 24px; }
+main .apps { padding: 0; }
+.apps > li { display: grid; }
+/* アプリごとに絵と色の違うポスター。色はそれぞれのアプリの背景に合わせる */
 a.app {
   display: block;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 6px solid var(--felt);
+  overflow: hidden;
+  background: var(--poster);
+  color: #fff;
+  border: 5px solid #fffaf0;
   border-radius: 10px;
-  padding: 16px;
-  color: inherit;
+  padding: 0 0 18px;
   text-decoration: none;
-  min-height: 44px;
+  box-shadow: 0 12px 20px rgb(40 18 0 / 0.45);
+  transition: transform 180ms ease-out;
 }
-a.app:hover { border-color: var(--felt); }
-a.app strong { display: block; font-size: 1.15rem; color: var(--felt); }
-a.app span { color: var(--ink-soft); }
-a.app .app-points { margin: 8px 0 0; padding-left: 1.25em; font-size: 0.9375rem; }
+a.app:hover { transform: translateY(-5px) rotate(-0.6deg); }
+a.app:active { transform: translateY(1px); }
+a.app.is-fu-navi { --poster: #0f3d2b; --title: #ffd675; }
+a.app.is-geinin { --poster: #2a0f10; --title: #ffcf5c; }
+a.app.is-umayomi { --poster: #2a2a58; --title: #ffc078; }
+.app-art { display: block; width: 100%; height: auto; margin-bottom: 14px; }
+a.app strong { display: block; font-size: 1.6rem; font-weight: 900; line-height: 1.3; color: var(--title); }
+a.app > strong, a.app > span { display: block; margin-inline: 18px; }
+a.app .app-points { margin: 10px 18px 0; padding-left: 1.2em; font-size: 0.875rem; color: #f0e9e0; }
+
+@media (min-width: 900px) {
+  .apps { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
 
 /* 運営者情報などの項目と値 */
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
@@ -87,14 +199,14 @@ a.app .app-points { margin: 8px 0 0; padding-left: 1.25em; font-size: 0.9375rem;
 .button:hover { background: #12452f; }
 
 .site-footer {
-  border-top: 1px solid var(--line);
+  background: var(--band);
   padding: 20px 16px 40px;
   font-size: 0.875rem;
-  color: var(--ink-soft);
+  color: var(--felt-ink);
 }
 .site-footer > * { max-width: var(--measure); margin-inline: auto; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0 20px; list-style: none; margin-block: 0 8px; padding: 0; }
-.footer-links a { display: inline-block; padding-block: 10px; color: var(--ink-soft); }
+.footer-links a { display: inline-block; padding-block: 10px; color: var(--felt-ink); }
 .site-footer small { display: block; }
 
 @media (max-width: 420px) {
