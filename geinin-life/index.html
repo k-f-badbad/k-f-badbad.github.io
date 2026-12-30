@@ -413,6 +413,22 @@ body{color:var(--ink);background:linear-gradient(180deg,#3a1316 0%,#1d1412 38%,#
 .vs.c0{border-color:#e8c56a}.vs.c1{border-color:#2a4a9e}.vs.c2{border-color:#2f6b4f}
 .vs.winv{background:#b88f3a;color:#1d1412}
 @media(prefers-reduced-motion:reduce){.card3{transition:none}}
+/* 図鑑と自己最高 */
+.lead{margin-bottom:8px}
+.quick{margin:0 0 20px;font-weight:700;color:var(--cy)}
+#recTitle{margin-top:14px}
+#recResult{width:min(100%,520px)}
+.rec{background:var(--panel);border:1px solid var(--line);padding:12px 16px 4px}
+.rec p{margin:0;overflow-wrap:anywhere}
+.rec summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:900}
+.rec summary::before{content:"▶";font-size:11px;color:var(--cy)}
+.rec details[open] summary::before{content:"▼"}
+.rec summary b{color:var(--cy)}
+.rec h3{font-size:13px;margin:8px 0 6px}
+.rec ul{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rec li{border:1px solid var(--line);padding:2px 8px;font-size:13px}
+.rec li.no{border-style:dashed;color:var(--mute)}
+.newtag{display:inline-block;background:#d9ab45;color:#1d1412;font-weight:900;font-size:13px;padding:1px 8px}
 #tourP .banner:not(.rb){background:rgba(14,10,10,.92);padding:.08em .5em;border:2px solid currentColor;border-radius:4px;text-shadow:none;box-shadow:0 4px 18px rgba(0,0,0,.6)}
 /* 結果画面のボタンは画面下に固定（スクロールなしで次のコンビへ） */
 #result{padding-bottom:calc(136px + env(safe-area-inset-bottom))}
@@ -481,12 +497,14 @@ body{color:var(--ink);background:linear-gradient(180deg,#3a1316 0%,#1d1412 38%,#
   <div class="tag">MANZAI LIFE SLOT</div>
   <h1 class="logo">芸人人生<span>スロット</span></h1>
   <p class="lead">結成1年目から15年。毎年スロットを回して実力を積み上げ、漫才の頂点<span style="white-space:nowrap">「漫-1グランプリ」</span>を獲りにいく。</p>
+  <p class="quick">オートなら1周約2分・無料・登録なし</p>
   <form class="form panel" id="setup">
    <div><label for="cname">コンビ名</label>
     <div class="row" style="flex-wrap:nowrap;margin-top:6px"><input type="text" id="cname" maxlength="14" autocomplete="off"><button type="button" class="ghost" id="rname" style="flex:none;white-space:nowrap">変更</button></div></div>
    <button class="big" type="submit">コンビ結成</button>
    <p class="small" style="margin:0">このゲームに出てくる大会・劇場・コンビ名はすべて架空です。実在の大会・団体・個人とは関係ありません。賭けや換金の要素はなく、現実のお金は一切かかりません。結果は乱数によるもので、現実の芸能活動や収入を示すものではありません。</p>
   </form>
+  <div id="recTitle" hidden></div>
   <p class="small" style="margin:0"><a class="datalink" href="/geinin-life/probability/">15年後の結果はどう分かれるか（結果のデータ）</a></p>
  </div>
 </section>
@@ -533,6 +551,7 @@ body{color:var(--ink);background:linear-gradient(180deg,#3a1316 0%,#1d1412 38%,#
 <div id="shot" hidden role="dialog" aria-modal="true" aria-label="結果の画像を保存"><div class="shotin"><div class="small">画像を長押し（パソコンは右クリック）で保存して、Xの投稿に添付してください</div><img id="shotImg" alt=""><div class="row"><button class="ghost" id="shotDl">画像を保存</button><a class="big" id="shotX" target="_blank" rel="noopener">Xを開く</a></div><button class="ghost" id="shotClose">閉じる</button></div></div>
 <section id="result" hidden>
  <div class="card" id="card"></div>
+ <div id="recResult" hidden></div>
  <p class="small">架空の大会・劇場・コンビによるゲームの結果です。賭けや換金の要素はなく、現実の芸能活動や収入を示すものではありません。</p>
  <p class="small" style="margin:0"><a class="datalink" href="/geinin-life/probability/">どれくらい珍しい結果だったのか（結果のデータ）</a></p>
  <div class="acts">
@@ -555,6 +574,7 @@ body{color:var(--ink);background:linear-gradient(180deg,#3a1316 0%,#1d1412 38%,#
 </footer>
 
 </div>
+<script src="/geinin-life/record.js"></script>
 <script>
 {
 // ===== 芸人人生スロット engine (UIと共通) =====
@@ -1240,7 +1260,7 @@ function withTags(base){let t=base;for(const tag of SHARE_TAGS){const n=t+(t===b
 function shareText(d){
  const T=G.titles,top=T.length?`漫-1グランプリ優勝${T.length>1?T.length+'回':''}（${T.join('・')}年目）！`+(G.ended==='split'?`芸歴${G.year}年目で解散`:''):G.ended==='split'?`芸歴${G.year}年目で解散（漫-1最高：${bestLabel(G)}）`:`15年の漫-1最高成績：${bestLabel(G)}`;
  const cups=['rookie','shinei'].filter(k=>G[k+'Best']>=1).map(k=>`${CUPN[k][0]} ${G[k+'Best']===2?'優勝':'決勝進出'}`);
- return withTags(`【芸人人生スロット】\nコンビ「${G.name}」\n才能設定${G.setting}・${TYPES[G.type].n}\n${top}${cups.length?'\n'+cups.join('・'):''}\nその後：${d.title}\n※架空の大会をめぐる無料ゲームです\nhttps://fu-koro.com/geinin-life/?utm_source=share`);
+ return withTags(`【芸人人生スロット】\nコンビ「${G.name}」\n才能設定${G.setting}・${TYPES[G.type].n}\n${top}${cups.length?'\n'+cups.join('・'):''}\nその後：${d.title}\n※架空の大会をめぐる無料ゲームです。オートなら1周約2分\nhttps://fu-koro.com/geinin-life/?utm_source=share`);
 }
 // 結果画像の代替テキスト。画像が表示されないときでも、何年目・どのコンビ・最高成績が伝わるようにする
 function shotAlt(d){
@@ -1298,22 +1318,41 @@ const CUPN={rookie:['新人漫才杯',5],shinei:['XYZお笑いグランプリ',1
 function cupHTML(key){const v=G[key+'Best'];
  // 決勝進出以上は色だけ変える（文字の大きさはそのまま）
  return v==null?'―':v>=1?`<span class="cupc${v===2?' win':''}">${v===2?'優勝':'決勝進出'}</span>`:'予選敗退'}
+// 図鑑と自己最高（/geinin-life/record.js）。読めなくてもゲームは動く
+const REC=window.geininRecord;
+function addRecord(d){
+ if(!REC)return null;
+ const ps=G.best===6||G.best===7?G.history.filter(h=>h.lvl===6||h.lvl===7).map(h=>h.place).filter(Boolean):[];
+ return REC.add({ending:d.title,name:G.name,level:G.best,titles:G.titles.length,place:ps.length?Math.min(...ps):null,label:G.titles.length>1?`優勝 ×${G.titles.length}`:bestLabel(G)});
+}
+// まだ見ていない結末は名前を伏せる（先に読むと 1 回目の楽しみが減るため）
+function drawRecord(sel){
+ const box=$(sel),r=REC&&REC.read();
+ if(!r||!r.runs||!r.best){box.hidden=true;return}
+ const groups=REC.GROUPS.map(g=>{
+  const n=g.titles.filter(t=>r.found.includes(t)).length;
+  return `<h3>${g.label}　${n}/${g.titles.length}</h3><ul>${g.titles.map(t=>r.found.includes(t)?`<li>${esc(t)}</li>`:`<li class="no" aria-hidden="true">？？？</li>`).join('')}</ul>`}).join('');
+ box.innerHTML=`<div class="rec"><p class="small">これまで${r.runs}周</p><p>自己最高 <b>${esc(r.best.label)}</b>（${esc(r.best.name)}）</p><details><summary><span>結末の図鑑 <b>${r.found.length}/${REC.TOTAL}</b></span></summary>${groups}</details></div>`;
+ box.hidden=false;
+}
+drawRecord('#recTitle');
 function showResult(){
- const d=digest(G,R),C3=['予選敗退','決勝進出','優勝'];
+ const d=digest(G,R),rec=addRecord(d),C3=['予選敗退','決勝進出','優勝'];
  $('#game').hidden=true;$('#result').hidden=false;scrollTo(0,0);
  const ending=G.ended==='split'?`芸歴${G.year}年目で解散`:'15年を走り切った';
  $('#card').innerHTML=`
  <div class="head"><span>芸人人生スロット</span><span class="tag">RESULT</span></div>
  <div class="body">
   <div><div class="small">${ending}</div><div class="rname">${esc(G.name)}</div></div>
-  <div><div class="small">漫-1グランプリ 最高成績${G.titles.length?`（${G.titles.join('・')}年目）`:G.bestYear?`（${G.bestYear}年目）`:''}</div><div class="best main${G.best===8?' gold':''}">${G.titles.length>1?`優勝 ×${G.titles.length}`:bestLabel(G)}</div></div>
+  <div><div class="small">漫-1グランプリ 最高成績${G.titles.length?`（${G.titles.join('・')}年目）`:G.bestYear?`（${G.bestYear}年目）`:''}${rec&&rec.isBest?' <span class="newtag">自己最高を更新</span>':''}</div><div class="best main${G.best===8?' gold':''}">${G.titles.length>1?`優勝 ×${G.titles.length}`:bestLabel(G)}</div></div>
   <div class="reveal"><span>才能設定 ${G.setting}</span><span>${TYPES[G.type].n}</span><span>総合力 ${totalSt(G)}</span></div>
   <div class="small">15年の漫-1成績</div><div class="strip">${stripHTML()}</div>
   <div class="small">新人漫才杯 ${cupHTML('rookie')}／XYZお笑いグランプリ ${cupHTML('shinei')}／劇場：${RK(G.rank)}</div>
-  <div class="dg"><div class="small">その後の芸人人生</div><h2>${d.title}</h2><p>${d.text}</p>${d.extra?`<p>${d.extra}</p>`:''}</div>
+  <div class="dg"><div class="small">その後の芸人人生${rec?`（図鑑 ${rec.record.found.length}/${REC.TOTAL}）`:''}${rec&&rec.isNew?' <span class="newtag">はじめて見た結末</span>':''}</div><h2>${d.title}</h2><p>${d.text}</p>${d.extra?`<p>${d.extra}</p>`:''}</div>
   <div class="small">劇場人気 ${G.pop}　テレビ ${G.tv}本　冠番組 ${G.kan}本　ラジオ ${G.radio}本</div>
   <div class="stats">${SKEYS.map(k=>`<div class="st${G.st[k]>100?' over':''}"><span>${SL[k]}</span><span class="bar"><i style="width:${Math.min(G.st[k],100)}%"></i></span><b>${Math.round(G.st[k])}</b></div>`).join('')}</div>
  </div>`;
+ drawRecord('#recResult');
  const t=shareText(d);
  const xurl='https://twitter.com/intent/tweet?text='+encodeURIComponent(t);
  $('#share').onclick=async()=>{
@@ -1326,7 +1365,7 @@ function showResult(){
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);stat('shared');$('#copy').textContent='コピーしました'}catch(_){$('#copy').textContent='コピーできませんでした'}};
 }
 $('#again').onclick=()=>{rname();start({preventDefault(){}})};
-$('#rename').onclick=()=>{$('#result').hidden=true;$('#title').hidden=false;rname();scrollTo(0,0)};
+$('#rename').onclick=()=>{$('#result').hidden=true;$('#title').hidden=false;drawRecord('#recTitle');rname();scrollTo(0,0)};
 }
 </script>
 </body>
