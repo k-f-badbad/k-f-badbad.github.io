@@ -597,8 +597,11 @@
       lastFurlongs: times.map((t) => t.lastFurlong)
     };
   }
-  function appendResult(ledger, result) {
-    const newestFirst = [result, ...[...ledger.results].reverse()];
+  function addResult(ledger, result) {
+    return { results: [...ledger.results, result] };
+  }
+  function pruneLedger(ledger) {
+    const newestFirst = [...ledger.results].reverse();
     const runs = /* @__PURE__ */ new Map();
     const kept = newestFirst.filter((r) => {
       let needed = false;
@@ -610,6 +613,9 @@
       return needed;
     });
     return { results: kept.slice(0, MAX_RESULTS).reverse() };
+  }
+  function appendResult(ledger, result) {
+    return pruneLedger(addResult(ledger, result));
   }
   var CARDS_BY_ID = new Map(
     RACE_CALENDAR.map((card) => [card.id, card])
@@ -1083,7 +1089,7 @@
     const beatsPeak = funds > game.peak;
     return {
       ...game,
-      world: { ...world, ledger: appendResult(world.ledger, result) },
+      world: { ...world, ledger: addResult(world.ledger, result) },
       funds,
       peak: beatsPeak ? funds : game.peak,
       peakRace: beatsPeak ? races : game.peakRace,
@@ -1096,8 +1102,9 @@
   }
   function nextRace(game) {
     if (game.phase !== PHASES.settled) return game;
-    const day = game.world.day + 1;
-    const world = day <= RACE_CALENDAR.length ? { ...game.world, day } : advanceYear(game.world, createYearRng(game.world));
+    const current = { ...game.world, ledger: pruneLedger(game.world.ledger) };
+    const day = current.day + 1;
+    const world = day <= RACE_CALENDAR.length ? { ...current, day } : advanceYear(current, createYearRng(current));
     return { ...game, world, phase: PHASES.betting, pending: [], finishOrder: null };
   }
   function isBankrupt(game) {
@@ -1148,6 +1155,55 @@
         }
         return { min, max };
       }
+    };
+  }
+
+  // src/umayomi/domain/pastForm.ts
+  function runValueOf(run, style) {
+    const base = LAST_FURLONG_BASE[run.surface] - LAST_FURLONG_KICK[style] + LAST_FURLONG_SPREAD / 2;
+    return RUN_BASELINE + (base - run.lastFurlong) * 2 / SECONDS_PER_RUN;
+  }
+
+  // src/umayomi/application/raceReview.ts
+  var PACE_NOTABLE = 0.03;
+  var READABLE_RANK = 5;
+  var SAME_FORM = 1e-9;
+  function paceEffectOf(adjustment) {
+    if (adjustment > PACE_NOTABLE) return "favored";
+    return adjustment < -PACE_NOTABLE ? "hindered" : "neutral";
+  }
+  function recentFormOf({ pastRuns, style }) {
+    if (pastRuns.length === 0) return null;
+    return pastRuns.reduce((sum, run) => sum + runValueOf(run, style), 0) / pastRuns.length;
+  }
+  function paceOf(rows, effects) {
+    const i = effects.findIndex((effect) => effect !== "neutral");
+    if (i < 0) return "even";
+    const { style } = rows[i];
+    const ahead = style === "front" || style === "stalk";
+    return ahead === (effects[i] === "favored") ? "slow" : "fast";
+  }
+  function raceReviewOf(rows, finishOrder) {
+    const effects = paceAdjustments(rows).map(paceEffectOf);
+    const forms = rows.map(recentFormOf);
+    const known = forms.filter((form) => form !== null);
+    const horses = finishOrder.map((number) => {
+      const i = rows.findIndex((row) => row.number === number);
+      if (i < 0) throw new Error(`出走していない馬番: ${number}`);
+      const form = forms[i];
+      return {
+        number,
+        formRank: form === null ? null : 1 + known.filter((other) => other > form + SAME_FORM).length,
+        pace: effects[i]
+      };
+    });
+    const winner = horses[0];
+    const readable = winner.formRank !== null && winner.formRank <= READABLE_RANK;
+    return {
+      pace: paceOf(rows, effects),
+      rankedCount: known.length,
+      horses,
+      hardToRead: !readable && winner.pace !== "favored"
     };
   }
 
@@ -1416,6 +1472,7 @@
     raceViewOf,
     frameOf,
     settlementOf,
+    raceReviewOf,
     raceTraceOf,
     isBankrupt,
     recordOf,

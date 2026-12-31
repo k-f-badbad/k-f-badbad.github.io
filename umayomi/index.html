@@ -147,8 +147,12 @@ table.entries .none { color: var(--ink-soft); }
 /* 結果 */
 table.result { border-collapse: collapse; width: 100%; font-size: 0.8125rem; }
 table.result th, table.result td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: left; }
-table.result .num { text-align: right; font-variant-numeric: tabular-nums; }
 table.result tr.top td { background: #f3f8f4; font-weight: 700; }
+table.result td:nth-child(n + 4) { white-space: nowrap; }
+table.result tr .win-odds { color: var(--ink-soft); font-size: 0.75rem; font-weight: 400; }
+.review { margin: 14px 0 0; }
+.review h3 { margin: 0 0 4px; font-size: 0.9375rem; }
+.review p { margin: 0 0 4px; }
 .balance { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 10px 0 0; font-variant-numeric: tabular-nums; }
 .balance dt { color: var(--ink-soft); }
 .balance dd { margin: 0; font-weight: 700; }
@@ -172,6 +176,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   table.entries .c-name { padding-left: 2px; padding-right: 2px; }
   table.entries td.pastrun,
   table.entries thead th:not(.c-waku):not(.c-name) { padding-left: 3px; padding-right: 3px; }
+  table.result th, table.result td { padding-left: 3px; padding-right: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .runner { will-change: auto; }
@@ -287,7 +292,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 <h2>結果</h2>
 <div class="scroller">
 <table class="result">
-<thead><tr><th>着</th><th>馬番</th><th>馬名</th><th class="num">単勝</th></tr></thead>
+<thead><tr><th>着</th><th>馬番</th><th>馬名</th><th>近走</th><th>展開</th></tr></thead>
 <tbody id="finish"></tbody>
 </table>
 </div>
@@ -301,6 +306,13 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 <dt>返ってきた額</dt><dd id="returned">0 円</dd>
 <dt>このレースの増減</dt><dd id="delta">±0 円</dd>
 </dl>
+<div class="review">
+<h3>答え合わせ</h3>
+<p id="review-pace"></p>
+<p id="review-winner"></p>
+<p class="fineprint">近走は、直近3走の上がりの平均を、脚質と芝・ダートの差をならして比べた順位です。</p>
+<p class="fineprint">当日の出来など、出走表に出ない要素でも着順は変わります。</p>
+</div>
 <div class="act" id="result-act">
 <button type="button" id="next">次のレースへ</button>
 <button type="button" id="quit" class="sub">やめて記録を残す</button>
@@ -354,6 +366,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 <dt>脚質</dt><dd>走り方のくせ。逃げは前、先行は前より少し後ろ、差しは中ほど、追込は後方から進む。</dd>
 <dt>枠</dt><dd>馬番を 2 頭ずつまとめた区分。色で見分ける。</dd>
 <dt>上がり</dt><dd>ゴール前 600m にかかった時間（秒）。小さいほど終盤に速い。</dd>
+<dt>展開</dt><dd>レースの流れ。前に行く馬が多いと後ろから行く馬に、少ないと前に行く馬に有利になる。</dd>
 <dt>適性</dt><dd>その馬が力を出しやすい馬場。芝・ダート・両方の 3 種類。</dd>
 </dl>
 </details>
@@ -368,7 +381,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 </ul>
 <small>© 2026 fu-koro</small>
 </footer>
-<script src="game.js?v=69d378a3"></script>
+<script src="game.js?v=188ed008"></script>
 <script>
 /*
  * 描画層。DOM を触るのはここだけで、判断はすべて game.js（src/umayomi/）に任せる。
@@ -400,6 +413,26 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
     autoSkipOn: '映像は自動で飛ばしています。',
     watchAgain: '次から映像を見る',
     goalLine: 'ゴール板'
+  };
+
+  /* 答え合わせの文言。事実だけを書き、「だから勝った」とは書かない（ADR 0063） */
+  var REVIEW = {
+    pace: {
+      fast: '前に行く馬が多く、後ろから行く馬に有利でした。',
+      slow: '前に行く馬が少なく、前に行く馬に有利でした。',
+      even: '脚質による差は小さいレースでした。'
+    },
+    effect: { favored: '有利', hindered: '不利', neutral: '—' },
+    neutralAloud: '差は小さい',
+    winnerPace: {
+      favored: '展開は有利でした。',
+      hindered: '展開は不利でした。',
+      neutral: '展開の影響は小さめでした。'
+    },
+    debut: '新馬',
+    debutFavored: '前走はありませんが、展開は有利でした。',
+    debutHard: '前走がなく、出走表からは読みにくい勝ち馬でした。',
+    hard: '出走表からは読みにくい勝ち馬でした。'
   };
 
   var STYLE_LABEL = { front: '逃げ', stalk: '先行', late: '差し', closer: '追込' };
@@ -448,7 +481,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
     'positions', 'multi', 'horses', 'amounts', 'stake', 'cost', 'add', 'cart-box', 'cart',
     'cart-total', 'place', 'close', 'close-msg',
     'buy-msg', 'slips-box', 'slips', 'video', 'track', 'goal-label', 'phase', 'skip', 'auto-skip',
-    'auto-skip-label', 'result', 'finish', 'paid', 'staked', 'returned', 'delta', 'next',
+    'auto-skip-label', 'result', 'finish', 'paid', 'staked', 'returned', 'delta', 'review-pace', 'review-winner', 'next',
     'quit', 'result-act', 'autoskip-row', 'watch-again', 'autoskip-note', 'over', 'over-title', 'r-funds', 'r-peak', 'r-races', 'r-hit', 'share', 'copy',
     'again', 'over-msg'
   ].forEach(function (id) {
@@ -472,6 +505,8 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
   var autoSkip = false;
   var saveBroken = false;
   var playing = null;
+  // ゴールのあと、結果へ進むまでの待ち時間のタイマー
+  var goalTimer = null;
   // 再生に使っているトラックの幅。0 は再生していないこと
   var playingWidth = 0;
 
@@ -1242,6 +1277,11 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
       window.cancelAnimationFrame(playing);
       playing = null;
     }
+    // 残すと、待ち時間のうちに始めた次のレースの映像を打ち切ってしまう
+    if (goalTimer !== null) {
+      window.clearTimeout(goalTimer);
+      goalTimer = null;
+    }
   }
 
   function phaseFor(progress) {
@@ -1304,9 +1344,7 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
       }
       playing = null;
       text(el.skip, TELOP.toResult);
-      window.setTimeout(function () {
-        if (!el.video.hidden) showResult();
-      }, 1200);
+      goalTimer = window.setTimeout(showResult, 1200);
     }
 
     draw(0);
@@ -1315,7 +1353,32 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
 
   // ---- 結果 ----
 
-  function renderFinish(settlement) {
+  function paceCell(effect) {
+    var cell = make('td');
+    var mark = make('span', null, REVIEW.effect[effect]);
+    if (effect === 'neutral') {
+      mark.setAttribute('role', 'img');
+      mark.setAttribute('aria-label', REVIEW.neutralAloud);
+    }
+    cell.appendChild(mark);
+    return cell;
+  }
+
+  function winnerText(review) {
+    var winner = review.horses[0];
+    if (winner.formRank === null) return review.hardToRead ? REVIEW.debutHard : REVIEW.debutFavored;
+    return (
+      '近走の上がりは、前走のある' + review.rankedCount + '頭中' + winner.formRank + '位。' +
+      (review.hardToRead ? REVIEW.hard : REVIEW.winnerPace[winner.pace])
+    );
+  }
+
+  function renderReview(review) {
+    text(el['review-pace'], '展開: ' + REVIEW.pace[review.pace]);
+    text(el['review-winner'], '1着の' + review.horses[0].number + '番: ' + winnerText(review));
+  }
+
+  function renderFinish(settlement, review) {
     var byNumber = {};
     settlement.rows.forEach(function (row) {
       byNumber[row.number] = row;
@@ -1330,8 +1393,13 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
       paintSilk(silk, row, 'silk');
       no.appendChild(silk);
       tr.appendChild(no);
-      tr.appendChild(make('td', null, row.name));
-      tr.appendChild(make('td', 'num', row.odds.toFixed(1)));
+      var name = make('td');
+      name.appendChild(make('div', null, row.name));
+      name.appendChild(make('div', 'win-odds', '単勝 ' + row.odds.toFixed(1)));
+      tr.appendChild(name);
+      var rank = review.horses[i].formRank;
+      tr.appendChild(make('td', null, rank === null ? REVIEW.debut : rank + '位'));
+      tr.appendChild(paceCell(review.horses[i].pace));
       el.finish.appendChild(tr);
     });
   }
@@ -1371,7 +1439,9 @@ summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
       return;
     }
     renderPurse();
-    renderFinish(settlement);
+    var review = api.raceReviewOf(settlement.rows, settlement.finishOrder);
+    renderFinish(settlement, review);
+    renderReview(review);
     renderPayouts(settlement);
     text(el.staked, yen(settlement.staked) + ' 円');
     text(el.returned, yen(settlement.returned) + ' 円');
