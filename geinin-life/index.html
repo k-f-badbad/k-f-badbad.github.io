@@ -1355,11 +1355,16 @@ function showResult(){
  drawRecord('#recResult');
  const t=shareText(d);
  const xurl='https://twitter.com/intent/tweet?text='+encodeURIComponent(t);
+ // 画像ができる前に次の周や最初の画面へ進んだら、シェアをやめる（別の周の画像が割り込んでしまう）
+ const g=G,left=()=>G!==g||$('#result').hidden;
  $('#share').onclick=async()=>{
-  const cv=await drawShot(d),url=cv.toDataURL('image/png');
-  try{const b=await new Promise(r=>cv.toBlob(r,'image/png')),f=new File([b],'geinin-slot.png',{type:'image/png'});
+  const cv=await drawShot(d);if(left())return;
+  const url=cv.toDataURL('image/png');
+  try{const b=await new Promise(r=>cv.toBlob(r,'image/png'));if(left())return;
+   const f=new File([b],'geinin-slot.png',{type:'image/png'});
    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});stat('shared');return}}catch(e){if(e&&e.name==='AbortError')return}
-  shotBlob=await new Promise(r=>cv.toBlob(r,'image/png'));$('#shotImg').src=url;$('#shotImg').alt=shotAlt(d);$('#shotX').href=xurl;$('#shotDl').textContent='画像を保存';$('#shot').hidden=false};
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(left())return;
+  shotBlob=blob;$('#shotImg').src=url;$('#shotImg').alt=shotAlt(d);$('#shotX').href=xurl;$('#shotDl').textContent='画像を保存';$('#shot').hidden=false};
  $('#shotX').onclick=()=>stat('shared');
  $('#copy').textContent='結果をコピー';
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(t);stat('shared');$('#copy').textContent='コピーしました'}catch(_){$('#copy').textContent='コピーできませんでした'}};
