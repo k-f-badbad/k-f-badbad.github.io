@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>長押しで腕を伸ばす無料ブラウザゲーム｜猫が膝にいるので動けません</title>
+<meta name="description" content="膝で寝ている猫を起こさずに、腕だけを伸ばして物を取る無料のブラウザゲームです。1 回 1 分、操作は長押しだけ。登録もインストールも不要です。">
+<meta name="theme-color" content="#2f7f83">
+<link rel="canonical" href="https://fu-koro.com/neko-hiza/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="長押しで腕を伸ばす無料ブラウザゲーム｜猫が膝にいるので動けません">
+<meta property="og:description" content="膝で寝ている猫を起こさずに、腕だけを伸ばして物を取る無料のブラウザゲームです。1 回 1 分、操作は長押しだけ。登録もインストールも不要です。">
+<meta property="og:url" content="https://fu-koro.com/neko-hiza/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://fu-koro.com/ogp-neko-hiza.png">
+<meta property="og:site_name" content="fu-koro のツール">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b9d581f3-f758-4d59-aff1-66523ba27ad9" data-domains="fu-koro.com" data-exclude-hash="true"></script>
+<script defer src="/play-stats.js"></script>
+<link rel="stylesheet" href="/site.css?v=f4a09c19">
+<style>
+:root { --band: #7a4fa3; --felt: #7a4fa3; --sleeve: #c93a2e; --night: #2b1d2e; }
+body { background: #2f7f83; }
+main { max-width: 640px; }
+/* 狭い画面でも題名を 1 行に収め、結果の「もう一度」が下に隠れないようにする */
+.site-header.is-sub { padding-block: 4px 14px; }
+.site-header.is-sub h1 { margin-top: 0; font-size: clamp(1.125rem, 6vw, 1.5rem); }
+[hidden] { display: none !important; }
+.is-playing { overflow: hidden; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--focus-outer); outline-offset: 2px; box-shadow: 0 0 0 2px var(--focus-inner); }
+
+.panel { background: #fff; color: var(--ink); border: 3px solid var(--night); border-radius: 18px; padding: 16px; text-align: center; }
+.panel canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 3px solid var(--night); border-radius: 12px; }
+.how { margin: 14px 0; font-size: 1.125rem; font-weight: 700; line-height: 1.7; }
+.big { display: block; width: 100%; min-height: 60px; padding: 10px 16px; border: 3px solid var(--night); border-radius: 999px; background: var(--sleeve); color: #fff; font-size: 1.375rem; font-weight: 900; box-shadow: 0 5px 0 var(--night); }
+.big:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--night); }
+.big:disabled { opacity: 0.55; }
+.small { color: var(--ink-soft); font-size: 0.875rem; margin: 16px 0 0; }
+
+/* 遊んでいるあいだは画面全体を使う。長押しで選択やメニューが出ないようにする */
+#stage { position: fixed; inset: 0; z-index: 10; overflow: hidden; background: #2f7f83; outline: none; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#scene { display: block; width: 100%; height: 100%; }
+.hud { position: absolute; inset: 0 0 auto; padding: calc(12px + env(safe-area-inset-top)) 16px 0; text-align: center; pointer-events: none; }
+.hud p { display: inline-block; margin: 0 auto 6px; padding: 2px 14px; border-radius: 999px; background: rgb(43 29 46 / 0.82); color: #fff; font-weight: 700; }
+#distance { display: table; font-size: 2.25rem; font-weight: 900; line-height: 1.25; font-variant-numeric: tabular-nums; }
+#next { display: table; }
+.time { max-width: 320px; margin: 2px auto 0; padding: 4px 12px 8px; border-radius: 12px; background: rgb(43 29 46 / 0.82); color: #fff; font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.time i { display: block; height: 8px; margin-top: 4px; border-radius: 4px; background: #6d5c70; overflow: hidden; }
+.time b { display: block; height: 100%; background: #ffe08a; transform-origin: left; }
+#hint { position: absolute; inset: auto 16px calc(24px + env(safe-area-inset-bottom)); margin: 0 auto; max-width: 340px; padding: 10px 16px; border-radius: 14px; background: #fff; color: var(--ink); border: 3px solid var(--night); text-align: center; font-weight: 700; line-height: 1.6; pointer-events: none; }
+#paused { position: absolute; inset: 0; display: grid; place-content: center; gap: 16px; padding: 24px; background: rgb(43 29 46 / 0.78); color: #fff; text-align: center; font-size: 1.25rem; font-weight: 700; }
+#paused p { margin: 0; }
+
+.reached { margin: 14px 0 0; font-size: clamp(2.75rem, 15vw, 4.25rem); font-weight: 900; line-height: 1.1; color: var(--sleeve); font-variant-numeric: tabular-nums; }
+.rank { margin: 6px 0 0; font-size: 1.375rem; font-weight: 900; line-height: 1.4; }
+.comment { margin: 4px 0 0; }
+.gap { margin: 12px 0 0; font-weight: 700; }
+.best { margin: 2px 0 14px; min-height: 1.7em; color: var(--ink-soft); font-weight: 700; }
+.sub { display: flex; gap: 10px; margin-top: 16px; }
+.sub button, #save-link { flex: 1; min-height: 48px; padding: 8px 12px; border: 3px solid var(--night); border-radius: 999px; background: #ffe08a; color: var(--night); font-weight: 800; }
+#save-panel { margin-top: 16px; }
+#save-panel p { margin: 0 0 8px; }
+#save-image { display: block; width: 100%; height: auto; border: 3px solid var(--night); border-radius: 12px; }
+#save-link { display: block; margin-top: 10px; text-decoration: none; line-height: 1.6; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header class="site-header is-sub">
+<a class="site-name" href="/">fu-koro のツール</a>
+<h1>猫が膝にいるので動けません</h1>
+</header>
+<main>
+<noscript><p class="panel">このゲームを遊ぶには、JavaScript を有効にしてください。</p></noscript>
+
+<section id="start" class="panel">
+<canvas id="cover" role="img" aria-label="膝で猫が寝ている人が、腕だけを長く伸ばして冷蔵庫の麦茶を取っている絵"></canvas>
+<p class="how">長押しで腕を伸ばす。<br>猫の耳が動いたら離す。</p>
+<button type="button" id="play" class="big">はじめる</button>
+<p class="small">1 回 1 分。スペースキーの長押しでも遊べます。</p>
+</section>
+
+<section id="result" class="panel" aria-label="結果" hidden>
+<canvas id="picture" role="img" aria-label="今回の結果の絵"></canvas>
+<p id="result-distance" class="reached"></p>
+<p class="rank">称号「<span id="result-title"></span>」</p>
+<p id="result-comment" class="comment"></p>
+<p id="result-next" class="gap"></p>
+<p id="result-best" class="best"></p>
+<button type="button" id="again" class="big">もう一度</button>
+<div class="sub">
+<button type="button" id="save" hidden>画像を保存</button>
+<button type="button" id="share">シェア</button>
+</div>
+<div id="save-panel" hidden>
+<p>画像の長押しでも保存できます。</p>
+<img id="save-image" alt="今回の結果の画像" width="1200" height="675">
+<a id="save-link" download="neko-hiza.png">この画像を保存する</a>
+</div>
+</section>
+
+<p id="result-summary" class="sr" aria-live="polite"></p>
+
+<div id="stage" tabindex="-1" role="application" aria-label="長押し、またはスペースキーの長押しで腕を伸ばします" hidden>
+<canvas id="scene"></canvas>
+<div class="hud" aria-hidden="true">
+<p id="distance"></p>
+<p id="next"></p>
+<div class="time"><span id="time"></span><i><b id="time-bar"></b></i></div>
+</div>
+<div id="hint">長押しで腕を伸ばす。耳が動いたら離す</div>
+<div id="paused" hidden>
+<p>止めています。腕も時間も止まっています。</p>
+<button type="button" id="resume" class="big">続ける</button>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<ul class="footer-links">
+<li><a href="/about/">運営者情報</a></li>
+<li><a href="/privacy/">プライバシーポリシー</a></li>
+<li><a href="/contact/">お問い合わせ</a></li>
+</ul>
+<small>© 2026 fu-koro</small>
+</footer>
+<script src="game.js?v=2c50f75a"></script>
+</body>
+</html>
